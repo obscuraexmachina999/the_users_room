@@ -3,6 +3,17 @@
 Semantic versioning; see [docs/MAINTENANCE.md](docs/MAINTENANCE.md#versioning). The site stays
 `0.x` until the owner declares it production-ready.
 
+## 0.11.3: editor dropdowns match the publish check (branch, not on main, awaiting review)
+
+### Owner mode
+- Fixed: the Photography editor's gear **Status** and the Forum editor's board **Who posts**
+  offered a blank "—" choice that saved as a draft but that the publish review then refused
+  ("gear #4.status: "" is not one of current, sold"). Both are now required, with no blank
+  choice. An existing draft with a blank value shows the field flagged in the editor and isn't
+  saved until a choice is made, instead of failing at publish.
+- Tests: `tests/browser/pageedit.test.js` (+2), including a check that every editor dropdown
+  offers only values its schema accepts. Both failed before the fix.
+
 ## 0.11.2: owner editors, stale draft protection (same branch, not on main, awaiting review)
 
 ### Owner mode

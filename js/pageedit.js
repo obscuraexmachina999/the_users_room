@@ -32,7 +32,7 @@
         { key: 'gear', label: 'Gear, oldest first', type: 'list', item: 'camera', max: 40, blank: () => ({ brand: '', body: '', status: 'current', note: '' }), title: g => [g.brand, g.body].filter(Boolean).join(' ') || 'New camera', fields: [
           { key: 'brand', label: 'Brand', type: 'text', max: 60 },
           { key: 'body', label: 'Body', type: 'text', max: 80, required: true },
-          { key: 'status', label: 'Status', type: 'select', options: () => [['current', 'In the bag'], ['sold', 'Sold']] },
+          { key: 'status', label: 'Status', type: 'select', required: true, options: () => [['current', 'In the bag'], ['sold', 'Sold']] },
           { key: 'note', label: 'Note', type: 'text', max: 300 },
         ] },
         { key: 'recipes', label: 'Film recipes', type: 'list', item: 'recipe', max: 200, blank: () => ({ name: '', base: '', settings: {}, note: '' }), title: r => r.name || 'New recipe', fields: [
@@ -84,7 +84,7 @@
           { key: 'id', label: 'Id (lowercase, digits, dashes; posts refer to it)', type: 'text', required: true, pattern: SLUG, patternMsg: 'Lowercase letters, digits and dashes only', fromTitle: 'name' },
           { key: 'tag', label: 'Tag', type: 'text', max: 60 },
           { key: 'blurb', label: 'Blurb', type: 'area', max: 400 },
-          { key: 'access', label: 'Who posts', type: 'select', options: () => [['open', 'Open board'], ['owner', 'Operator posts only'], ['gated', 'Behind a notice (first post is the notice)']] },
+          { key: 'access', label: 'Who posts', type: 'select', required: true, options: () => [['open', 'Open board'], ['owner', 'Operator posts only'], ['gated', 'Behind a notice (first post is the notice)']] },
         ] },
         { key: 'posts', label: 'Pinned posts', type: 'list', item: 'post', max: 200, blank: () => ({ id: '', board: '', title: '', date: new Date().toISOString().slice(0, 10), pinned: true, body: '' }), title: p => p.title || 'New post', fields: [
           { key: 'title', label: 'Title', type: 'text', max: 140, required: true },

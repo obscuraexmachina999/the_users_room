@@ -350,3 +350,69 @@ test('pages: when browser storage is full nothing claims to be saved and what wa
   assert.deepStrictEqual(errors, [], errors.join(' | '));
   await ctx.close();
 });
+
+/* Every editor field must only save what its schema accepts, or the review refuses to publish the draft
+ * ("gear #4.status: "" is not one of current, sold"). A dropdown that may be left blank ("—") is only allowed
+ * where the schema accepts "", and every option must be in the schema's list. */
+test('pages: every editor dropdown offers only what its schema accepts', async ({ browser, base }) => {
+  const ctx = await browser.newContext();
+  await isolate(ctx);
+  const page = await ctx.newPage();
+  await page.goto(base);
+  await page.waitForFunction(() => window.PageEdit && window.PageEdit._test);
+  const files = await page.evaluate(() => {
+    const walk = fs => fs.map(f => ({ key: f.key, type: f.type, required: !!f.required, fields: f.fields ? walk(f.fields) : undefined,
+      options: f.type === 'select' ? (() => { try { return f.options({}).map(o => o[0]); } catch (e) { return null; } })() : undefined }));
+    return window.PageEdit._test.FILES.map(F => ({ path: F.path, fields: walk(F.fields) }));
+  });
+  const problems = [];
+  let selects = 0;
+  for (const F of files) {
+    const root = schema(path.basename(F.path, '.json'));
+    const deref = s => (s && s.$ref ? s.$ref.replace(/^#\//, '').split('/').reduce((o, k) => o[k], root) : s);
+    const walk = (fields, sch, at) => {
+      for (const f of fields) {
+        const s = deref(sch && sch.properties && sch.properties[f.key]);
+        if (!s) continue;
+        if (f.type === 'list') { walk(f.fields, deref(s.items), `${at}${f.key}[].`); continue; }
+        if (f.type === 'group') { walk(f.fields, s, `${at}${f.key}.`); continue; }
+        if (f.type !== 'select' || !s.enum) continue;
+        selects++;
+        const where = `${F.path} ${at}${f.key}`;
+        if (!f.required && !s.enum.includes('')) problems.push(`${where}: can be left blank, but the schema only accepts ${s.enum.join(', ')}`);
+        for (const o of f.options || []) if (!s.enum.includes(o)) problems.push(`${where}: option "${o}" is not in the schema`);
+      }
+    };
+    walk(F.fields, deref(root), '');
+  }
+  assert.ok(selects >= 3, `only ${selects} dropdowns checked`);
+  assert.deepStrictEqual(problems, []);
+  await ctx.close();
+});
+
+test('pages: a camera always has a status, and an old draft with a blank one is caught in the editor, not at publish', async ({ browser, base }) => {
+  const F = 'data/photo.json';
+  const photo = live(F);
+  const bad = JSON.parse(JSON.stringify(photo));
+  bad.gear[3].status = '';
+  const { ctx, page, errors } = await ownerPage(browser, base, { storage: { 'fitm.pages.v1': JSON.stringify({ [F]: { data: bad, base: photo } }) } });
+  // No blank choice for a valid camera.
+  const opts = await page.$$eval(`${ED(F)} [data-pe-f="gear.0.status"] option`, o => o.map(x => x.value));
+  assert.deepStrictEqual(opts, ['current', 'sold']);
+  // The blank one shows "Choose…" with the field flagged; editing anything doesn't save the bad value.
+  await page.locator(`${ED(F)} [data-pe-f="gear.3.status"]`).evaluate(x => { x.closest('details').open = true; });
+  assert.strictEqual(await page.inputValue(`${ED(F)} [data-pe-f="gear.3.status"]`), '');
+  await set(page, F, 'gear.3.note', 'Traded in.');
+  assert.strictEqual(await err(page, F, 'gear.3.status'), 'Required');
+  assert.match(await statusOf(page, F), /Not saved yet/);
+  assert.strictEqual((await drafts(page))[F].data.gear[3].status, '', 'the stored draft changed while the form was invalid');
+  // Choosing a status fixes it, and the saved draft passes the publish check.
+  await set(page, F, 'gear.3.status', 'sold');
+  assert.match(await statusOf(page, F), /Saved in this browser as a draft/);
+  const saved = (await drafts(page))[F].data;
+  assert.strictEqual(saved.gear[3].status, 'sold');
+  assert.deepStrictEqual(validate(schema('photo'), saved), []);
+  assert.deepStrictEqual(errors, [], errors.join(' | '));
+  await ctx.close();
+});
+
