@@ -121,35 +121,44 @@ test('darkroom: collaborator tabs filter AI learning and experiments, while unas
   await tab('Muse').tap();assert.equal(await cards.count(),1);assert.match(await cards.first().textContent(),/muse-art/);
   assert.deepEqual(errors,[]);await ctx.close();
 });
-test('darkroom: owner imports and publishes text records; photo imports and photo publishing are off for this release',async({browser,base})=>{
+test('darkroom: owner imports text and photos, and publishes them with the photo re-encoded (no metadata) as its own asset',async({browser,base})=>{
   const root=path.resolve(__dirname,'../..'), files={};
   for(const f of fs.readdirSync(path.join(root,'data')))files['data/'+f]=fs.readFileSync(path.join(root,'data',f),'utf8');
   const gh=mockGitHub(files);
+  const before=JSON.parse(files[PATH]).records.length;   // the live archive may already hold records
   const {ctx,page,errors}=await open(browser,base,{owner:true,hash:'#darkroom',gh});
   await page.click('#darkroomManage');
   await page.waitForSelector('#darkroomEditor .pe-form');
-  assert.equal(await page.evaluate(()=>Darkroom.photoUploads),false);
-  assert.ok(!/jpe?g|png|webp|image/.test(await page.getAttribute('#darkroomFiles','accept')),'the file picker still offers photos');
-  // text import, with a collaborator, edited afterwards: unchanged
+  assert.equal(await page.evaluate(()=>Darkroom.photoUploads),true);
+  assert.match(await page.getAttribute('#darkroomFiles','accept'),/image\/jpeg/,'the file picker does not offer photos');
+  // text import, with a collaborator, edited afterwards
   await page.selectOption('#darkroomCategory','learning');
   await page.selectOption('#darkroomCollaborator','meredith');
   await page.fill('#darkroomPaste',JSON.stringify([{title:'QA lesson',body:'Example public text',series:'Test'}]));
   await page.click('#darkroomImport');await page.waitForFunction(()=>document.querySelector('#darkroomImportStatus').textContent.includes('imported privately'));
   assert.equal(gh.head,'c0');
-  await page.locator('#darkroomEditor details[data-pe-item="records.0"] summary').click();
-  await page.locator('#darkroomEditor select[data-pe-f="records.0.collaborator"]').selectOption('muse');
-  await page.waitForFunction(()=>PageEdit.draftOf('data/darkroom.json').data.records[0].collaborator==='muse');
-  // a photo is refused, and nothing of the batch is saved
-  const png=await page.evaluate(()=>{const c=document.createElement('canvas');c.width=16;c.height=16;c.getContext('2d').fillRect(0,0,16,16);return c.toDataURL().split(',')[1];});
-  await page.setInputFiles('#darkroomFiles',[{name:'QA photograph.png',mimeType:'image/png',buffer:Buffer.from(png,'base64')},{name:'more notes.md',mimeType:'text/markdown',buffer:Buffer.from('# More notes\n\nText')}]);
+  await page.locator(`#darkroomEditor details[data-pe-item="records.${before}"] summary`).click();
+  await page.locator(`#darkroomEditor select[data-pe-f="records.${before}.collaborator"]`).selectOption('muse');
+  await page.waitForFunction(n=>PageEdit.draftOf('data/darkroom.json').data.records[n].collaborator==='muse',before);
+  // a photograph carrying camera and GPS metadata (a JPEG with an Exif block), imported into Exhibitions
+  await page.selectOption('#darkroomCategory','gallery');
+  const jpeg=await page.evaluate(async()=>{
+    const c=document.createElement('canvas');c.width=64;c.height=48;const g=c.getContext('2d');g.fillStyle='#c33';g.fillRect(0,0,64,48);g.fillStyle='#3c3';g.fillRect(16,12,32,24);
+    const b=new Uint8Array(await (await new Promise(r=>c.toBlob(r,'image/jpeg',.9))).arrayBuffer());
+    // splice an APP1 Exif segment holding a marker string right after SOI
+    const tag=new TextEncoder().encode('Exif\0\0SECRET-GPS-51.5007N-0.1246W');
+    const seg=new Uint8Array(4+tag.length);seg.set([0xFF,0xE1,(tag.length+2)>>8,(tag.length+2)&255]);seg.set(tag,4);
+    const out=new Uint8Array(b.length+seg.length);out.set(b.slice(0,2));out.set(seg,2);out.set(b.slice(2),2+seg.length);
+    return Array.from(out);
+  });
+  assert.ok(Buffer.from(jpeg).includes('SECRET-GPS'),'the test photo has no metadata to remove');
+  await page.setInputFiles('#darkroomFiles',[{name:'IMG_2041 private-street-name.jpg',mimeType:'image/jpeg',buffer:Buffer.from(jpeg)}]);
   await page.click('#darkroomImport');
-  await page.waitForFunction(()=>/switched off/.test(document.querySelector('#darkroomImportStatus').textContent));
-  assert.equal(await page.evaluate(()=>PageEdit.draftOf('data/darkroom.json').data.records.length),1,'a refused batch must save nothing');
-  // a photograph left in an older draft can never be prepared for publishing
-  const refused=await page.evaluate(()=>{try{Darkroom.preparePublish({records:[{id:'x',category:'gallery',title:'Old draft photo',body:'',date:'',source:'',series:'',image:'data:image/jpeg;base64,AAAA',asset:'assets/darkroom/x.jpg'}]});return '';}catch(e){return e.message;}});
-  assert.match(refused,/cannot be published/);
-  assert.ok(Darkroom_checks_photo(await page.evaluate(()=>Darkroom.checkRecords({records:[{id:'x',category:'gallery',title:'Old draft photo',body:'',date:'',source:'',series:'',image:'data:image/jpeg;base64,AAAA',asset:'assets/darkroom/x.jpg'}]}))));
-  // publishing the text record works, and sends no photo
+  await page.waitForFunction(n=>(PageEdit.draftOf('data/darkroom.json')?.data.records.length||0)===n+2,before);
+  const staged=await page.evaluate(n=>PageEdit.draftOf('data/darkroom.json').data.records[n+1],before);
+  assert.match(staged.asset,/^assets\/darkroom\/[0-9a-f-]{36}\.jpg$/,'the asset path is not a fresh random name');
+  assert.ok(!staged.asset.includes('private'),'the original file name reached the asset path');
+  // publish the archive: the photo goes up as its own blob, re-encoded, and the record points at it
   await page.goto(base+'#import');await page.click('#ownerPublishBtn');await page.waitForSelector('#publishReview[open]');
   for(const x of await page.$$('#prBody input[data-pr-file]')){
     const name=await x.evaluate(n=>n.closest('li').querySelector('strong').textContent);
@@ -158,15 +167,24 @@ test('darkroom: owner imports and publishes text records; photo imports and phot
   for(const x of await page.$$('#prBody input[data-pr-entry]'))if(await x.isChecked())await x.uncheck();
   await page.click('#prGo');await page.waitForFunction(()=>/Published/.test(document.querySelector('#ownerStatus').textContent));
   const published=JSON.parse(gh.lastCommit.files[PATH]);
-  assert.equal(published.records.length,1);
-  assert.equal(published.records[0].collaborator,'muse');
-  assert.equal(published.records[0].image,'');
+  assert.equal(published.records.length,before+2);
+  assert.equal(published.records[before].collaborator,'muse');
+  assert.equal(published.records[before].image,'');
+  const photo=published.records[before+1];
+  assert.equal(photo.image,staged.asset,'the record does not point at its asset');
+  assert.ok(!('asset' in photo),'the draft-only asset field was published');
   const tree=Object.values(gh.trees).at(-1).tree;
-  assert.ok(!tree.some(x=>x.path.startsWith('assets/')),'a photo file was committed');
-  assert.ok(!gh.log.some(l=>l.startsWith('POST')&&l.endsWith('/git/blobs')),'a photo was uploaded');
+  const entry=tree.find(x=>x.path===staged.asset);
+  assert.ok(entry && entry.sha,'the photo was not committed as its own file');
+  const blob=gh.blobs[entry.sha];
+  assert.ok(blob,'the photo blob was not uploaded');
+  const bytes=Buffer.from(blob.content,'base64');
+  assert.equal(bytes.slice(0,2).toString('hex'),'ffd8','the uploaded photo is not a JPEG');
+  assert.ok(!bytes.includes('SECRET-GPS')&&!bytes.includes('Exif'),'metadata survived into the published photo');
+  // after publishing, the draft keeps the published reference, not the inline copy
+  await page.waitForFunction(()=>{const d=PageEdit.draftOf('data/darkroom.json');return !d||d.data.records.every(r=>!/^data:/.test(r.image||''));});
   assert.deepEqual(errors,[]);await ctx.close();
 });
-const Darkroom_checks_photo = issues => issues.some(i => /cannot be published in this release/.test(i));
 
 test('darkroom: the Home button goes straight back into The User\'s Room, and Forward walks back out', async ({ browser, base }) => {
   const { ctx, page, errors } = await open(browser, base);

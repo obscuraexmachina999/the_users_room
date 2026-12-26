@@ -1,6 +1,6 @@
 # Darkroom
 
-**This release: photo imports and photo publishing are switched off** (`PHOTO_UPLOADS = false` in `js/rooms/darkroom.js`, with a second guard in `js/owner.js`). Text imports (Markdown, text, JSON), owner editing, collaborator tabs, the external portfolio links, navigation and the filter lab all work. The upload code is kept, switched off, and the full upload-enabled version is on the branch `claude/darkroom-photo-uploads`. Turn photos on only after the controlled publishing test (repository Formless-User-Prompt-Studies, branch `darkroom-publish-test`) has passed. The notes below describe photo handling for when it is turned on.
+**Photo imports and photo publishing are on** (`PHOTO_UPLOADS = true` in `js/rooms/darkroom.js`), since the controlled publishing test passed: repository Formless-User-Prompt-Studies, branch `darkroom-publish-test`, results in its `TEST-RESULTS.md` (48 of 48 checks: photo publishing, metadata removal, draft preservation, failed-upload recovery, conflict handling, and that nothing but the test branch was reached). To switch photos off again, set `PHOTO_UPLOADS = false`; the second guard in `js/owner.js` then also keeps photos out of any commit. Text imports, editing and everything else work either way.
 
 Purpose: a curated public home for the founder’s original photographs, photography studies, AI learning, gear inventory, recipes, field records and experiments. No commerce, registrations, engagement mechanics, external telemetry or new infrastructure.
 

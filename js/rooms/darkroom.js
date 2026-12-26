@@ -13,11 +13,10 @@
   const aiSections = ['learning','experiments'];
   const aiTab = {learning:'all',experiments:'all'};
   const validCollaborator = k => k===undefined || k==='' || Object.hasOwn(COLLABORATORS,k);
-  // Photo imports and photo publishing are switched off for this release; text records, editing, collaborator tabs,
-  // portfolio links and the filter lab are unaffected. The upload code stays here for future testing, and the full
-  // upload-enabled version is kept on the branch claude/darkroom-photo-uploads. Turn on only after the controlled
-  // publishing test (Formless-User-Prompt-Studies, branch darkroom-publish-test) has passed.
-  const PHOTO_UPLOADS = false;
+  // Photo imports and photo publishing: on, since the controlled publishing test (repository
+  // Formless-User-Prompt-Studies, branch darkroom-publish-test) passed. Setting this to false switches them off again
+  // (with the second guard in js/owner.js); text records, editing and everything else work either way.
+  const PHOTO_UPLOADS = true;
   const PHOTOS_OFF = 'Photo imports and photo publishing are switched off in this release. Import Markdown, text or JSON notes instead.';
   const ASSET = /^assets\/darkroom\/[a-z0-9-]+\.jpg$/;
   const JPEG = /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/;
