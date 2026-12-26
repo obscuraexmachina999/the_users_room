@@ -1,3 +1,114 @@
 {
-  "records": []
+  "records": [
+    {
+      "id": "44c676e1-45b2-477e-ba4a-be493af29902",
+      "category": "recipes",
+      "collaborator": "meredith",
+      "title": "MORIYAMA REMIXED",
+      "body": "# MORIYAMA REMIXED\nCamera: Fujifilm X-T4 / X-Trans IV\nStatus: Field-tested\n\nFilm Simulation: ACROS + R\nMonochromatic Color: WC +9 / MG +5\nWhite Balance: Auto – Ambient Priority\nWB Shift: R 0 / B -5\nDynamic Range: DR200–DR400 (adaptive)\nHighlights: -2\nShadows: +4\nSharpness: +4\nHigh ISO NR: -4\nClarity: +5\nGrain: Strong / Large\nColor Chrome Effect: Strong\nColor Chrome FX Blue: Strong\n\nHeavy-texture, warm-toned monochrome for urban documentary work. DR and exposure adapt to the light; the other recipe values remain fixed.",
+      "date": "",
+      "source": "",
+      "series": "",
+      "image": ""
+    },
+    {
+      "id": "6b5ab2fd-28f1-4744-9c43-4d28372c8aa0",
+      "category": "recipes",
+      "collaborator": "meredith",
+      "title": "BLUE HOURS",
+      "body": "# BLUE HOURS\nCamera: Fujifilm X-T4 / X-Trans IV\nStatus: Field-tested\n\nFilm Simulation: Classic Negative\nDynamic Range: DR400\nD-Range Priority: Off\nWhite Balance: Daylight\nWB Shift: R -2 / B +3\nHighlights: -2\nShadows: -1\nColor: +4\nSharpness: -1\nHigh ISO NR: -4\nClarity: -2\nGrain: Weak / Small\nColor Chrome Effect: Weak\nColor Chrome FX Blue: Weak\n\nCool atmospheric color for dawn, urban environments, reflections and artificial lighting.",
+      "date": "",
+      "source": "",
+      "series": "",
+      "image": ""
+    },
+    {
+      "id": "5e4988d3-dddd-4dad-8148-999724065508",
+      "category": "recipes",
+      "collaborator": "meredith",
+      "title": "BLUE STEEL 001 / R2",
+      "body": "# BLUE STEEL 001 / R2\nCamera: Fujifilm X-T4 / X-Trans IV\nStatus: Locked; initial night testing found limitations\n\nFilm Simulation: ACROS + R\nMonochromatic Color: WC -9 / MG 0\nDynamic Range: DR200\nWhite Balance: Auto\nHighlights: +1\nShadows: +3\nSharpness: -2\nHigh ISO NR: -4\nClarity: 0\nGrain: Strong / Large\nColor Chrome Effect: Off\nColor Chrome FX Blue: Off\n\nCold blue monochrome with aggressive shadows and pronounced grain. Better suited to daylight and transitional light than full darkness.",
+      "date": "",
+      "source": "",
+      "series": "",
+      "image": ""
+    },
+    {
+      "id": "2f1cd8e1-360b-451e-be81-fa32c52411ce",
+      "category": "recipes",
+      "collaborator": "meredith",
+      "title": "BOBBY'S ASTIA — VERDANT THRESHOLD",
+      "body": "# BOBBY'S ASTIA — VERDANT THRESHOLD\nCamera: Fujifilm X-T4 / X-Trans IV\nStatus: User-locked original version\n\nFilm Simulation: ASTIA / Soft\nDynamic Range: DR400\nWhite Balance: 5000K\nWB Shift: R -2 / B -3\nHighlights: -2\nShadows: +1\nColor: +2\nSharpness: -1\nHigh ISO NR: -4\nClarity: 0\nGrain: Weak / Small\nColor Chrome Effect: Strong\nColor Chrome FX Blue: Weak\n\nLuminous chartreuse foliage, olive shadows, earthy browns and restrained blue-gray backgrounds.",
+      "date": "",
+      "source": "",
+      "series": "",
+      "image": ""
+    },
+    {
+      "id": "8219de18-3368-4ae2-a931-4ba69d6bc971",
+      "category": "recipes",
+      "collaborator": "meredith",
+      "title": "PALE FIRE DAWN",
+      "body": "# PALE FIRE DAWN\nCamera: Fujifilm X-T4 / X-Trans IV\nStatus: Initial field validation passed\n\nFilm Simulation: ETERNA Bleach Bypass\nDynamic Range: DR400\nWhite Balance: 4500K\nWB Shift: R +3 / B -2\nHighlights: -2\nShadows: 0\nColor: +2\nSharpness: -2\nHigh ISO NR: -4\nClarity: 0\nGrain: Weak / Small\nColor Chrome Effect: Strong\nColor Chrome FX Blue: Weak\n\nCold metallic shadows and subdued warm highlights, developed specifically for sunrise and transitional urban light.",
+      "date": "",
+      "source": "",
+      "series": "",
+      "image": ""
+    },
+    {
+      "id": "f25e1bde-8092-4683-ad48-b421cf2f91a9",
+      "category": "recipes",
+      "collaborator": "meredith",
+      "title": "SHINJUKU 1600 — ORIGINAL",
+      "body": "# SHINJUKU 1600 — ORIGINAL\nCamera: Fujifilm X-T4 / X-Trans IV\nStatus: Historical; predecessor to Moriyama Remixed\n\nFilm Simulation: ACROS + R\nMonochromatic Color: WC 0 / MG 0\nDynamic Range: DR200\nD-Range Priority: Off\nWhite Balance: Auto\nHighlights: +2\nShadows: +3\nSharpness: +1\nHigh ISO NR: -4\nClarity: +2\nGrain: Strong / Large\nColor Chrome Effect: Off\nColor Chrome FX Blue: Off\nISO: 1600 fixed\nStarting EV: -1/3\n\nOriginal MeredithGPT build, later reworked independently by Bobby into Moriyama Remixed.",
+      "date": "",
+      "source": "",
+      "series": "",
+      "image": ""
+    },
+    {
+      "id": "b70708dc-2ca3-4066-bbde-3bc053251cd0",
+      "category": "recipes",
+      "collaborator": "meredith",
+      "title": "RAINWASHED KODAK — FIELD VARIATION 01",
+      "body": "# RAINWASHED KODAK — FIELD VARIATION 01\nCamera: Fujifilm X-T1 / X-Trans II\nStatus: Field-tested historical variation\n\nFilm Simulation: Classic Chrome\nDynamic Range: DR200\nWhite Balance: 5600K\nWB Shift: R +1 / B -8\nHighlights: -1\nShadows: -1\nColor: +1\nSharpness: -1\nNoise Reduction: -2\nStarting ISO: 400\n\nPacific Northwest rainy daylight; faded olive, green-gray and amber tones. Altered in the field by Bobby from the original MeredithGPT foundation.",
+      "date": "",
+      "source": "",
+      "series": "",
+      "image": ""
+    },
+    {
+      "id": "136423e6-7119-46c0-bf76-3cecb56c6b8e",
+      "category": "recipes",
+      "collaborator": "meredith",
+      "title": "MIDNIGHT VELVET",
+      "body": "# MIDNIGHT VELVET\nCamera: Fujifilm X-T4 / X-Trans IV\nStatus: Historical development recipe\n\nFilm Simulation: ETERNA / Cinema\nDynamic Range: DR400\nWhite Balance: 3800K\nWB Shift: R -2 / B +3\nHighlights: -2\nShadows: -1\nColor: -3\nSharpness: -2\nHigh ISO NR: -4\nClarity: 0\nGrain: Weak / Small\nColor Chrome Effect: Weak\nColor Chrome FX Blue: Weak\nAuto ISO: 640–6400\nStarting EV: -1/3\n\nSoft muted night color, cool shadows and restrained artificial lighting. Suggested shutter floor: 1/30 for static subjects, 1/60 for movement.",
+      "date": "",
+      "source": "",
+      "series": "",
+      "image": ""
+    },
+    {
+      "id": "52babaf3-f49a-4dc8-960f-7ab62440f2d8",
+      "category": "recipes",
+      "collaborator": "meredith",
+      "title": "GLOOM//CHROME v0.1",
+      "body": "# GLOOM//CHROME v0.1\nCamera: Fujifilm X-T4 / X-Trans IV\nStatus: Experimental baseline\n\nFilm Simulation: Classic Chrome\nDynamic Range: DR400\nD-Range Priority: Off\nWhite Balance: Daylight\nWB Shift: R +2 / B -3\nHighlights: -2\nShadows: +2\nColor: -2\nSharpness: -1\nHigh ISO NR: -4\nClarity: 0\nGrain: Weak / Small\nColor Chrome Effect: Strong\nColor Chrome FX Blue: Weak\nMinimum ISO: 640\nStarting EV: -1/3 to -2/3\n\nMuted industrial documentary photography for rain, winter fog and overcast skies. The original baseline is unfiltered; later mist-filter revisions are not validated.",
+      "date": "",
+      "source": "",
+      "series": "",
+      "image": ""
+    },
+    {
+      "id": "dd529ccb-d4b2-4b12-8063-ddcd11d00e82",
+      "category": "recipes",
+      "collaborator": "meredith",
+      "title": "AEROCHROME//01 v1.0",
+      "body": "# AEROCHROME//01 v1.0\nCamera: Fujifilm X-T4 / X-Trans IV\nStatus: Experimental / untested\n\nFilm Simulation: Velvia / Vivid\nDynamic Range: DR200\nD-Range Priority: Off\nWhite Balance: Daylight\nWB Shift: R +9 / B +5\nHighlights: -1\nShadows: +1\nColor: +4\nSharpness: -2\nHigh ISO NR: -4\nClarity: 0\nGrain: Weak / Small\nColor Chrome Effect: Strong\nColor Chrome FX Blue: Strong\nAuto ISO: 320–3200\nStarting EV: 0 to +2/3\n\nA creative color experiment inspired by Kodak Aerochrome. A stock X-T4 cannot reproduce genuine false-color infrared or selectively turn green vegetation crimson through JPEG settings alone. Post-processing or specialized infrared equipment is needed for that effect.",
+      "date": "",
+      "source": "",
+      "series": "",
+      "image": ""
+    }
+  ]
 }
