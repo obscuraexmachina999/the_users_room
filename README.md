@@ -69,6 +69,28 @@ The YouTube section is a channel-based TV, programmed in `data/tv.json`.
 - Only YouTube video links are accepted (see [SECURITY.md](SECURITY.md)). If `data/tv.json` is
   missing, the set shows the featured videos in `data/links.json` as one channel.
 
+## The TV Room (Door 4)
+
+Out of the room by the EXIT, then **Door 4** on the right of the hallway (address `#tvroom`).
+
+- **The television** (or the remote on the coffee table, or **Broadcast**) shows the same channels
+  as On Air, with the same rules: CH ◄ / ► or the numbered presets, a video only when pressed,
+  from `youtube-nocookie.com`, each channel playing only its own program. The programming is still
+  edited on On Air (owner mode shows a link to it).
+- **The bookshelves** (or **The Library**) hold the fictional works: The Singularity Farm, and the
+  books that live elsewhere (The User's Room and The FUA Ezine on Tumblr, 40mm Too Close on
+  Substack), which open in a new tab. A work has a summary, an optional cover and its chapters or
+  updates in reading order, each with writing (Markdown, shown safely) and an optional image.
+- **The closet door** (on the right wall, or the HUD button) goes straight back to The User's Room.
+
+**Owner mode:** the Library editor is under the shelf. Add a work, or open one and **+ Add entry**
+for a new chapter or update: title, date, writing and, if you like, an image and caption. It is a
+draft in this browser, shown on the shelf as a preview, and goes live with ⇪ Publish and the usual
+review. Images are files in `assets/library/` (see its README): add the file there, then type its
+path, such as `assets/library/farm-cover.webp`. Nothing outside that folder is shown, so a picture
+can never come from another site. In-browser photo upload follows the Darkroom, once its
+controlled photo publishing test has passed.
+
 ## Stats
 
 Each dataset is a small table: the first column holds labels, every other column is a
@@ -126,6 +148,7 @@ Every section's content can be changed from the site itself, without touching co
 | Photography | The editor under the section: gear, the Stats numbers, film recipes, the cookbook link |
 | Support | The editor under the section: Substack, Ko-fi, Cash App, the social icons, the YouTube channel and On Air's fallback videos |
 | Forum | The editor under the section: boards, pinned posts (policies and notices included) and events |
+| The Library (TV Room) | The editor under the shelf: works, their chapters and updates, writing, images and links |
 | The hidden thank-you transmission | Import / Export, in the Owner mode panel |
 | Conspiracy wall | Inside the hidden room |
 
