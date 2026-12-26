@@ -1,0 +1,18 @@
+Sure, here is a comparison of two portrait recipes:
+
+| Recipe | Film Simulation | Highlight | Shadow | Color | Grain Effect | White Balance | Best for |
+|---|---|---|---|---|---|---|---|
+| Soft Portra | Pro Neg. Std | -1 | -1 | +1 | Weak, Small | Auto, +2 Red & -3 Blue | Skin tones |
+| Velvia Pop | Velvia | +1 | +2 | +4 | Off | Daylight, 0 Red & 0 Blue | Landscapes |
+
+And the settings for a single night recipe:
+
+**Neon Nights**
+
+| Setting | Value |
+|---|---|
+| Film Simulation | Classic Chrome |
+| Dynamic Range | DR200 |
+| Highlight | -1 |
+| Shadow | +2 |
+| White Balance | Fluorescent 3, -1 Red & +4 Blue |

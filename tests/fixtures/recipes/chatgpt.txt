@@ -1,0 +1,62 @@
+You said:
+Can you make me 3 Fujifilm recipes for my X-T4? Something warm for golden hour, a cool cinematic one and a black and white.
+ChatGPT said:
+
+Absolutely! Here are three recipes tuned for the X-T4 (X-Trans IV). 📸
+
+### 1. Golden Hour Gold
+A warm, nostalgic look inspired by Kodak Gold 200.
+
+- **Film Simulation:** Classic Chrome
+- **Dynamic Range:** DR400
+- **Highlight:** -1
+- **Shadow:** +1
+- **Color:** +3
+- **Noise Reduction:** -4
+- **Sharpening:** -1
+- **Clarity:** 0
+- **Grain Effect:** Strong, Small
+- **Color Chrome Effect:** Strong
+- **Color Chrome FX Blue:** Weak
+- **White Balance:** Daylight, +3 Red & -4 Blue
+- **ISO:** Auto, up to ISO 6400
+- **Exposure Compensation:** +1/3 to +2/3
+
+**Best for:** sunsets, portraits, warm interiors.
+
+---
+
+### 2. Blue Hour Cinema
+- **Film Simulation:** Eterna
+- **Dynamic Range:** DR400
+- **Highlight:** -2
+- **Shadow:** -1
+- **Color:** -2
+- **Grain Effect:** Weak, Small
+- **White Balance:** 4500K, -2 Red & +3 Blue
+- **Exposure Compensation:** -1/3
+
+Why it works: Eterna's low contrast keeps the shadows open.
+
+### 3. Street Mono
+1. Film Simulation – Acros+R
+2. Highlight – +1
+3. Shadow – +2
+4. Sharpening – +2
+5. Grain Effect – Strong, Large
+6. Monochromatic Color – WC 0, MG 0
+
+Want me to tweak any of these for night shooting?
+You said:
+Can you make Golden Hour Gold a bit less saturated?
+ChatGPT said:
+Sure! Here's the revised version:
+
+**Golden Hour Gold**
+Film Simulation: Classic Chrome
+Dynamic Range: DR400
+Highlight: -1
+Shadow: +1
+Color: +1
+Grain Effect: Strong, Small
+White Balance: Daylight, +3 Red & -4 Blue

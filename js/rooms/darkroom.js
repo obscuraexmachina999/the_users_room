@@ -249,6 +249,16 @@
       if(!Array.isArray(list))throw Error('JSON must be an array or an object with records.');
       return list.map(x=>record(x,kind,collaborator));
     }
+    // Film simulations: a pasted conversation (any AI) or notes become one record per recipe found in them.
+    if(kind==='recipes' && window.RecipePaste){
+      const found=window.RecipePaste.parse(t);
+      if(found.length){
+        const list=window.RecipePaste.latest(found).map(r=>record({title:r.name,body:window.RecipePaste.toText(r)},kind,collaborator));
+        list.forEach(r=>Object.defineProperty(r,'_recipe',{value:true}));
+        list.revised=found.length-list.length;
+        return list;
+      }
+    }
     const heading=t.match(/^#\s+(.+)$/m);
     return [record({title:heading?heading[1].trim():name.replace(/\.[^.]+$/,'')||'Imported notes',body:t},kind,collaborator)];
   }
@@ -271,15 +281,23 @@
           additions.push(...parseText(await f.text(),f.name,kind,collaborator));
         }else throw Error('Unsupported file: '+f.name);
       }
-      if(paste.trim())additions.push(...parseText(paste,'Pasted notes',kind,collaborator));
+      let revised=0;
+      if(paste.trim()){const got=parseText(paste,'Pasted notes',kind,collaborator);revised=got.revised||0;additions.push(...got);}
       if(!additions.length)throw Error('Select files or paste material first.');
+      // A recipe already in Film simulations (same title) isn't added twice.
+      const have=new Set(next.records.filter(r=>r.category==='recipes').map(r=>r.title.trim().toLowerCase()));
+      const fresh=additions.filter(r=>!(r._recipe && have.has(r.title.trim().toLowerCase())));
+      const recipes=fresh.filter(r=>r._recipe).length, skipped=additions.length-fresh.length;
+      if(!fresh.length)throw Error(`all ${skipped} recipe(s) in that text are already in Film simulations. Nothing was added.`);
+      additions.length=0;additions.push(...fresh);
       next.records.push(...additions);
       if(next.records.length>1000)throw Error('Archive is limited to 1,000 records per file.');
       const issues=checkRecords(next);if(issues.length)throw Error(issues[0]);
       if(window.PageEdit.recordOf(PATH)!==snap)throw Error('The draft changed in another editor. Your inputs are retained; review and retry.');
       if(!owner()||!window.PageEdit.adopt(PATH,next,prior?.base||base))throw Error('Draft not saved. Browser storage may be full. Inputs are retained; export a backup and try a smaller batch.');
       draft=next;$('#darkroomPaste').value='';$('#darkroomFiles').value='';
-      status.textContent=additions.length+' record(s) imported privately. Edit and preview before publishing.';
+      status.textContent=(recipes?`${recipes} recipe(s) found and imported privately, one record each`+(skipped?`; ${skipped} already in Film simulations skipped`:'')+(revised?`; ${revised} earlier version(s) replaced by the later one in the conversation`:'')+(additions.length>recipes?`; ${additions.length-recipes} other record(s)`:'')+'.'
+        :additions.length+' record(s) imported privately.'+(kind==='recipes'&&paste.trim()?' No recipes were found in the pasted text, so it was kept as one notes record.':''))+' Edit and preview before publishing.';
     } catch(e){status.textContent='Not saved: '+e.message;}
     finally{importing=false;$('#darkroomImport').disabled=false;}
   }

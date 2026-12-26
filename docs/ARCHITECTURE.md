@@ -32,6 +32,7 @@ Loaded in this order at the end of `index.html`. Each file is an IIFE that publi
 | `js/forum.js` | | Forum boards and pinned posts (read-only) |
 | `js/secret.js` | | Hidden terminal game and the conspiracy wall |
 | `js/quickfill.js` | | Quick journal entry |
+| `js/recipepaste.js` | `RecipePaste` | Finds film simulation recipes in pasted text (a conversation copied from any AI, notes, Markdown tables) by their settings. Pure text processing, nothing sent anywhere. Used by the Photography and Darkroom editors' paste box and by the Darkroom import (Film simulations) |
 | `js/owner.js` | `Owner` | Owner mode: publish to GitHub |
 | `js/app.js` | | Journal, routing, search, import/export, everything else |
 

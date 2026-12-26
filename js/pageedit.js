@@ -35,7 +35,7 @@
           { key: 'status', label: 'Status', type: 'select', required: true, options: () => [['current', 'In the bag'], ['sold', 'Sold']] },
           { key: 'note', label: 'Note', type: 'text', max: 300 },
         ] },
-        { key: 'recipes', label: 'Film recipes', type: 'list', item: 'recipe', max: 200, blank: () => ({ name: '', base: '', settings: {}, note: '' }), title: r => r.name || 'New recipe', fields: [
+        { key: 'recipes', label: 'Film recipes', type: 'list', item: 'recipe', max: 200, paste: { name: x => x.name, make: r => ({ name: r.name, base: r.base, settings: r.settings, note: r.note }) }, blank: () => ({ name: '', base: '', settings: {}, note: '' }), title: r => r.name || 'New recipe', fields: [
           { key: 'name', label: 'Name', type: 'text', max: 80, required: true },
           { key: 'base', label: 'Base film simulation', type: 'text', max: 80 },
           { key: 'settings', label: 'Settings', type: 'pairs', max: 80 },
@@ -45,6 +45,9 @@
     { path: 'data/darkroom.json', title: 'Darkroom archive', view: 'darkroom', mount: '#darkroomEditor', module: () => window.Darkroom,
       intro: 'Only approved public work belongs here. Imported content stays private until the existing Publish review. Photo files are staged separately from metadata.',
       fields: [{ key: 'records', label: 'Archive records', type: 'list', item: 'record', max: 1000,
+        // Pasted recipes become records in the Film simulations collection, their settings one per line.
+        paste: { hint: 'Each recipe you add becomes a record in the Film simulations collection, titled with its name, with its settings one per line in the notes.', name: x => (x.category === 'recipes' ? x.title : ''), make: r => ({ id: crypto.randomUUID(), category: 'recipes', collaborator: '', title: r.name, date: '', source: '', series: '', image: '',
+          body: window.RecipePaste.toText(r) }) },
         blank: () => ({ id: crypto.randomUUID(), category: 'studies', collaborator: '', title: '', body: '', date: '', source: '', series: '', image: '' }),
         title: r => r.title || 'New record', fields: [
           { key:'id', label:'Record ID', type:'text', required:true, pattern:/^[a-z0-9-]{1,80}$/ },
@@ -282,8 +285,46 @@
               <button class="btn small" type="button" data-pe="remove" data-pe-list="${esc(p)}" data-i="${i}">Remove this ${esc(f.item)}</button>
             </div></details></li>`).join('')}</ol>
         <button class="btn small" type="button" data-pe="add" data-pe-list="${esc(p)}"${f.max && v.length >= f.max ? ' disabled' : ''}>+ Add ${esc(f.item)}</button>
-        <span class="pe-err" data-pe-err="${esc(p)}" role="alert"></span></fieldset>`;
+        <span class="pe-err" data-pe-err="${esc(p)}" role="alert"></span>${f.paste ? pasteHtml(path, f, p, v, root) : ''}</fieldset>`;
     }).join('');
+  }
+  /* ---------- paste recipes from an AI conversation (js/recipepaste.js finds them; nothing leaves the browser) ---------- */
+  const nameKey = s => String(s || '').trim().toLowerCase();
+  function pasteHtml(path, f, p, list, root) {
+    const st = state[path].paste, id = `${fid(path, p)}-paste`;
+    const have = new Set(list.map(x => nameKey(f.paste.name(x))).filter(Boolean));
+    let found = '';
+    if (st.found && !st.found.length) found = `<p class="pe-paste-none">No recipes found in that text. A recipe needs at least three camera settings, one per line or in a table, such as <em>Film Simulation: Classic Chrome</em>, <em>Highlight: -1</em>, <em>Shadow: +1</em>, <em>Grain Effect: Weak, Small</em>.</p>`;
+    else if (st.found) {
+      const room = f.max ? Math.max(0, f.max - list.length) : Infinity;
+      found = `<fieldset class="pe-paste-found"><legend>Found ${st.found.length} recipe${st.found.length === 1 ? '' : 's'}: tick the ones to add</legend><ol>${st.found.map((r, i) => {
+        const n = Object.keys(r.settings).length, why = have.has(nameKey(r.name)) ? 'already in your list' : r.earlier ? 'a later version follows in the conversation' : '';
+        return `<li><label><input type="checkbox" data-pe-paste-pick="${i}"${why ? '' : ' checked'}> <span><strong>${esc(r.name)}</strong>${r.base ? ` · ${esc(r.base)}` : ''} · ${n} setting${n === 1 ? '' : 's'}${why ? ` <span class="muted">(${esc(why)}, so not ticked)</span>` : ''}</span></label>
+          <details><summary>Show the settings</summary><dl class="pe-paste-settings">${r.base ? `<dt>Film Simulation</dt><dd>${esc(r.base)}</dd>` : ''}${Object.entries(r.settings).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>${r.note ? `<p class="muted small">${esc(r.note)}</p>` : ''}</details></li>`;
+      }).join('')}</ol>
+        <div class="row"><button class="btn small" type="button" data-pe="paste-add" data-pe-list="${esc(p)}"${room ? '' : ' disabled'}>Add the ticked recipes to the draft</button></div>
+        ${room === Infinity ? '' : `<p class="muted small">Room for ${room} more (the list holds at most ${f.max}).</p>`}
+        ${root.cookbook ? '<p class="muted small">While the cookbook link is set, the Film Recipes tab shows the cookbook instead of these recipe cards; the recipes are still saved and published with this file.</p>' : ''}</fieldset>`;
+    }
+    return `<details class="pe-paste"${st.open || st.found ? ' open' : ''}><summary>Paste recipes from an AI conversation</summary>
+      <p class="hint">Copy a whole conversation from ChatGPT, Claude, Gemini or any other AI (or notes, a web page, a table) and paste it here. Recipes are found by their settings and named from the heading above them. Nothing is sent anywhere: you choose which to add, and they go into this draft for you to check before publishing.${f.paste.hint ? ` ${esc(f.paste.hint)}` : ''}</p>
+      <label for="${id}">Pasted text for ${esc(byPath(path).title)}</label><textarea id="${id}" class="pe-paste-text" data-pe-paste-text rows="8" maxlength="${window.RecipePaste ? window.RecipePaste.MAX_TEXT : 500000}" spellcheck="false">${esc(st.text)}</textarea>
+      <div class="row"><button class="btn small" type="button" data-pe="paste-find" data-pe-list="${esc(p)}">Find recipes</button>${st.text || st.found ? ' <button class="btn small" type="button" data-pe="paste-clear">Clear</button>' : ''}</div>
+      <div role="status" aria-live="polite">${found}</div></details>`;
+  }
+  /** Keep what is typed in the paste box (and whether it is open) across re-renders. */
+  function rememberPaste(path) {
+    const b = box(path), st = state[path];
+    const t = b && b.querySelector('[data-pe-paste-text]'), d = b && b.querySelector('details.pe-paste');
+    if (t) st.paste.text = t.value;
+    if (d) st.paste.open = d.open;
+  }
+  /** Empty the paste box (state and the box on screen, so the next redraw doesn't bring the old text back). */
+  function resetPaste(path, open) {
+    const b = box(path), t = b && b.querySelector('[data-pe-paste-text]'), d = b && b.querySelector('details.pe-paste');
+    if (t) t.value = '';
+    if (d) d.open = open;
+    state[path].paste = { text: '', found: null, open };
   }
   const box = path => document.querySelector(`[data-pe-file="${path}"]`);
   function renderHead(path) {
@@ -302,6 +343,7 @@
     if (!owner()) { b.innerHTML = ''; return; }
     if (st.liveFailed) { b.innerHTML = `<h3>${esc(file.title)} (owner)</h3><p class="empty" role="status">The live ${esc(path.replace('data/', ''))} could not be loaded, so this editor is off: edits must start from the live version. Reload the page to try again.</p>`; return; }
     if (!st.work) { b.innerHTML = `<h3>${esc(file.title)} (owner)</h3><p class="muted">Loading the live version…</p>`; return; }
+    rememberPaste(path);
     b.innerHTML = `<h3>${esc(file.title)} (owner)</h3><p class="hint">${esc(file.intro)}</p><div class="pe-head"></div>
       <form class="pe-form" novalidate>${fieldsHtml(path, file.fields, st.work, '', st.work)}</form>
       <p class="pe-status${st.ok === false ? ' bad' : ''}" role="status">${esc(st.status || '')}</p>`;
@@ -391,6 +433,35 @@
         return;
       }
       case 'keep-mine': commitWork(path, true); return;
+      case 'paste-find': {
+        rememberPaste(path);
+        const text = st.paste.text;
+        if (!text.trim()) { st.paste.found = null; render(path); status(path, 'Paste a conversation into the box first.', false); return; }
+        const found = window.RecipePaste ? window.RecipePaste.parse(text) : [];
+        // When the conversation revises a recipe, the last version is the one ticked.
+        found.forEach((r, x) => { r.earlier = found.slice(x + 1).some(o => nameKey(o.name) === nameKey(r.name)); });
+        st.paste.found = found; st.paste.open = true;
+        render(path);
+        status(path, found.length ? `Found ${found.length} recipe${found.length === 1 ? '' : 's'} in the pasted text. Nothing is added until you press "Add the ticked recipes".` : 'No recipes found in the pasted text.', !!found.length);
+        const first = box(path).querySelector('[data-pe-paste-pick], .pe-paste-none');
+        if (first) first.focus && first.focus();
+        return;
+      }
+      case 'paste-clear': resetPaste(path, true); render(path); { const t = box(path).querySelector('[data-pe-paste-text]'); if (t) t.focus(); } return;
+      case 'paste-add': {
+        const found = st.paste.found || [];
+        const picked = [...box(path).querySelectorAll('[data-pe-paste-pick]')].filter(c => c.checked).map(c => found[+c.dataset.pePastePick]).filter(Boolean);
+        if (!picked.length) { status(path, 'Tick at least one recipe to add.', false); return; }
+        const room = lf.max ? Math.max(0, lf.max - list.length) : picked.length;
+        const adding = picked.slice(0, room);
+        for (const r of adding) list.push(unpack(lf.fields, lf.paste.make(r)));
+        resetPaste(path, false);
+        render(path);
+        const saved = commitWork(path);
+        const left = picked.length - adding.length;
+        if (saved) status(path, `Added ${adding.length} recipe${adding.length === 1 ? '' : 's'} to the draft${left ? `; ${left} did not fit (the list holds at most ${lf.max})` : ''}. Check them in the list, then press ⇪ Publish to send them to the live site.`, true);
+        return;
+      }
       default: return;
     }
     render(path);
@@ -525,7 +596,7 @@
     ctx = context || null;
     // Editors go at the end of their section; the hidden transmission's goes in the owner panel (its room is hidden).
     for (const f of FILES) {
-      state[f.path] = { live: null, liveFailed: false, work: null, showLive: false, status: '', ok: null, snap: 'null', dirty: false, conflict: false };
+      state[f.path] = { live: null, liveFailed: false, work: null, showLive: false, status: '', ok: null, snap: 'null', dirty: false, conflict: false, paste: { text: '', found: null, open: false } };
       const el = document.createElement('section');
       el.className = 'panel owner-only page-edit';
       el.dataset.peFile = f.path;
