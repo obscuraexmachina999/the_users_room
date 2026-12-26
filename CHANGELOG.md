@@ -3,6 +3,23 @@
 Semantic versioning; see [docs/MAINTENANCE.md](docs/MAINTENANCE.md#versioning). The site stays
 `0.x` until the owner declares it production-ready.
 
+## 0.14.0: Darkroom photo publishing on
+
+Numbered after the two branches still in review (#29: 0.11.3 and 0.12.0; #30: 0.13.0), so no number is used twice.
+
+### Darkroom
+- Photo imports and photo publishing are switched on (`PHOTO_UPLOADS = true`). The controlled publishing test
+  passed: Formless-User-Prompt-Studies, branch `darkroom-publish-test`, 48 of 48 checks, with synthetic
+  photographs and notes, against a test copy whose owner-publishing module pointed only at that branch.
+  Production was not touched during the test. See `docs/DARKROOM.md`.
+- Photos are re-encoded in the browser to JPEG (at most 1600 px), which drops camera, GPS, date and other
+  metadata, and get random asset names; each is committed with the archive in one conflict-checked commit.
+
+### Tests
+- The Darkroom publishing test now publishes a photograph carrying planted metadata and checks the uploaded
+  file has none, that it is its own asset and that the record points at it. It no longer assumes the live
+  archive is empty (it failed on main once the archive had records). The test GitHub mock keeps uploaded
+  blobs so tests can inspect them.
 ## 0.13.0: the TV Room and the Library (branch `claude/tv-room-library`, not on main, awaiting review)
 
 Independent of the recipe paste branch (`claude/editor-fixes-recipe-paste`, 0.11.3 and 0.12.0).

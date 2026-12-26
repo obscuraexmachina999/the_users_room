@@ -25,7 +25,7 @@ module.exports = { test, tests, assert, isolate, watchErrors };
 
 /* A fake GitHub API for owner-mode tests: no real credentials, no network. */
 function mockGitHub(initialFiles) {
-  const state = { head: 'c0', commits: { c0: { ...initialFiles } }, trees: {}, patches: [], failPatch: 0, log: [] };
+  const state = { head: 'c0', commits: { c0: { ...initialFiles } }, trees: {}, blobs: {}, patches: [], failPatch: 0, log: [] };
   let n = 0;
   const json = (status, body) => ({ status, contentType: 'application/json', body: JSON.stringify(body) });
   state.handler = route => {
@@ -43,7 +43,7 @@ function mockGitHub(initialFiles) {
     }
     const gc = p.match(/\/git\/commits\/(\w+)$/);
     if (m === 'GET' && gc) return route.fulfill(json(200, { sha: gc[1], tree: { sha: `t-${gc[1]}` } }));
-    if (m === 'POST' && p.endsWith('/git/blobs')) return route.fulfill(json(201, { sha: `b${++n}` }));
+    if (m === 'POST' && p.endsWith('/git/blobs')) { const sha = `b${++n}`; state.blobs[sha] = JSON.parse(req.postData()); return route.fulfill(json(201, { sha })); }
     if (m === 'POST' && p.endsWith('/git/trees')) { const body = JSON.parse(req.postData()); const sha = `t${++n}`; state.trees[sha] = body; return route.fulfill(json(201, { sha })); }
     if (m === 'POST' && p.endsWith('/git/commits')) {
       const body = JSON.parse(req.postData()); const sha = `c${++n}`;
