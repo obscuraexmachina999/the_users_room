@@ -210,8 +210,9 @@ test('recipes: pasting a conversation into the Darkroom import with Film simulat
   await page.goto(`${base}#darkroom`);
   await page.click('#darkroomManage');
   await page.waitForSelector('#darkroomEditor .pe-form');
-  const records = () => page.evaluate(() => (PageEdit.draftOf('data/darkroom.json') || { data: { records: [] } }).data.records);
-  const before = (await records()).length;
+  const live = JSON.parse(files['data/darkroom.json']).records;   // the live archive may already hold records, recipes included
+  const records = async () => (await page.evaluate(() => (PageEdit.draftOf('data/darkroom.json') || { data: null }).data)) ? (await page.evaluate(() => PageEdit.draftOf('data/darkroom.json').data.records)) : live;
+  const before = live.length, liveRecipes = live.filter(r => r.category === 'recipes').length;
   await page.selectOption('#darkroomCategory', 'recipes');
   await page.getByLabel('Paste notes, a whole AI conversation or a JSON record list').fill(fixture('chatgpt.txt'));
   await page.click('#darkroomImport');
@@ -256,7 +257,8 @@ test('recipes: pasting a conversation into the Darkroom import with Film simulat
   for (const x of await page.$$('#prBody input[data-pr-entry]')) if (await x.isChecked()) await x.uncheck();
   await page.click('#prGo'); await page.waitForFunction(() => /Published/.test(document.querySelector('#ownerStatus').textContent));
   const published = JSON.parse(gh.lastCommit.files['data/darkroom.json']);
-  assert.strictEqual(published.records.filter(r => r.category === 'recipes').length, 7, '6 recipes and the one notes record from text without recipes');
+  assert.strictEqual(published.records.filter(r => r.category === 'recipes').length, liveRecipes + 7, '6 recipes and the one notes record from text without recipes, on top of the live ones');
+  assert.deepStrictEqual(published.records.slice(0, before), live, 'the live records changed');
   assert.deepStrictEqual(validate(JSON.parse(read('schemas/darkroom.schema.json')), published), []);
   assert.deepStrictEqual(errors, [], errors.join(' | '));
   await ctx.close();
