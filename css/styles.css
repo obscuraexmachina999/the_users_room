@@ -1069,6 +1069,12 @@ body.notfound { min-height: 100vh; display: grid; place-items: center; backgroun
 .darkroom .room-hud h2 { margin: 0; font: 700 clamp(18px, 2.2vw, 28px)/1.1 var(--font-display); }
 .darkroom-image { aspect-ratio: 1776/1168; width: max(100vw, calc(100dvh * 1776 / 1168)); }
 @media (max-aspect-ratio: 1179/771) { .darkroom-image { width: calc(100dvh * 1776 / 1168); } }
+/* Objects near the picture's edges: their labels line up with the hotspot's outer side instead of its centre, so they
+   never run past the picture (a label past the right edge also widened the room and shifted the whole scene). */
+.darkroom [data-darkroom="archive"] .hs-label { left: auto; right: 0; transform: translate(0, 4px); }
+.darkroom [data-darkroom="studies"] .hs-label, .darkroom [data-darkroom="recipes"] .hs-label { left: 0; bottom: auto; top: calc(100% + 8px); transform: translate(0, 4px); }   /* below: clear of the title panel and the camera label */
+.darkroom :is([data-darkroom="archive"], [data-darkroom="studies"], [data-darkroom="recipes"]):is(:hover, :focus-visible) .hs-label,
+.room.labels :is([data-darkroom="archive"], [data-darkroom="studies"], [data-darkroom="recipes"]) .hs-label { transform: none; }
 .darkroom[data-safelight="off"] .scene-img { filter: var(--darkroom-filter, brightness(1)) brightness(.40) saturate(.85); }
 .darkroom .scene-img { filter: var(--darkroom-filter, brightness(1)); transition: filter .25s ease; }
 .darkroom-card { width: min(960px, calc(100vw - 2rem)); text-align: left; max-height: calc(100dvh - 2rem); }

@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   const $ = s => document.querySelector(s);
-  const page = $('#darkroomRoom'), room = $('#darkroomScene'), card = $('#darkroomCard');
+  const page = $('#darkroomRoom'), room = $('#darkroomScene'), scene = room.querySelector('.darkroom-image'), card = $('#darkroomCard');
   if (!page || !room || !window.House) return;
   const PATH = 'data/darkroom.json';
   const SECTIONS = {gallery:'Exhibitions', gear:'Gear inventory', studies:'Studies and research',
@@ -314,7 +314,7 @@
   function enter(){
     const img=room.querySelector('img[data-src]');if(img){img.src=img.dataset.src;img.removeAttribute('data-src');}
     applyRoomEffect();room.removeAttribute('data-safelight');room.querySelector('[data-darkroom="secret"]').hidden=true;
-    requestAnimationFrame(()=>{room.scrollLeft=(room.scrollWidth-room.clientWidth)/2;});
+    requestAnimationFrame(()=>{room.scrollLeft=Math.max(0,(scene.offsetWidth-room.clientWidth)/2);});   // centre on the picture itself: a hidden hotspot label must not widen it
     load();
     window.Photo?.ready?.then(()=>{if(active==='gear'||active==='recipes')render();});
   }

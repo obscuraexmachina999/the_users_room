@@ -3,6 +3,23 @@
 Semantic versioning; see [docs/MAINTENANCE.md](docs/MAINTENANCE.md#versioning). The site stays
 `0.x` until the owner declares it production-ready.
 
+## 0.15.1: Darkroom edge gap
+
+Numbered after 0.15.0 (the Stairwell), so it doesn't reuse a number the open branches have (#29: 0.11.3 and 0.12.0; #30: 0.13.0).
+
+### Darkroom
+- At 1280 px wide (and widths up to about 1536 px), a dark strip showed down the right edge of the scene. The
+  lightbox label, hidden until hover, ran 15 px past the picture's right edge; that widened the room, and the
+  centring on entry then shifted the whole scene left by 8 px. Labels of objects near the edges (lightbox,
+  bookshelves, film boxes) now line up with their object's outer side, so none runs past the picture, and
+  centring measures the picture itself, so a label can never move the scene. Narrow screens were off-centre by
+  up to 16 px for the same reason; they now start exactly centred.
+- The bookshelves and film boxes labels sit below their objects: the bookshelves label was hidden under the title
+  panel, and the film boxes label covered the camera's.
+
+### Tests
+- A Darkroom test checks, at six window sizes, that the scene fills the window, starts centred and keeps every
+  label inside the picture.
 ## 0.15.0: the Stairwell
 
 ### House
