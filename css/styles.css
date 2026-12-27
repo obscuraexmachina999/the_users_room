@@ -1065,6 +1065,12 @@ body.notfound { min-height: 100vh; display: grid; place-items: center; backgroun
 .hidden-spaces ul { list-style: none; padding: 0; margin: .3rem 0; }
 .hidden-spaces li.unfound { color: var(--muted); }
 
+/* The Scrap Room (js/rooms/scraproom.js) */
+.scraproom .room-hud h2 { margin: 0; font: 700 clamp(18px, 2.2vw, 28px)/1.1 var(--font-display); letter-spacing: .02em; outline: none; }
+.scraproom-image { aspect-ratio: 1600/1052; width: max(100vw, calc(100dvh * 1600 / 1052)); }
+@media (max-aspect-ratio: 1179/771) { .scraproom-image { width: calc(100dvh * 1600 / 1052); } }
+.scraproom .hotspot[data-house-back] .hs-label { bottom: auto; top: -2.2em; }
+
 /* Darkroom — reuse the house scene and HUD; photographs remain the primary content. */
 .darkroom .room-hud h2 { margin: 0; font: 700 clamp(18px, 2.2vw, 28px)/1.1 var(--font-display); }
 .darkroom-image { aspect-ratio: 1776/1168; width: max(100vw, calc(100dvh * 1776 / 1168)); }

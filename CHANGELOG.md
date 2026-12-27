@@ -3,6 +3,17 @@
 Semantic versioning; see [docs/MAINTENANCE.md](docs/MAINTENANCE.md#versioning). The site stays
 `0.x` until the owner declares it production-ready.
 
+## 0.15.0: the Scrap Room behind Door 5
+
+### House
+- Door 5, the far door on the right of the hallway, opens onto the Scrap Room (`#scraproom`), whose window faces the
+  satellite dish. It is where the ideas that didn't make it go. No content yet: the only
+  thing to do is go back to the hallway, also when the room was opened by its address. Door 4 is left for the TV Room (#30).
+- On phones the room starts panned to the window.
+
+### Tests
+- `tests/browser/scraproom.test.js` (2); the hallway's door test knows which doors have rooms.
+
 ## 0.14.0: Darkroom photo publishing on
 
 Numbered after the two branches still in review (#29: 0.11.3 and 0.12.0; #30: 0.13.0), so no number is used twice.

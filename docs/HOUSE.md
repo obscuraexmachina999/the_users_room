@@ -42,6 +42,7 @@ Every room's artwork has to read as part of the same physical building:
 - **Consistent weather, nighttime lighting and surrounding buildings.**
 
 Room positions so far: The User's room opens onto the hallway. The Darkroom is the second door on the left, immediately past Door 3.
+The Scrap Room is Door 5, the far door on the right: the side of the house facing the satellite dish, so its window looks out at the dish. It is trashed on purpose: it is for ideas that didn't make it. Its only function for now is the way back to the hallway.
 
 ## How navigation behaves (reversible by design)
 
