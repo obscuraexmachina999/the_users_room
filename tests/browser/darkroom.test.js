@@ -206,3 +206,26 @@ test('darkroom: the Home button goes straight back into The User\'s Room, and Fo
   assert.deepStrictEqual(errors, [], errors.join(' | '));
   await ctx.close();
 });
+
+test('darkroom: the scene fills the window edge to edge, and every label stays inside the picture',async({browser,base})=>{
+  // A label past the right edge once widened the room by 15 px at 1280 wide, and centring then shifted the scene, leaving a dark strip.
+  for(const [width,height,panned] of [[1280,800,false],[1100,700,false],[1440,900,false],[1920,1080,false],[1024,768,true],[390,844,true]]){
+    const {ctx,page,errors}=await open(browser,base,{hash:'#darkroom',viewport:{width,height}});
+    await page.waitForSelector('#darkroomRoom:not([hidden])');
+    await page.waitForFunction(()=>{const i=document.querySelector('#darkroomScene img');return i.complete&&i.naturalWidth>1;});
+    await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+    const m=await page.evaluate(()=>{
+      const room=document.querySelector('#darkroomScene'),pic=room.querySelector('.darkroom-image');room.classList.add('labels');
+      const b=pic.getBoundingClientRect();
+      const out=[...room.querySelectorAll('.hotspot:not([hidden]) .hs-label')].map(l=>[l.closest('.hotspot').dataset.darkroom,l.getBoundingClientRect()])
+        .filter(([,r])=>r.left<b.left-0.5||r.right>b.right+0.5).map(([k])=>k);
+      return {scroll:room.scrollLeft,expected:Math.max(0,(pic.offsetWidth-room.clientWidth)/2),left:b.left,right:b.right,inner:innerWidth,out};
+    });
+    const at=`${width}x${height}`;
+    assert.deepStrictEqual(m.out,[],`${at}: labels outside the picture`);
+    assert.ok(Math.abs(m.scroll-m.expected)<=1,`${at}: the scene is not centred (scrollLeft ${m.scroll}, expected ${m.expected})`);
+    if(!panned){assert.ok(m.left<=0.5&&m.right>=m.inner-0.5,`${at}: the picture leaves a gap (${m.left}..${m.right} of ${m.inner})`);}
+    assert.deepStrictEqual(errors,[],errors.join(' | '));
+    await ctx.close();
+  }
+});
