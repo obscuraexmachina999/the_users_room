@@ -3,9 +3,9 @@
 Semantic versioning; see [docs/MAINTENANCE.md](docs/MAINTENANCE.md#versioning). The site stays
 `0.x` until the owner declares it production-ready.
 
-## 0.14.1: Darkroom edge gap
+## 0.15.1: Darkroom edge gap
 
-Numbered after 0.14.0, so it doesn't reuse a number the open branches have (#29: 0.11.3 and 0.12.0; #30: 0.13.0).
+Numbered after 0.15.0 (the Stairwell), so it doesn't reuse a number the open branches have (#29: 0.11.3 and 0.12.0; #30: 0.13.0).
 
 ### Darkroom
 - At 1280 px wide (and widths up to about 1536 px), a dark strip showed down the right edge of the scene. The
@@ -20,6 +20,20 @@ Numbered after 0.14.0, so it doesn't reuse a number the open branches have (#29:
 ### Tests
 - A Darkroom test checks, at six window sizes, that the scene fills the window, starts centred and keeps every
   label inside the picture.
+## 0.15.0: the Stairwell
+
+### House
+- The door at the end of the hallway opens onto the Stairwell (`#stairwell`), which only shows the AI-generated
+  portfolios: Meredith, Muse, Midjourney, or all of them, with a larger view of each piece and a link to the
+  Instagram profile. The hidden note under the same door still works.
+- The bottom of the stairs leads to another part of the house: under construction for now.
+- Turning around at the top of the stairs leads back into the upstairs hallway.
+- It shows the published pictures from the Darkroom's Experiments collection, so there is no new data file.
+- Owner mode: **+ Add a card** takes the AI used, an image and a brief description, and saves a private draft for the
+  usual review. Every card shares one design; only its image differs.
+
+### Tests
+- `tests/browser/stairwell.test.js`.
 
 ## 0.14.0: Darkroom photo publishing on
 
