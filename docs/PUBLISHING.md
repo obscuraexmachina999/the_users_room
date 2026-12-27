@@ -97,7 +97,7 @@ archive is never part of it.
 - Publishing does not remove anything from Git history: see the privacy notes in the
   [README](../README.md#on-air-television).
 
-## Section editors (Photography, links, Forum, hidden transmission) and shop settings
+## Section editors (Darkroom, links, Forum, hidden transmission) and shop settings
 
 These work like the TV programming. A draft remembers the live file it started from; the review
 compares against that record (an older one kept by owner mode does not override it); after a
@@ -128,7 +128,7 @@ For what the section forms do not cover, in the Owner mode panel. It never commi
 **Check and save as a draft** checks the JSON (schema, rules, duplicate ids, no new top-level
 keys) and saves it as that section's draft, starting from the version you loaded. Press
 ⇪ Publish to review and send it, with the same merge, conflict protection and checks as any
-other change. Only Photography, the links, the hidden transmission and the forum can be chosen;
+other change. Only the Darkroom's cameras, stats and recipes, the links, the hidden transmission and the forum can be chosen;
 the shop has its own tools, and the journal, code and configuration cannot be edited here.
 
 Neither editor replaces newer unpublished work without asking. Each records the exact stored

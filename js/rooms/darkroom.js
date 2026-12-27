@@ -1,5 +1,6 @@
 /* The Darkroom: a curated photographic archive, not a social feed. New material is held privately
- * in PageEdit drafts until the existing Owner review publishes it. The canonical camera timeline is photo.json. */
+ * in PageEdit drafts until the existing Owner review publishes it. The cameras, shooting stats and structured
+ * film recipes come from photo.json (js/photo.js); photography has no other home on the site. */
 (function () {
   'use strict';
   const $ = s => document.querySelector(s);
@@ -155,6 +156,12 @@
     if(r.body){const body=el('div',null,'darkroom-body');if(window.RoomMarkdown)body.innerHTML=window.RoomMarkdown(r.body);else body.textContent=r.body;article.append(body);}
     return article;
   }
+  /** Owner: from a section to the form behind it, in the Owner workspace. Closing still returns to the way in. */
+  function editPhoto(text){
+    const b=el('button',text,'btn small');b.type='button';b.dataset.darkroomEdit='';
+    b.addEventListener('click',()=>{open('owner',opener);$('#darkroomPhotoEditor').scrollIntoView({block:'start'});});
+    return b;
+  }
   function render() {
     if(!active)return;
     const box=$('#darkroomContent');box.replaceChildren();
@@ -171,12 +178,22 @@
       return;
     }
     if(owner() && draft)box.append(el('p','PRIVATE DRAFT PREVIEW — not published.','tube-preview'));
-    const photo=window.Photo?.snapshot()||{};
     if(active==='gear'){
-      const gear=el('div',null,'darkroom-grid');
-      for(const g of photo.gear||[])gear.append(recordCard({title:[g.brand,g.body].filter(Boolean).join(' '),body:g.note||'',series:g.status==='current'?'Current':'Retired / sold'}));
-      if(gear.childElementCount)box.append(el('h3','Camera timeline'),gear);
-      if(owner())box.append(link('Edit canonical camera inventory','#photo'));
+      if(window.Photo.failed())box.append(el('p','The cameras and stats could not load. Check your connection, then reload the page.','empty'));
+      else{
+        const stats=el('div',null,'stats photo-stats');stats.id='darkroomStats';stats.innerHTML=window.Photo.statsHTML();
+        const gear=el('div',null,'darkroom-grid');gear.id='darkroomGear';
+        for(const g of window.Photo.gear())gear.append(recordCard({title:[g.brand,g.body].filter(Boolean).join(' '),body:g.note,series:g.status==='current'?'Current':'Retired / sold'}));
+        box.append(el('h3','Shooting stats'),stats);
+        if(gear.childElementCount)box.append(el('h3','Camera timeline'),gear);
+      }
+      if(owner())box.append(editPhoto('Edit cameras and stats'));
+    }
+    let written=false;
+    if(active==='recipes'){
+      const html=window.Photo.recipesHTML();
+      if(html){const r=el('div');r.id='darkroomRecipes';r.innerHTML=html;box.append(r);written=true;}
+      if(owner())box.append(editPhoto('Edit film recipes'));
     }
     if(active==='gallery'){
       const a=link('View my 500px portfolio','https://500px.com/p/aviewfrombelow85?type=brand&theme=dark');
@@ -190,9 +207,6 @@
       const a=link('Browse my AI-generated work on Instagram','https://www.instagram.com/filius_caliginis_aeternae/');
       a.target='_blank';a.rel='noopener noreferrer';box.append(a);
     }
-    if(active==='recipes' && /^https:\/\/[^\s]+$/.test(photo.cookbook||'')) {
-      const a=link('Open The JPEG Alchemist Cookbook',photo.cookbook);a.target='_blank';a.rel='noopener noreferrer';box.append(a);
-    }
     if(aiSections.includes(active)){
       const tabs=el('div',null,'darkroom-ai-tabs');tabs.setAttribute('role','group');tabs.setAttribute('aria-label','AI collaborator');
       for(const [id,name] of [['all','All'],...Object.entries(COLLABORATORS)]){
@@ -204,7 +218,7 @@
     }
     if(!live && !draft){box.append(el('p',loadError?'The archive could not be loaded. Close and reopen to retry.':'Loading archive…','muted'));return;}
     const list=records().filter(r=>r.category===active && (!aiSections.includes(active)||aiTab[active]==='all'||r.collaborator===aiTab[active]));
-    if(!list.length){box.append(el('p',active==='gear'?'No additional inventory entries published.':'Nothing has been published to this collection yet.','empty'));return;}
+    if(!list.length){if(!written)box.append(el('p',active==='gear'?'No additional inventory entries published.':'Nothing has been published to this collection yet.','empty'));return;}
     // The series order is owner-controlled; show each named series as its own contact sheet.
     const groups=new Map();
     for(const r of list){const k=r.series||'';if(!groups.has(k))groups.set(k,[]);groups.get(k).push(r);}
@@ -316,7 +330,6 @@
     applyRoomEffect();room.removeAttribute('data-safelight');room.querySelector('[data-darkroom="secret"]').hidden=true;
     requestAnimationFrame(()=>{room.scrollLeft=(room.scrollWidth-room.clientWidth)/2;});
     load();
-    window.Photo?.ready?.then(()=>{if(active==='gear'||active==='recipes')render();});
   }
   room.querySelectorAll('[data-darkroom]').forEach(b=>b.addEventListener('click',()=>{
     const k=b.dataset.darkroom;
@@ -335,6 +348,6 @@
     $('#darkroomFiles').accept='.md,.txt,.json,text/markdown,text/plain,application/json';
     const lab=document.querySelector('label[for="darkroomFiles"]');if(lab)lab.textContent='Import Markdown, text or structured JSON (photo imports are off in this release)';
   }
-  window.Darkroom={addCard,preview,preparePublish,normalizePublished,checkRecords,photoUploads:PHOTO_UPLOADS};
-  window.House.register({id:'darkroom',hash:'darkroom',el:page,enter,leave:()=>close(true),escape:()=>close()});
+  window.Darkroom={addCard,preview,refresh:()=>{if(active==='gear'||active==='recipes')render();},preparePublish,normalizePublished,checkRecords,photoUploads:PHOTO_UPLOADS};
+  window.House.register({id:'darkroom',hash:'darkroom',aliases:['photo'],el:page,enter,leave:()=>close(true),escape:()=>close()});
 })();

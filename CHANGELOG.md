@@ -3,6 +3,23 @@
 Semantic versioning; see [docs/MAINTENANCE.md](docs/MAINTENANCE.md#versioning). The site stays
 `0.x` until the owner declares it production-ready.
 
+## 0.15.1: photography lives in the Darkroom, and the JPEG Alchemist Cookbook is out
+
+### Photography
+- The main room has no photography section any more: the camera button, the Photography channel and its Gear, Stats and
+  Film Recipes tabs are gone. The camera stays in the picture, as scenery.
+- The Darkroom's Gear inventory shows the shooting stats above the camera timeline. Film recipes with settings, if any
+  are added, show as cards in Film simulations.
+- Owner mode: the editor for cameras, stats and recipes moved into the Darkroom's Owner workspace, with a button to it
+  from Gear inventory and Film simulations. `data/photo.json` keeps its place and content; drafts made before this
+  still open.
+- Old `#photo` links open the Darkroom (`aliases` in `House.register`).
+
+### The JPEG Alchemist Cookbook
+- Removed completely: its embed, its button in the Darkroom's Film simulations, the owner's Cookbook link field,
+  `cookbook` in `data/photo.json` and its schema, and the frame permission in the Content Security Policy. The privacy
+  post no longer lists it as an embedded service.
+
 ## 0.15.0: the Stairwell
 
 ### House

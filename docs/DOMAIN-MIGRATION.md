@@ -46,8 +46,8 @@ domain while it points at GitHub.
    (or set the custom domain under Settings → Pages, which creates the same file).
 3. `npm test`, push, review, merge with the owner's approval.
 
-Addresses that stay as they are: `js/owner.js` (the repository name for the GitHub API),
-GitHub profile links, and the cookbook address in `data/photo.json`.
+Addresses that stay as they are: `js/owner.js` (the repository name for the GitHub API)
+and GitHub profile links.
 
 ## 4. HTTPS
 
@@ -64,9 +64,6 @@ rather than turning HTTPS off.
      conspiracy wall edits (they are not in the backup).
   2. On the new address: import the backup, then turn owner mode on again with `?owner` and enter
      the token again.
-- **The cookbook embed** comes from `obscuraexmachina999.github.io`. It stays allowed in the
-  Content Security Policy `frame-src`. After the move it is a different origin from the site,
-  which is fine (it is sandboxed already).
 - **Search engines:** GitHub redirects the old `github.io` address to the custom domain, so links
   keep working. Submit the new sitemap in Google Search Console if wanted.
 - **Payment links and Stripe:** if a Stripe account lists the site address, update it there.

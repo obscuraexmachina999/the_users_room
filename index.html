@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Content Security Policy: scripts only from this site; see SECURITY.md before adding any outside service. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self' https:; frame-src https://www.youtube-nocookie.com https://*.substack.com https://ko-fi.com https://obscuraexmachina999.github.io; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self' https:; frame-src https://www.youtube-nocookie.com https://*.substack.com https://ko-fi.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>A Millennial AI User's Room</title>
   <meta name="description" content="An interactive late-night radio room: a working journal of prompt engineering and AI experience, with music reviews, writing, photography, a forum and a small bazaar.">
@@ -39,7 +39,6 @@
    <button class="hotspot" type="button" data-view="writing" style="left:0%;top:72.5%;width:20.5%;height:11.5%" aria-label="Creative Writing: Manuscript stack"><span class="hs-label"><span class="hs-obj">Manuscript stack</span> <span class="hs-name">Writing</span> <span class="hs-count"></span></span></button>
    <button class="hotspot" type="button" data-view="support" data-support-tab="donate" style="left:32.4%;top:60.6%;width:3.5%;height:6.4%" aria-label="Donate: Coffee mug"><span class="hs-label"><span class="hs-obj">Coffee mug</span> <span class="hs-name">Donate</span></span></button>
    <button class="hotspot" type="button" data-view="support" data-support-tab="subscribe" style="left:51.2%;top:61%;width:7.6%;height:4.2%" aria-label="Subscribe: Newspaper"><span class="hs-label"><span class="hs-obj">Newspaper</span> <span class="hs-name">Subscribe</span></span></button>
-   <button class="hotspot" type="button" data-view="photo" style="left:21.5%;top:62.5%;width:8.5%;height:9.5%" aria-label="Photography: Camera"><span class="hs-label"><span class="hs-obj">Camera</span> <span class="hs-name">Photography</span></span></button>
    <button class="hotspot" type="button" data-view="youtube" style="left:17.5%;top:50%;width:9.5%;height:12%" aria-label="On Air: Receiver"><span class="hs-label"><span class="hs-obj">Receiver</span> <span class="hs-name">On Air</span></span></button>
    <button class="hotspot" type="button" data-view="forum" style="left:52%;top:76%;width:30%;height:22%" aria-label="Forum: Bed"><span class="hs-label"><span class="hs-obj">Bed</span> <span class="hs-name">Forum</span></span></button>
    <button class="hotspot" type="button" data-view="forum" data-board="panic-room" style="left:94.5%;top:16%;width:5.5%;height:16%" aria-label="The Panic Room: Gas mask"><span class="hs-label"><span class="hs-obj">Gas mask</span> <span class="hs-name">The Panic Room</span></span></button>
@@ -146,6 +145,7 @@
     <label for="darkroomPaste">Paste notes or a JSON record list</label><textarea id="darkroomPaste" rows="5" placeholder="Paste notes, lists or a JSON record array…"></textarea>
     <div class="row"><button class="btn primary" id="darkroomImport" type="button">Import as private draft</button><button class="btn" id="darkroomBackup" type="button">Export draft / metadata JSON</button><a class="btn" href="#import">Review and publish in Owner Mode</a></div>
     <p id="darkroomImportStatus" role="status"></p>
+    <div id="darkroomPhotoEditor"></div>
     <div id="darkroomEditor"></div>
   </div>
  </div>
@@ -219,7 +219,6 @@
     <button class="tab" type="button" data-view="conversation">Conversations</button>
     <button class="tab" type="button" data-view="music">Music</button>
     <button class="tab" type="button" data-view="writing">Writing</button>
-    <button class="tab" type="button" data-view="photo">Photography</button>
     <button class="tab" type="button" data-view="youtube">On Air</button>
     <button class="tab" type="button" data-view="forum">Forum</button>
     <button class="tab" type="button" data-view="shop">Bazaar</button>
@@ -444,21 +443,6 @@
       </div>
     </section>
 
-    <!-- Photography -->
-    <section class="view" id="view-photo">
-      <div class="section-head"><h2>Photography</h2></div>
-      <p class="hint">Chasing light since March 2025: the cameras, the numbers and the operator's own Fujifilm film simulations.</p>
-      <div class="genre-tabs" role="tablist" aria-label="Photography">
-        <button type="button" class="genre-tab" role="tab" data-photo="gear">Gear</button>
-        <button type="button" class="genre-tab" role="tab" data-photo="stats">Stats</button>
-        <button type="button" class="genre-tab" role="tab" data-photo="recipes">Film Recipes</button>
-      </div>
-      <p><a class="btn small" href="#darkroom">Visit the Darkroom</a></p>
-      <div class="panel photo-panel" id="photoGear"></div>
-      <div class="stats photo-stats" id="photoStats" hidden></div>
-      <div class="panel photo-panel" id="photoRecipes" hidden></div>
-    </section>
-
     <!-- On Air (YouTube) -->
     <section class="view" id="view-youtube">
       <div class="section-head"><h2>On Air</h2></div>
@@ -553,10 +537,10 @@
         </details>
         <details class="owner-details">
           <summary>Advanced: edit a page file as raw JSON</summary>
-          <p class="muted">Photography, the links, the forum and the hidden transmission have their own editors (in their sections, and above); use this only for what they do not cover. Load the file, edit it, then save it as a draft: it is checked against the file's schema and rules, and goes out only through ⇪ Publish, with the usual review. The shop is edited with its own tools.</p>
+          <p class="muted">The Darkroom's cameras and stats, the links, the forum and the hidden transmission have their own editors (in their sections, and above); use this only for what they do not cover. Load the file, edit it, then save it as a draft: it is checked against the file's schema and rules, and goes out only through ⇪ Publish, with the usual review. The shop is edited with its own tools.</p>
           <div class="row owner-row">
             <select id="ownerFile" aria-label="Settings file">
-              <option value="data/photo.json">Photography (gear, stats, cookbook link)</option>
+              <option value="data/photo.json">Darkroom: cameras, stats and film recipes</option>
               <option value="data/links.json">Links (Substack, Ko-fi, Cash App, socials, YouTube featured videos)</option>
               <option value="data/secret.json">Thank-you transmission (hidden message)</option>
               <option value="data/forum.json">Forum (boards, announcements, policies, events)</option>

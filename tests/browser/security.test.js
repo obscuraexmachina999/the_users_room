@@ -30,11 +30,13 @@ test('security: CSP present and no violations while using embeds and previews', 
   await page.click('[data-support="donate"]');
   await page.waitForSelector('#donateEmbed iframe');
   for (const sel of ['#subscribeEmbed iframe', '#donateEmbed iframe']) assert.ok(await page.getAttribute(sel, 'sandbox'), `${sel} is not sandboxed`);
-  // Cookbook embed: same origin as the site, so it must not get allow-same-origin
-  await page.goto(`${base}#photo`); await page.reload();
-  await page.click('[data-photo="recipes"]');
-  await page.waitForSelector('#photoRecipes iframe');
-  assert.doesNotMatch(await page.getAttribute('#photoRecipes iframe', 'sandbox'), /allow-same-origin/);
+  // Film simulations: nothing embedded
+  await page.goto(`${base}#darkroom`); await page.reload();
+  await page.waitForSelector('#darkroomRoom:not([hidden])');
+  await page.click('#darkroomScene [data-darkroom="recipes"]');
+  await page.waitForSelector('#darkroomContent .darkroom-record');
+  assert.strictEqual(await page.locator('#darkroomCard iframe').count(), 0);
+  assert.doesNotMatch(await page.textContent('#darkroomCard'), /cookbook/i);
   // A link preview picture from another site, which then fails to load and is removed
   await page.goto(`${base}#reference`); await page.reload();
   await page.evaluate(() => {
