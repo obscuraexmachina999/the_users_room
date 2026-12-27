@@ -17,7 +17,6 @@
   if (!page || !hall || !window.House) return;
   // Where each door leads, until its room exists: the name its notice shows.
   const DOORS = {
-    'door-3': { name: 'Door 3 · Radio Room' },
     'side-door': { name: 'The unmarked door' },
     'door-5': { name: 'Door 5' },
     'door-4': { name: 'Door 4' },

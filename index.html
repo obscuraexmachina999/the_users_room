@@ -74,7 +74,7 @@
   <div class="scene hall-scene">
    <img class="scene-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/hallway.jpg" width="1600" height="1052" alt="A dim, run-down hallway: numbered wooden doors on both sides, coats on hooks, maps with red string and old posters on peeling walls, a red rug leading to a door at the end with a thin red glow underneath.">
    <div class="hall-glow" aria-hidden="true"></div>
-   <button class="hotspot" type="button" data-door="door-3" style="left:8.7%;top:10%;width:12.1%;height:82%" aria-label="Door 3: Radio Room"><span class="hs-label"><span class="hs-obj">Door 3</span> <span class="hs-name">Radio Room</span></span></button>
+   <button class="hotspot" type="button" data-door="door-3" data-house-door="radio-room" style="left:8.7%;top:10%;width:12.1%;height:82%" aria-label="Door 3: Radio Room"><span class="hs-label"><span class="hs-obj">Door 3</span> <span class="hs-name">Radio Room</span></span></button>
    <button class="hotspot" type="button" data-door="side-door" data-house-door="darkroom" style="left:27.3%;top:20.5%;width:5.1%;height:61.5%" aria-label="The Darkroom"><span class="hs-label"><span class="hs-obj">Door</span> <span class="hs-name">Darkroom</span></span></button>
    <button class="hotspot" type="button" data-door="far-door" data-house-door="stairwell" style="left:43%;top:25.7%;width:9.6%;height:40%" aria-label="The door at the end: the Stairwell, AI-generated portfolios"><span class="hs-label"><span class="hs-obj">Door</span> <span class="hs-name">Stairwell</span></span></button>
    <button class="hotspot" type="button" data-door="door-5" style="left:65.3%;top:25.7%;width:4%;height:45.3%" aria-label="Door 5"><span class="hs-label"><span class="hs-obj">Door</span> <span class="hs-name">5</span></span></button>
@@ -111,6 +111,30 @@
  </div>
 </section>
 
+
+<section class="outside" id="radioRoom" hidden aria-labelledby="radioTitle">
+ <div class="room radioroom" id="radioScene">
+  <div class="scene radioroom-image">
+   <img class="scene-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/radioroom.jpg" width="1600" height="1052" alt="A cluttered radio room at night: a large shortwave radio with glowing amber dials, a microphone and a reel-to-reel recorder on a worn desk, headphones, maps and frequency charts on peeling walls, shelves of tapes, records and vacuum tubes, and rain on a small window over the city. A battered door on the left.">
+   <button class="hotspot" type="button" id="radioDoor" style="left:2%;top:7%;width:14%;height:86%" aria-label="Door: back to the hallway"><span class="hs-label"><span class="hs-obj">Door</span> <span class="hs-name">The Hallway</span></span></button>
+   <button class="hotspot" type="button" data-radio="radio" style="left:24.5%;top:42%;width:17.4%;height:19%" aria-label="Shortwave radio: Now receiving"><span class="hs-label"><span class="hs-obj">Shortwave radio</span> <span class="hs-name">Now receiving</span></span></button>
+   <button class="hotspot" type="button" data-radio="dial" style="left:42.3%;top:43%;width:14%;height:15%" aria-label="Frequency dial: Genres"><span class="hs-label"><span class="hs-obj">Frequency dial</span> <span class="hs-name">Genres</span></span></button>
+   <button class="hotspot" type="button" data-radio="reel" style="left:63.8%;top:39%;width:11.7%;height:20.2%" aria-label="Reel-to-reel recorder: Archive"><span class="hs-label"><span class="hs-obj">Reel-to-reel recorder</span> <span class="hs-name">Archive</span></span></button>
+   <button class="hotspot" type="button" data-radio="tapes" style="left:83.5%;top:4%;width:16.2%;height:54%" aria-label="Tape collection: Artists and genres"><span class="hs-label"><span class="hs-obj">Tape collection</span> <span class="hs-name">Artists and genres</span></span></button>
+   <button class="hotspot" type="button" data-radio="mic" style="left:57.8%;top:45.6%;width:5.8%;height:18.4%" aria-label="Microphone: Interviews"><span class="hs-label"><span class="hs-obj">Microphone</span> <span class="hs-name">Interviews</span></span></button>
+  </div>
+  <div class="room-hud">
+   <h2 id="radioTitle" tabindex="-1" data-house-title>The Radio Room</h2>
+   <p><span class="intro">Underground music, found and kept.</span><span class="pan-hint">Swipe sideways to look around.</span></p>
+   <div class="hud-row"><button class="btn small" type="button" data-house-back>◄ Back (Esc)</button><button class="btn small" type="button" data-house-home>⌂ The User's Room</button></div>
+  </div>
+ </div>
+ <div class="hall-card darkroom-card radio-card" id="radioCard" role="dialog" aria-modal="true" aria-labelledby="radioCardTitle" hidden>
+  <div class="darkroom-card-top"><h2 id="radioCardTitle" tabindex="-1">The Radio Room</h2><button class="btn small" type="button" id="radioClose">Close</button></div>
+  <p class="sr-only" id="radioSay" role="status"></p>
+  <div id="radioContent"></div>
+ </div>
+</section>
 
 <section class="outside" id="darkroomRoom" hidden aria-labelledby="darkroomTitle">
  <div class="room darkroom" id="darkroomScene">
@@ -1021,6 +1045,7 @@
   <script src="js/quickfill.js"></script>
   <script src="js/app.js"></script>
   <script src="js/rooms/hallway.js"></script>
+  <script src="js/rooms/radioroom.js"></script>
   <script src="js/rooms/darkroom.js"></script>
   <script src="js/rooms/stairwell.js"></script>
 </body>

@@ -1131,3 +1131,23 @@ body.notfound { min-height: 100vh; display: grid; place-items: center; backgroun
 .hud-exit { display: none; color: #ff4b3a; border-color: rgba(255, 75, 58, .75); font-family: var(--font-dot); font-weight: 700; letter-spacing: .06em; text-shadow: 0 0 6px rgba(255, 75, 58, .6); }
 .hud-exit:hover, .hud-exit:focus-visible { background: rgba(255, 75, 58, .14); color: #ff7a6c; }
 @media (max-aspect-ratio: 1179/771), (pointer: coarse) { .hud-exit { display: inline-flex; } }
+
+/* ---------- The Radio Room (js/rooms/radioroom.js) ---------- */
+.radioroom .room-hud h2 { margin: 0; font: 700 clamp(18px, 2.2vw, 28px)/1.1 var(--font-display); letter-spacing: .02em; outline: none; }
+.radioroom-image { aspect-ratio: 1600/1052; width: max(100vw, calc(100dvh * 1600 / 1052)); }
+@media (max-aspect-ratio: 1179/771) { .radioroom-image { width: calc(100dvh * 1600 / 1052); } }
+.radioroom #radioDoor .hs-label { left: 0; bottom: auto; top: 30%; transform: none; }
+.radioroom .hotspot[data-radio="tapes"] .hs-label { left: auto; right: 0; bottom: auto; top: calc(100% + 8px); transform: none; }
+.radioroom .hotspot[data-radio="mic"] .hs-label, .radioroom .hotspot[data-radio="radio"] .hs-label { bottom: auto; top: calc(100% + 8px); }
+.radioroom :is(#radioDoor, [data-radio="tapes"]):is(:hover, :focus-visible) .hs-label, .radioroom.labels :is(#radioDoor, [data-radio="tapes"]) .hs-label { transform: none; }
+.radio-card { width: min(720px, calc(100vw - 2rem)); }
+.radio-card h2 { overflow-wrap: anywhere; min-width: 0; }
+.radio-card h3 { margin: .7rem 0 .3rem; overflow-wrap: anywhere; }
+.radio-station { font-family: var(--font-dot); color: var(--accent-2); letter-spacing: .05em; }
+.radio-controls { flex-wrap: wrap; gap: .5rem; margin: .8rem 0; }
+.radio-list, .radio-directory { list-style: none; padding: 0; margin: .6rem 0 1rem; }
+.radio-list { display: grid; gap: .5rem; }
+.radio-directory { display: flex; flex-wrap: wrap; gap: .5rem; }
+.radio-tape { display: flex; flex-direction: column; gap: .15rem; width: 100%; padding: .55rem .8rem; text-align: left; cursor: pointer; font: inherit; color: var(--text); background: var(--bg-2); border: 1px solid var(--line); border-radius: 3px; overflow-wrap: anywhere; }
+.radio-tape:hover, .radio-tape:focus-visible { border-color: var(--text); box-shadow: 0 0 10px rgba(57, 255, 106, .3); outline: none; }
+.radio-body { line-height: 1.55; overflow-wrap: anywhere; }

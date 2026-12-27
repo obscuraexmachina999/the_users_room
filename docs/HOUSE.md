@@ -41,7 +41,17 @@ Every room's artwork has to read as part of the same physical building:
 - **Perspective changes** according to each room's position in the house.
 - **Consistent weather, nighttime lighting and surrounding buildings.**
 
-Room positions so far: The User's room opens onto the hallway. The Darkroom is the second door on the left, immediately past Door 3. The Stairwell is behind the door at the end of the hallway: you stand at the top of the stairs, looking down to a window with the dish in view.
+Room positions so far: The User's room opens onto the hallway. The Darkroom is the second door on the left, immediately past Door 3. The Radio Room is Door 3, the first door on the left: the side away from the dish, so its window shows only the city. The Stairwell is behind the door at the end of the hallway: you stand at the top of the stairs, looking down to a window with the dish in view.
+
+## The Radio Room
+
+The House's underground music discovery and archive (`js/rooms/radioroom.js`, `#radio-room`).
+
+- It has no data file of its own. It shows the **published music entries** of the journal (`data/journal.json`, type `music`): publish a music entry as usual and it appears here. Drafts and private entries are never shown, not even to the owner.
+- Shortwave radio: one entry at a time. Frequency dial: the genre the radio receives. Reel-to-reel recorder: every entry. Tape collection: by artist and by genre. The door: back to the hallway.
+- Genres are the Music section's own (`CATS.music` in `js/app.js`).
+- Links open the music's own site in a new tab. Nothing is embedded or loaded from outside.
+- Later: the microphone (interviews and commentary need somewhere to be kept) and filtering by region (entries have no region field).
 
 ## The Stairwell
 

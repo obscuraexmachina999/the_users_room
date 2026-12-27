@@ -261,6 +261,7 @@
     return out.join('\n');
   }
 
+  window.MusicGenres = { id: g => catId('music', g), name: id => catName('music', id) }; // the Radio Room files music under the same genres
   window.RoomMarkdown = markdown; // shared safe renderer for archived study notes
 
   /* ---------- Navigation ---------- */
