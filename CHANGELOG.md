@@ -43,13 +43,20 @@ Independent of the recipe paste branch (`claude/editor-fixes-recipe-paste`, 0.11
   address (such as `#hallway`).
 - A hotspot at the right edge of a scene (`.edge-right`) opens its label leftwards, so it no
   longer widens the scene.
+- Placement (QA): Door 4's label sits on the door, beside its number; it used to open above the
+  door, off the top of the window, at every screen size. The closet door's hotspot moves off the
+  window's curtain onto the strip of right wall beyond it, the wall the TV Room shares with The
+  User's Room (the picture has no closet door drawn). The fuse box label sits beside the box and the
+  big bookshelf's label sits on the shelves, below the title panel; both ran off the top on wide
+  screens.
 
 ### Owner editors
 - Fixed: filling in an id from a title redrew the form and dropped the field tapped next, so the
   first words typed in it were lost (Forum boards and posts, Library works and entries).
 
 ### Tests
-- `tests/browser/tvroom.test.js` (6). The hallway test knows Door 4 leads somewhere. The Darkroom
+- `tests/browser/tvroom.test.js` (7): the seventh checks, at six screen sizes, that every hallway
+  and TV Room label stays in view and the closet door is on the right wall. The hallway test knows Door 4 leads somewhere. The Darkroom
   publishing test no longer assumes the live archive is empty (it failed on main once the archive
   had records).
 

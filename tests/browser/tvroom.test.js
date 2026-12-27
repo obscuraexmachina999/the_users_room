@@ -256,3 +256,35 @@ test('tvroom: the owner adds a Singularity Farm update in the Library editor, pr
   assert.deepStrictEqual(errors, [], errors.join(' | '));
   await ctx.close();
 });
+
+test('tvroom: Door 4, the closet door and every hallway and TV Room label stay in view at common screen sizes', async ({ browser, base }) => {
+  // Door 4 reaches the top of the hallway picture: its label once sat above the window, out of sight at every size.
+  const ctx = await browser.newContext();
+  await isolate(ctx);
+  const page = await ctx.newPage(), errors = watchErrors(page);
+  for (const [width, height] of [[1280, 800], [1100, 700], [1440, 900], [1920, 1080], [1024, 768], [390, 844]]) {
+    await page.setViewportSize({ width, height });
+    for (const [hash, sel] of [['#hallway', '#hall'], ['#tvroom', '#tvRoomScene']]) {
+      await page.goto(base + hash); await page.reload();
+      await page.waitForSelector(`${sel} .scene-img`);
+      await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+      const out = await page.evaluate(s => {
+        const room = document.querySelector(s), pic = room.querySelector('.scene').getBoundingClientRect();
+        room.classList.add('labels');
+        const top = Math.max(pic.top, 0), bottom = Math.min(pic.bottom, innerHeight);
+        const bad = [...room.querySelectorAll('.hotspot:not([hidden]) .hs-label')].filter(l => {
+          const r = l.getBoundingClientRect();
+          return r.left < pic.left - .5 || r.right > pic.right + .5 || r.top < top - .5 || r.bottom > bottom + .5;
+        }).map(l => l.closest('.hotspot').getAttribute('aria-label'));
+        room.classList.remove('labels');
+        return bad;
+      }, sel);
+      assert.deepStrictEqual(out, [], `${width}x${height} ${hash}: labels out of view`);
+    }
+    // the closet door is on the TV Room's right wall, the wall it shares with The User's Room, clear of the window's curtain
+    const closet = await page.evaluate(() => { const h = document.querySelector('#tvRoomScene [data-house-home]'); return { left: parseFloat(h.style.left), width: parseFloat(h.style.width) }; });
+    assert.ok(closet.left >= 95 && closet.left + closet.width <= 100, `the closet door hotspot is not on the right wall (${closet.left}%)`);
+  }
+  assert.deepStrictEqual(errors, [], errors.join(' | '));
+  await ctx.close();
+});

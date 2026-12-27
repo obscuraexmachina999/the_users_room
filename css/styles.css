@@ -1037,7 +1037,8 @@ body.notfound { min-height: 100vh; display: grid; place-items: center; backgroun
 @keyframes hallPulse { 50% { opacity: .55; } }
 .hall .room-hud h2 { margin: 0; font: 700 clamp(18px, 2.2vw, 28px)/1.1 var(--font-display); letter-spacing: .02em; outline: none; }
 .hall .hotspot[data-door="door-4"] .hs-label, .hall .hotspot[data-hall="fuse"] .hs-label { left: auto; right: 0; transform: none; }
-.hall .hotspot[data-door="door-3"] .hs-label { top: 20%; bottom: auto; }
+.hall .hotspot[data-door="door-3"] .hs-label, .hall .hotspot[data-door="door-4"] .hs-label { top: 20%; bottom: auto; }   /* tall doors reach the top of the picture: label on the door, by its number */
+.hall .hotspot[data-hall="fuse"] .hs-label { bottom: auto; top: 25%; right: calc(100% + 8px); }   /* beside the box: above it runs off the top on wide screens, below it covers Door 5 */
 .hall .hotspot[data-house-home] .hs-label { bottom: auto; top: -2.2em; }
 .hall .hotspot[data-hall="glow"] .hs-label { bottom: auto; top: calc(100% + 8px); }
 .hall-card {
@@ -1132,4 +1133,6 @@ body.notfound { min-height: 100vh; display: grid; place-items: center; backgroun
 #libraryOwner[hidden] { display: none; }
 #libraryOwner .page-edit { margin-top: 1.2rem; }
 /* A hotspot at the right edge of a scene: its label opens leftwards, so it never widens the scene. */
+/* The big bookshelf fills the top-left corner: its label goes on the shelves, below the title panel. */
+.tvroom .hotspot.edge-left .hs-label, .tvroom .hotspot.edge-left:hover .hs-label, .tvroom .hotspot.edge-left:focus-visible .hs-label, .room.labels .tvroom-image .hotspot.edge-left .hs-label { left: 8px; bottom: auto; top: 30%; transform: none; }
 .hotspot.edge-right .hs-label, .hotspot.edge-right:hover .hs-label, .hotspot.edge-right:focus-visible .hs-label, .room.labels .hotspot.edge-right .hs-label { left: auto; right: 0; transform: none; }
