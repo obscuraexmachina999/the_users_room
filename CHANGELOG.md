@@ -3,6 +3,13 @@
 Semantic versioning; see [docs/MAINTENANCE.md](docs/MAINTENANCE.md#versioning). The site stays
 `0.x` until the owner declares it production-ready.
 
+## 0.15.1: the JPEG Alchemist Cookbook is out
+
+- Removed the cookbook completely: its embed on Photography's Film Recipes tab, its button in the Darkroom's Film
+  simulations, the owner's Cookbook link field, `cookbook` in `data/photo.json` and its schema, and the frame
+  permission in the Content Security Policy. The privacy post no longer lists it as an embedded service.
+- The Film Recipes tab shows recipe cards, if there are any, and points to the film simulations in the Darkroom.
+
 ## 0.15.0: the Stairwell
 
 ### House

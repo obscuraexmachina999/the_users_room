@@ -24,7 +24,7 @@ async function ownerPage(browser, base, { hash = 'photo', owner = true, gh = nul
   if (gh) await ctx.route('https://api.github.com/**', gh.handler);
   if (files) for (const [f, body] of Object.entries(files)) await ctx.route(u => u.hostname !== 'api.github.com' && u.pathname.endsWith(`/${f}`), r => r.fulfill({ status: 200, contentType: 'application/json', body }));
   await ctx.addInitScript(([own, tok, items]) => {
-    if (window.top !== window) return;   // not inside embedded frames (the sandboxed cookbook has no storage)
+    if (window.top !== window) return;   // not inside embedded frames (a sandboxed one may have no storage)
     if (sessionStorage.getItem('test.init')) return;
     sessionStorage.setItem('test.init', '1');
     if (own) { localStorage.setItem('fitm.owner.on', '1'); sessionStorage.setItem('fitm.owner.token', tok); }
@@ -147,7 +147,6 @@ test('pages: photography gear is edited in its own tab, previewed, checked, and 
 test('pages: film recipes with their settings, and removing items, change only what was edited', async ({ browser, base }) => {
   const { ctx, page, errors, dialogs } = await ownerPage(browser, base);
   const F = 'data/photo.json';
-  await set(page, F, 'cookbook', '');      // without a cookbook link the recipe cards show
   await press(page, F, 'add', 'recipes');
   await set(page, F, 'recipes.0.name', 'Kodachrome-ish');
   await set(page, F, 'recipes.0.base', 'Classic Chrome');
@@ -309,28 +308,28 @@ test('pages: live changes made elsewhere are kept, and edits made in another tab
   const gh = mockGitHub(files);
   const { ctx, page, errors } = await ownerPage(browser, base, { gh });
   await set(page, F, 'recipesMade', '14');                  // this browser's change
-  await set(page, F, 'cookbook', '');                       // and another one
+  await set(page, F, 'since', '2024-01');                   // and another one
   await review(page, base, ['photo.json']);
   const tab = await ctx.newPage();
   const errors2 = watchErrors(tab);
   await tab.goto(`${base}#photo`);
   await tab.waitForSelector(`${ED(F)} .pe-form`);
-  await set(tab, F, 'cookbook', live(F).cookbook);          // reverted in another tab during the review
+  await set(tab, F, 'since', live(F).since);                // reverted in another tab during the review
   assert.match(await publish(page), /Published/);
   const out = JSON.parse(gh.lastCommit.files[F]);
   assert.strictEqual(out.images, 99999, 'a live change made elsewhere was overwritten');
   assert.strictEqual(out.gear[0].note, 'Changed elsewhere.');
   assert.strictEqual(out.recipesMade, 14);
-  assert.strictEqual(out.cookbook, '', 'the commit should be what was reviewed');
+  assert.strictEqual(out.since, '2024-01', 'the commit should be what was reviewed');
   const d = (await drafts(page))[F];
   assert.ok(d && !d.publishedAt, 'the draft with the revert made during the review was dropped');
-  assert.strictEqual(d.data.cookbook, live(F).cookbook, 'the revert made during the review was lost');
+  assert.strictEqual(d.data.since, live(F).since, 'the revert made during the review was lost');
   assert.strictEqual(d.data.images, 99999, 'the draft did not pick up the live change');
   // The next review sends the revert, with no conflict.
   const row = await review(page, base, ['photo.json']);
   assert.strictEqual(await row('photo.json').locator('.pr-warn').count(), 0);
   assert.match(await publish(page), /Published/);
-  assert.strictEqual(JSON.parse(gh.lastCommit.files[F]).cookbook, live(F).cookbook);
+  assert.strictEqual(JSON.parse(gh.lastCommit.files[F]).since, live(F).since);
   assert.ok((await drafts(page))[F].publishedAt, 'a fully published draft should wait for the live site, then go');
   assert.deepStrictEqual([...errors, ...errors2], []);
   await ctx.close();

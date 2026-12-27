@@ -4,14 +4,13 @@
   const $ = s => document.querySelector(s);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const fmt = n => (Number.isFinite(n) ? n.toLocaleString('en-US') : '—');
-  let data = { cookbook: '', since: '', images: null, recipesMade: null, gear: [], recipes: [] };
+  let data = { since: '', images: null, recipesMade: null, gear: [], recipes: [] };
   let tab = 'gear';
   let failed = false;
 
   let live = null, draft = null;   // the published file, and the owner's draft shown as a preview (js/pageedit.js)
   function use(d) {
     data = {
-      cookbook: (() => { try { const u = new URL(String(d.cookbook || '')); return u.protocol === 'https:' ? u.href : ''; } catch (e) { return ''; } })(),
       since: /^\d{4}-\d{2}$/.test(d.since) ? d.since : '',
       images: Number.isFinite(+d.images) && d.images !== null && d.images !== '' ? +d.images : null,
       recipesMade: Number.isFinite(+d.recipesMade) && d.recipesMade !== null && d.recipesMade !== '' ? +d.recipesMade : null,
@@ -77,25 +76,9 @@
         ${r.note ? `<p class="muted">${esc(r.note)}</p>` : ''}
       </article>`).join('');
     const pending = made - data.recipes.length;
-    if (data.cookbook) {
-      if (box.dataset.src === data.cookbook) return;   // keep the loaded cookbook
-      box.innerHTML = `<p class="muted">${made} custom film simulations for Fujifilm X-Trans, from The JPEG Alchemist Cookbook.</p>
-        <div class="embed-frame cookbook-frame"></div>
-        <p><a class="btn primary" target="_blank" rel="noopener noreferrer">Open the cookbook ↗</a></p>`;
-      box.querySelector('a').href = data.cookbook;
-      const f = document.createElement('iframe');
-      f.src = data.cookbook; f.title = 'The JPEG Alchemist Cookbook'; f.loading = 'lazy';
-      f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-      // The cookbook lives on the same github.io origin as this site. Without allow-same-origin it runs as an
-      // opaque origin, so it cannot read this site's storage (where owner mode keeps its token).
-      f.setAttribute('sandbox', 'allow-scripts allow-popups allow-popups-to-escape-sandbox allow-forms allow-downloads');
-      box.querySelector('.cookbook-frame').appendChild(f);
-      box.dataset.src = data.cookbook;
-      return;
-    }
-    delete box.dataset.src;   // the cookbook is gone (a preview without it): load it afresh if it comes back
     box.innerHTML = (cards ? `<div class="recipe-grid">${cards}</div>` : '') +
-      (pending > 0 ? `<p class="empty">${pending} of ${made} custom film simulations, built for Fujifilm X-Trans sensors, are still to be written up here.</p>` : '');
+      (pending > 0 && cards ? `<p class="empty">${pending} of ${made} custom film simulations are still to be written up here.</p>` : '') +
+      '<p><a class="btn small" href="#darkroom">Film simulations in the Darkroom</a></p>';
   }
 
   function setTab(t) { if (['gear', 'stats', 'recipes'].includes(t)) tab = t; render(); }

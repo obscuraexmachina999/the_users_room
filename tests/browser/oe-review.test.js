@@ -110,7 +110,7 @@ test('OE-01: the advanced editor refuses what breaks the schema or the rules, an
   assert.deepStrictEqual(await page.$$eval('#ownerFile option', o => o.map(x => x.value)), ['data/photo.json', 'data/links.json', 'data/secret.json', 'data/forum.json']);
   // Schema: a wrong type, an unknown key, a non-https link.
   const photo = await rawLoad(page, base, 'data/photo.json');
-  for (const [bad, why] of [[{ ...photo, images: -4 }, /images/], [{ ...photo, gear: 'lots' }, /gear/], [{ ...photo, script: '<script>' }, /script/], [{ ...photo, cookbook: 'javascript:alert(1)' }, /cookbook|https/i]]) {
+  for (const [bad, why] of [[{ ...photo, images: -4 }, /images/], [{ ...photo, gear: 'lots' }, /gear/], [{ ...photo, script: '<script>' }, /script/], [{ ...photo, since: 'last spring' }, /since/i], [{ ...photo, cookbook: 'https://example.com/' }, /cookbook/i]]) {
     const msg = await rawSave(page, bad);
     assert.match(msg, /Not saved/, `accepted: ${JSON.stringify(bad).slice(0, 80)}`);
     assert.match(msg, why);

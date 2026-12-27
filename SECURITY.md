@@ -45,7 +45,7 @@ page. Expect a reply within 7 days. Only the latest version on the `main` branch
 **Page hardening**
 - Content Security Policy (meta tag in `index.html` and `404.html`):
   - Scripts load only from this site. No inline scripts or inline event handlers are used.
-  - Frames are limited to YouTube (privacy-enhanced domain), Substack, Ko-fi and the operator's cookbook.
+  - Frames are limited to YouTube (privacy-enhanced domain), Substack and Ko-fi.
   - Plugins (`object-src`) are blocked, and `base-uri` and `form-action` are restricted to this site.
   - `connect-src` allows any `https:` host. The Import tab's "Fetch from URL" feature needs this. Fetches
     are made without cookies (`credentials: 'omit'`).
@@ -71,8 +71,6 @@ page. Expect a reply within 7 days. Only the latest version on the `main` branch
 - Every embedded frame is sandboxed:
   - YouTube: scripts, its own origin, presentation and pop-ups.
   - Substack and Ko-fi: scripts, their own origin, forms and pop-ups.
-  - The cookbook is served from the same `github.io` origin as this site, so it is sandboxed *without*
-    `allow-same-origin` and cannot read this site's storage.
 - Exported CSV cells that start with `= + - @` are prefixed so spreadsheets do not run them as formulas.
 
 **Data hygiene** (checked by `npm run test:static` on every push):

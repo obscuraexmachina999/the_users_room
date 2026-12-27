@@ -190,9 +190,6 @@
       const a=link('Browse my AI-generated work on Instagram','https://www.instagram.com/filius_caliginis_aeternae/');
       a.target='_blank';a.rel='noopener noreferrer';box.append(a);
     }
-    if(active==='recipes' && /^https:\/\/[^\s]+$/.test(photo.cookbook||'')) {
-      const a=link('Open The JPEG Alchemist Cookbook',photo.cookbook);a.target='_blank';a.rel='noopener noreferrer';box.append(a);
-    }
     if(aiSections.includes(active)){
       const tabs=el('div',null,'darkroom-ai-tabs');tabs.setAttribute('role','group');tabs.setAttribute('aria-label','AI collaborator');
       for(const [id,name] of [['all','All'],...Object.entries(COLLABORATORS)]){
