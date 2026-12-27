@@ -1095,6 +1095,18 @@ body.notfound { min-height: 100vh; display: grid; place-items: center; backgroun
 .darkroom-lab-photo { display:block; max-height:48dvh; width:100%; object-fit:contain; background:#0b0b0b; margin-bottom:.75rem; }
 
 .darkroom-ai-tabs { display:flex; flex-wrap:wrap; gap:.4rem; margin:.8rem 0; padding-bottom:.65rem; border-bottom:1px solid var(--line); }
+
+/* Stairwell: the hallway's scene and the Darkroom's card and grid; only the pieces themselves are new. */
+.stairwell .room-hud h2 { margin: 0; font: 700 clamp(18px, 2.2vw, 28px)/1.1 var(--font-display); outline: none; }
+.stairwell .hotspot[data-stairwell="all"] .hs-label { left: auto; right: 0; transform: none; }
+.stairwell .hotspot[data-stairwell="meredith"] .hs-label { bottom: auto; top: calc(100% + 8px); }
+.stairwell-piece { display: flex; flex-direction: column; gap: .35rem; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.stairwell-piece:hover, .stairwell-piece:focus-visible { border-color: var(--accent); }
+.stairwell-piece img { height: 240px; }
+.stairwell-name { overflow-wrap: anywhere; }
+.stairwell-nav { align-items: center; margin-bottom: .75rem; }
+#stairwellContent > img { display: block; width: 100%; max-height: 66dvh; object-fit: contain; background: #0b0b0b; }
+
 /* On phones and touch screens, and wherever the room pans (so the EXIT sign can be off-screen), the HUD carries a way out that is always in view. */
 .hud-exit { display: none; color: #ff4b3a; border-color: rgba(255, 75, 58, .75); font-family: var(--font-dot); font-weight: 700; letter-spacing: .06em; text-shadow: 0 0 6px rgba(255, 75, 58, .6); }
 .hud-exit:hover, .hud-exit:focus-visible { background: rgba(255, 75, 58, .14); color: #ff7a6c; }

@@ -41,7 +41,16 @@ Every room's artwork has to read as part of the same physical building:
 - **Perspective changes** according to each room's position in the house.
 - **Consistent weather, nighttime lighting and surrounding buildings.**
 
-Room positions so far: The User's room opens onto the hallway. The Darkroom is the second door on the left, immediately past Door 3.
+Room positions so far: The User's room opens onto the hallway. The Darkroom is the second door on the left, immediately past Door 3. The Stairwell is behind the door at the end of the hallway: you stand at the top of the stairs, looking down to a window with the dish in view.
+
+## The Stairwell
+
+It only shows the AI-generated portfolios (`js/rooms/stairwell.js`). The posters open Meredith, Muse, Midjourney, or everything.
+
+- The bottom of the stairs (`#stairsEnd`) leads to another part of the house, not designed yet. When that room is registered, give the button `data-house-door="<its id>"`. Nothing else in the scene is clickable; the ways back are in the HUD.
+- It has no data file or editor. It shows the **published pictures** in the Darkroom's **Experiments** collection (`data/darkroom.json`), sorted by AI collaborator.
+- To hang a piece: Darkroom → Owner workspace → destination **Experiments**, choose the AI collaborator, import the image, then review and publish. Without a collaborator it appears only under All.
+- Text-only records and private drafts stay in the Darkroom and never appear here.
 
 ## How navigation behaves (reversible by design)
 
