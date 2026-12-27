@@ -3,6 +3,21 @@
 Semantic versioning; see [docs/MAINTENANCE.md](docs/MAINTENANCE.md#versioning). The site stays
 `0.x` until the owner declares it production-ready.
 
+## 0.15.0: the Stairwell
+
+### House
+- The door at the end of the hallway opens onto the Stairwell (`#stairwell`), which only shows the AI-generated
+  portfolios: Meredith, Muse, Midjourney, or all of them, with a larger view of each piece and a link to the
+  Instagram profile. The hidden note under the same door still works.
+- The bottom of the stairs leads to another part of the house: under construction for now.
+- Turning around at the top of the stairs leads back into the upstairs hallway.
+- It shows the published pictures from the Darkroom's Experiments collection, so there is no new data file.
+- Owner mode: **+ Add a card** takes the AI used, an image and a brief description, and saves a private draft for the
+  usual review. Every card shares one design; only its image differs.
+
+### Tests
+- `tests/browser/stairwell.test.js`.
+
 ## 0.14.0: Darkroom photo publishing on
 
 Numbered after the two branches still in review (#29: 0.11.3 and 0.12.0; #30: 0.13.0), so no number is used twice.

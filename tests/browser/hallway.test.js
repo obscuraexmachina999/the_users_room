@@ -45,9 +45,9 @@ test('hallway: each door leads somewhere of its own; doors without a room yet sa
   await page.waitForSelector('#outside:not([hidden])');
   const doors = await page.$$eval('#hall .hotspot[data-door]', els => els.map(e => e.dataset.door));
   assert.deepStrictEqual(doors, ['door-3', 'side-door', 'far-door', 'door-5', 'door-4']);
-  // Doors with a room walk into it (the Darkroom, Door 4's TV Room); the rest are under construction.
-  assert.deepStrictEqual(await page.$$eval('#hall .hotspot[data-house-door]', els => els.map(e => [e.dataset.door, e.dataset.houseDoor])), [['side-door', 'darkroom'], ['door-4', 'tvroom']]);
-  const built = ['side-door', 'door-4'];
+  // Doors with a room walk into it (the Darkroom, the Stairwell, Door 4's TV Room); the rest are under construction.
+  assert.deepStrictEqual(await page.$$eval('#hall .hotspot[data-house-door]', els => els.map(e => [e.dataset.door, e.dataset.houseDoor])), [['side-door', 'darkroom'], ['far-door', 'stairwell'], ['door-4', 'tvroom']]);
+  const built = ['side-door', 'far-door', 'door-4']; // the Darkroom, the Stairwell and the TV Room
   const names = [];
   for (const d of doors.filter(d => !built.includes(d))) {
     await page.click(`#hall .hotspot[data-door="${d}"]`);
@@ -87,7 +87,7 @@ test('hallway: lights out at the fuse box, follow the red glow, solve the riddle
   }
   await page.waitForSelector('#riddleThanks:not([hidden])');
   assert.strictEqual(await page.textContent('#riddleTitle'), 'A thank-you note');
-  assert.ok((await page.textContent('#riddleNote')).includes('Thank you'));
+  assert.strictEqual((await page.textContent('#riddleNote')).trim(), data.thanks.message.trim());
   assert.strictEqual(await page.textContent('#riddleSig'), `— ${data.thanks.signature}`);
   // the find is counted on the Stats page, in this browser only
   await page.keyboard.press('Escape'); await page.keyboard.press('Escape');

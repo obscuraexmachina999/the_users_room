@@ -76,7 +76,7 @@
    <div class="hall-glow" aria-hidden="true"></div>
    <button class="hotspot" type="button" data-door="door-3" style="left:8.7%;top:10%;width:12.1%;height:82%" aria-label="Door 3: Radio Room"><span class="hs-label"><span class="hs-obj">Door 3</span> <span class="hs-name">Radio Room</span></span></button>
    <button class="hotspot" type="button" data-door="side-door" data-house-door="darkroom" style="left:27.3%;top:20.5%;width:5.1%;height:61.5%" aria-label="The Darkroom"><span class="hs-label"><span class="hs-obj">Door</span> <span class="hs-name">Darkroom</span></span></button>
-   <button class="hotspot" type="button" data-door="far-door" style="left:43%;top:25.7%;width:9.6%;height:40%" aria-label="The far door"><span class="hs-label"><span class="hs-obj">Door</span> <span class="hs-name">At the end</span></span></button>
+   <button class="hotspot" type="button" data-door="far-door" data-house-door="stairwell" style="left:43%;top:25.7%;width:9.6%;height:40%" aria-label="The door at the end: the Stairwell, AI-generated portfolios"><span class="hs-label"><span class="hs-obj">Door</span> <span class="hs-name">Stairwell</span></span></button>
    <button class="hotspot" type="button" data-door="door-5" style="left:65.3%;top:25.7%;width:4%;height:45.3%" aria-label="Door 5"><span class="hs-label"><span class="hs-obj">Door</span> <span class="hs-name">5</span></span></button>
    <button class="hotspot" type="button" data-door="door-4" data-house-door="tvroom" style="left:82.8%;top:2.6%;width:12.9%;height:90%" aria-label="Door 4: TV Room"><span class="hs-label"><span class="hs-obj">Door 4</span> <span class="hs-name">TV Room</span></span></button>
    <button class="hotspot" type="button" data-house-home style="left:30%;top:86%;width:24%;height:14%" aria-label="Behind you: back into The User's Room"><span class="hs-label"><span class="hs-obj">Behind you</span> <span class="hs-name">The User's Room</span></span></button>
@@ -171,6 +171,46 @@
   <div class="darkroom-card-top"><h2 id="tvRoomCardTitle" tabindex="-1">The TV Room</h2><button class="btn small" type="button" id="tvRoomClose">Close (Esc)</button></div>
   <div id="tvRoomContent"></div>
   <div id="libraryOwner" class="owner-only" hidden><div id="libraryEditor"></div></div>
+ </div>
+</section>
+
+<section class="outside" id="stairwellRoom" hidden aria-labelledby="stairwellTitle">
+ <div class="room stairwell" id="stairwellScene">
+  <div class="scene darkroom-image">
+   <img class="scene-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/stairwell.jpg" width="1600" height="1052" alt="A dim concrete stairwell seen from the top of the stairs: two large posters on each wall, a worn red runner down the steps, and a window at the bottom onto a rainy neon city with a satellite dish.">
+   <button class="hotspot" type="button" data-stairwell="meredith" style="left:7%;top:3%;width:19%;height:57%" aria-label="Red portrait poster: Meredith portfolio"><span class="hs-label"><span class="hs-obj">Red portrait poster</span> <span class="hs-name">Meredith portfolio</span></span></button>
+   <button class="hotspot" type="button" data-stairwell="muse" style="left:26.6%;top:30%;width:10.8%;height:41%" aria-label="City poster: Muse portfolio"><span class="hs-label"><span class="hs-obj">City poster</span> <span class="hs-name">Muse portfolio</span></span></button>
+   <button class="hotspot" type="button" data-stairwell="midjourney" style="left:71.8%;top:9.5%;width:8.4%;height:45%" aria-label="Cosmonaut poster: Midjourney portfolio"><span class="hs-label"><span class="hs-obj">Cosmonaut poster</span> <span class="hs-name">Midjourney portfolio</span></span></button>
+   <button class="hotspot" type="button" data-stairwell="all" style="left:80.4%;top:26%;width:18.6%;height:60%" aria-label="Satellite dish poster: All portfolios"><span class="hs-label"><span class="hs-obj">Satellite dish poster</span> <span class="hs-name">All portfolios</span></span></button>
+   <button class="hotspot" type="button" id="stairsEnd" style="left:47%;top:34%;width:15%;height:42%" aria-label="The bottom of the stairs: another part of the house"><span class="hs-label"><span class="hs-obj">Down the stairs</span> <span class="hs-name">Another part of the house</span></span></button>
+   <button class="hotspot" type="button" id="stairsTurn" style="left:32%;top:86%;width:30%;height:14%" aria-label="Turn around: back into the upstairs hallway"><span class="hs-label"><span class="hs-obj">Turn around</span> <span class="hs-name">Upstairs hallway</span></span></button>
+  </div>
+  <div class="room-hud">
+   <h2 id="stairwellTitle" tabindex="-1" data-house-title>The Stairwell</h2>
+   <p><span class="intro">AI-generated portfolios. Pick a poster.</span><span class="pan-hint">Swipe sideways to look around.</span></p>
+   <div class="hud-row"><button class="btn small" type="button" id="stairwellBack" data-house-back>◄ Back (Esc)</button><button class="btn small" type="button" id="stairwellHome" data-house-home>⌂ The User's Room</button><button class="btn small owner-only" type="button" id="stairwellAdd">+ Add a card</button></div>
+  </div>
+ </div>
+ <div class="hall-card darkroom-card" id="stairwellCard" role="dialog" aria-modal="true" aria-labelledby="stairwellCardTitle" hidden>
+  <div class="darkroom-card-top"><h2 id="stairwellCardTitle" tabindex="-1">AI-generated portfolios</h2><button class="btn small" type="button" id="stairwellClose">Close</button></div>
+  <p class="stairwell-status" id="stairwellStatus" role="status"></p>
+  <div id="stairwellContent"></div>
+  <form id="stairwellForm" class="stairwell-form" hidden>
+   <p class="hint">The card is a private draft in this browser until you publish it. Camera and location data are removed from the image.</p>
+   <label for="stairwellAi">AI used</label><select id="stairwellAi"><option value="meredith">Meredith</option><option value="muse">Muse</option><option value="midjourney">Midjourney</option><option value="other">Another AI…</option></select>
+   <div id="stairwellOtherRow" hidden><label for="stairwellOther">Its name (this card shows under All)</label><input type="text" id="stairwellOther" maxlength="60" autocomplete="off"></div>
+   <label for="stairwellFile">Image (JPEG, PNG or WebP)</label><input type="file" id="stairwellFile" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+   <label for="stairwellText">Brief description</label><textarea id="stairwellText" rows="4" maxlength="400"></textarea>
+   <div class="row"><button class="btn primary" type="submit" id="stairwellSave">Save card as draft</button><button class="btn" type="button" id="stairwellCancel">Cancel</button></div>
+  </form>
+ </div>
+ <div class="outside-card hall-card" id="stairsNotice" hidden role="dialog" aria-modal="true" aria-labelledby="stairsNoticeTitle">
+  <p class="outside-stripes" aria-hidden="true"></p>
+  <p class="muted">The bottom of the stairs</p>
+  <h2 id="stairsNoticeTitle" tabindex="-1">Under construction</h2>
+  <p>These stairs lead to another part of the house. It isn't open yet.</p>
+  <button class="btn primary" type="button" id="stairsNoticeClose">Back to the stairwell (Esc)</button>
+  <p class="outside-stripes" aria-hidden="true"></p>
  </div>
 </section>
 
@@ -1006,5 +1046,6 @@
   <script src="js/rooms/hallway.js"></script>
   <script src="js/rooms/darkroom.js"></script>
   <script src="js/rooms/tvroom.js"></script>
+  <script src="js/rooms/stairwell.js"></script>
 </body>
 </html>

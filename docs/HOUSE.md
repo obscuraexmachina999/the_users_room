@@ -41,7 +41,19 @@ Every room's artwork has to read as part of the same physical building:
 - **Perspective changes** according to each room's position in the house.
 - **Consistent weather, nighttime lighting and surrounding buildings.**
 
-Room positions so far: The User's room opens onto the hallway. The Darkroom is the second door on the left, immediately past Door 3. The TV Room is Door 4, on the right side of the hallway; a closet door in it leads back into The User's room.
+Room positions so far: The User's room opens onto the hallway. The Darkroom is the second door on the left, immediately past Door 3. The TV Room is Door 4, on the right side of the hallway; a closet door in it leads back into The User's room. The Stairwell is behind the door at the end of the hallway: you stand at the top of the stairs, looking down to a window with the dish in view.
+
+## The Stairwell
+
+It only shows the AI-generated portfolios (`js/rooms/stairwell.js`). The posters open Meredith, Muse, Midjourney, or everything.
+
+- The bottom of the stairs (`#stairsEnd`) leads to another part of the house, not designed yet. When that room is registered, give the button `data-house-door="<its id>"`. 
+- The top of the stairs (`#stairsTurn`) turns you around into the upstairs hallway, even when the stairwell was opened by its address.
+- It has no data file of its own. It shows the **pictures** in the Darkroom's **Experiments** collection (`data/darkroom.json`), sorted by AI collaborator.
+- To add a card in owner mode: **+ Add a card** (in the corner panel or any portfolio), choose the AI used, the image and a brief description, then save. It joins the Darkroom's private draft; **Review and publish** opens the usual review, where `darkroom.json` must be ticked. "Another AI" keeps the name you type as the record's source and shows the card only under All.
+- Every card looks the same (`.ai-card`): name plate, whole image, description. The image is never filtered or cropped.
+- To edit, reorder or remove a card: Darkroom → Owner workspace.
+- The owner sees draft cards here, marked Draft. Visitors only see published ones. Text-only records stay in the Darkroom.
 
 ## How navigation behaves (reversible by design)
 
