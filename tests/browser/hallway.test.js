@@ -46,7 +46,7 @@ test('hallway: each door without a room yet says it is under construction', asyn
   const doors = await page.$$eval('#hall .hotspot[data-door]', els => els.map(e => e.dataset.door));
   assert.deepStrictEqual(doors, ['door-3', 'side-door', 'far-door', 'door-5', 'door-4']);
   const names = [];
-  const built = ['side-door', 'far-door']; // the Darkroom and the Stairwell
+  const built = ['door-3', 'side-door', 'far-door']; // the Radio Room, the Darkroom and the Stairwell
   for (const d of doors.filter(d => !built.includes(d))) {
     await page.click(`#hall .hotspot[data-door="${d}"]`);
     await page.waitForSelector('#doorNotice:not([hidden])');
@@ -58,7 +58,6 @@ test('hallway: each door without a room yet says it is under construction', asyn
     assert.ok(await page.evaluate(d => document.activeElement.dataset.door === d, d), 'focus did not return to the door');
   }
   assert.strictEqual(new Set(names).size, doors.length - built.length, `doors share a destination: ${names}`);
-  assert.ok(names[0].includes('Radio Room'));
   assert.deepStrictEqual(errors, [], errors.join(' | '));
   await ctx.close();
 });

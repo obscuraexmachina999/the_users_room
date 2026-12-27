@@ -3,6 +3,18 @@
 Semantic versioning; see [docs/MAINTENANCE.md](docs/MAINTENANCE.md#versioning). The site stays
 `0.x` until the owner declares it production-ready.
 
+## 0.16.0: the Radio Room
+
+### House
+- Door 3 opens onto the Radio Room (`#radio-room`), for discovering and keeping underground music. The shortwave radio
+  receives one entry at a time, the frequency dial picks its genre, the reel-to-reel recorder holds the whole archive
+  and the tape collection lists artists and genres. The door leads back to the hallway.
+- It shows the journal's published music entries, so there is no new data file, dependency or embedded player.
+- The microphone (interviews and commentary) is in place but empty. Filtering by region is not built yet.
+
+### Tests
+- `tests/browser/radioroom.test.js`.
+
 ## 0.15.0: the Stairwell
 
 ### House
