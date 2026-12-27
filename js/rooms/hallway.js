@@ -19,7 +19,6 @@
   const DOORS = {
     'door-3': { name: 'Door 3 · Radio Room' },
     'side-door': { name: 'The unmarked door' },
-    'far-door': { name: 'The door at the end' },
     'door-5': { name: 'Door 5' },
     'door-4': { name: 'Door 4' },
   };
