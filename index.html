@@ -160,16 +160,26 @@
    <button class="hotspot" type="button" data-stairwell="midjourney" style="left:71.8%;top:9.5%;width:8.4%;height:45%" aria-label="Cosmonaut poster: Midjourney portfolio"><span class="hs-label"><span class="hs-obj">Cosmonaut poster</span> <span class="hs-name">Midjourney portfolio</span></span></button>
    <button class="hotspot" type="button" data-stairwell="all" style="left:80.4%;top:26%;width:18.6%;height:60%" aria-label="Satellite dish poster: All portfolios"><span class="hs-label"><span class="hs-obj">Satellite dish poster</span> <span class="hs-name">All portfolios</span></span></button>
    <button class="hotspot" type="button" id="stairsEnd" style="left:47%;top:34%;width:15%;height:42%" aria-label="The bottom of the stairs: another part of the house"><span class="hs-label"><span class="hs-obj">Down the stairs</span> <span class="hs-name">Another part of the house</span></span></button>
+   <button class="hotspot" type="button" id="stairsTurn" style="left:32%;top:86%;width:30%;height:14%" aria-label="Turn around: back into the upstairs hallway"><span class="hs-label"><span class="hs-obj">Turn around</span> <span class="hs-name">Upstairs hallway</span></span></button>
   </div>
   <div class="room-hud">
    <h2 id="stairwellTitle" tabindex="-1" data-house-title>The Stairwell</h2>
    <p><span class="intro">AI-generated portfolios. Pick a poster.</span><span class="pan-hint">Swipe sideways to look around.</span></p>
-   <div class="hud-row"><button class="btn small" type="button" id="stairwellBack" data-house-back>◄ Back (Esc)</button><button class="btn small" type="button" id="stairwellHome" data-house-home>⌂ The User's Room</button></div>
+   <div class="hud-row"><button class="btn small" type="button" id="stairwellBack" data-house-back>◄ Back (Esc)</button><button class="btn small" type="button" id="stairwellHome" data-house-home>⌂ The User's Room</button><button class="btn small owner-only" type="button" id="stairwellAdd">+ Add a card</button></div>
   </div>
  </div>
  <div class="hall-card darkroom-card" id="stairwellCard" role="dialog" aria-modal="true" aria-labelledby="stairwellCardTitle" hidden>
   <div class="darkroom-card-top"><h2 id="stairwellCardTitle" tabindex="-1">AI-generated portfolios</h2><button class="btn small" type="button" id="stairwellClose">Close</button></div>
+  <p class="stairwell-status" id="stairwellStatus" role="status"></p>
   <div id="stairwellContent"></div>
+  <form id="stairwellForm" class="stairwell-form" hidden>
+   <p class="hint">The card is a private draft in this browser until you publish it. Camera and location data are removed from the image.</p>
+   <label for="stairwellAi">AI used</label><select id="stairwellAi"><option value="meredith">Meredith</option><option value="muse">Muse</option><option value="midjourney">Midjourney</option><option value="other">Another AI…</option></select>
+   <div id="stairwellOtherRow" hidden><label for="stairwellOther">Its name (this card shows under All)</label><input type="text" id="stairwellOther" maxlength="60" autocomplete="off"></div>
+   <label for="stairwellFile">Image (JPEG, PNG or WebP)</label><input type="file" id="stairwellFile" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+   <label for="stairwellText">Brief description</label><textarea id="stairwellText" rows="4" maxlength="400"></textarea>
+   <div class="row"><button class="btn primary" type="submit" id="stairwellSave">Save card as draft</button><button class="btn" type="button" id="stairwellCancel">Cancel</button></div>
+  </form>
  </div>
  <div class="outside-card hall-card" id="stairsNotice" hidden role="dialog" aria-modal="true" aria-labelledby="stairsNoticeTitle">
   <p class="outside-stripes" aria-hidden="true"></p>

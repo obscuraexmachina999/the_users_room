@@ -47,10 +47,13 @@ Room positions so far: The User's room opens onto the hallway. The Darkroom is t
 
 It only shows the AI-generated portfolios (`js/rooms/stairwell.js`). The posters open Meredith, Muse, Midjourney, or everything.
 
-- The bottom of the stairs (`#stairsEnd`) leads to another part of the house, not designed yet. When that room is registered, give the button `data-house-door="<its id>"`. Nothing else in the scene is clickable; the ways back are in the HUD.
-- It has no data file or editor. It shows the **published pictures** in the Darkroom's **Experiments** collection (`data/darkroom.json`), sorted by AI collaborator.
-- To hang a piece: Darkroom → Owner workspace → destination **Experiments**, choose the AI collaborator, import the image, then review and publish. Without a collaborator it appears only under All.
-- Text-only records and private drafts stay in the Darkroom and never appear here.
+- The bottom of the stairs (`#stairsEnd`) leads to another part of the house, not designed yet. When that room is registered, give the button `data-house-door="<its id>"`. 
+- The top of the stairs (`#stairsTurn`) turns you around into the upstairs hallway, even when the stairwell was opened by its address.
+- It has no data file of its own. It shows the **pictures** in the Darkroom's **Experiments** collection (`data/darkroom.json`), sorted by AI collaborator.
+- To add a card in owner mode: **+ Add a card** (in the corner panel or any portfolio), choose the AI used, the image and a brief description, then save. It joins the Darkroom's private draft; **Review and publish** opens the usual review, where `darkroom.json` must be ticked. "Another AI" keeps the name you type as the record's source and shows the card only under All.
+- Every card looks the same (`.ai-card`): name plate, whole image, description. The image is never filtered or cropped.
+- To edit, reorder or remove a card: Darkroom → Owner workspace.
+- The owner sees draft cards here, marked Draft. Visitors only see published ones. Text-only records stay in the Darkroom.
 
 ## How navigation behaves (reversible by design)
 

@@ -10,7 +10,10 @@ Semantic versioning; see [docs/MAINTENANCE.md](docs/MAINTENANCE.md#versioning). 
   portfolios: Meredith, Muse, Midjourney, or all of them, with a larger view of each piece and a link to the
   Instagram profile. The hidden note under the same door still works.
 - The bottom of the stairs leads to another part of the house: under construction for now.
-- It shows the published pictures from the Darkroom's Experiments collection, so there is no new data file or editor.
+- Turning around at the top of the stairs leads back into the upstairs hallway.
+- It shows the published pictures from the Darkroom's Experiments collection, so there is no new data file.
+- Owner mode: **+ Add a card** takes the AI used, an image and a brief description, and saves a private draft for the
+  usual review. Every card shares one design; only its image differs.
 
 ### Tests
 - `tests/browser/stairwell.test.js`.
