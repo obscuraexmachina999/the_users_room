@@ -84,7 +84,7 @@ test('hallway: lights out at the fuse box, follow the red glow, solve the riddle
   }
   await page.waitForSelector('#riddleThanks:not([hidden])');
   assert.strictEqual(await page.textContent('#riddleTitle'), 'A thank-you note');
-  assert.ok((await page.textContent('#riddleNote')).includes('Thank you'));
+  assert.strictEqual((await page.textContent('#riddleNote')).trim(), data.thanks.message.trim());
   assert.strictEqual(await page.textContent('#riddleSig'), `— ${data.thanks.signature}`);
   // the find is counted on the Stats page, in this browser only
   await page.keyboard.press('Escape'); await page.keyboard.press('Escape');
