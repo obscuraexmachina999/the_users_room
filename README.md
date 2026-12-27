@@ -21,7 +21,6 @@ Press <kbd>L</kbd> to show all labels and <kbd>Esc</kbd> (or the TV's ROOM butto
 | Microphone | **Prompt Library** | Reusable prompts and templates, with one-click copy |
 | Manuscript stack | **Creative Writing** | Journal entries and other writing, in project tabs |
 | Coffee mug / newspaper | **Support** | Donate on Ko-fi, or subscribe on Substack (links in `data/links.json`) |
-| Camera | **Photography** | Gear timeline, shooting stats, and film recipes (`data/photo.json`) |
 | Headphones | **Music** | Bands, albums, tracks and live shows, with your rating and review |
 | Cassette and book shelves | **References** | Articles, docs, papers, videos and notes |
 | Reel-to-reel tape recorder | **Conversations** | Chat transcripts from Claude, ChatGPT, or pasted |
@@ -123,7 +122,7 @@ Every section's content can be changed from the site itself, without touching co
 | Stats, Glossary, Genealogy, Field Log | Their own add and edit controls |
 | On Air | The programming editor under the TV |
 | Bazaar | + Add an item, Edit on a listing, and **Shop settings** (PayPal and contact links) |
-| Photography | The editor under the section: gear, the Stats numbers, film recipes |
+| Darkroom | Its Owner workspace: cameras, the shooting stats and film recipes (`data/photo.json`), and the archive (`data/darkroom.json`) |
 | Support | The editor under the section: Substack, Ko-fi, Cash App, the social icons, the YouTube channel and On Air's fallback videos |
 | Forum | The editor under the section: boards, pinned posts (policies and notices included) and events |
 | The hidden thank-you transmission | Import / Export, in the Owner mode panel |

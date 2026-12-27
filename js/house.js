@@ -1,11 +1,12 @@
 /* House: the rooms of The User's house and the ways between them.
  *
  * The original room (#room, the bedroom with the TV) is home. Every other room is a module of its own (js/rooms/*.js)
- * that registers here with House.register({ id, hash, el, enter, leave, escape }). The house, not the rooms, owns:
+ * that registers here with House.register({ id, hash, el, enter, leave, escape, aliases }). The house, not the rooms, owns:
  *  - which room is active: House.current, House.owns(id). Keyboard shortcuts belong to the active room only; home's
  *    shortcuts (/, L, `) check House.owns('room') before acting.
  *  - the address bar: each room has its own #hash. Walking through a door adds one history entry, so the browser's
  *    Back retraces the way in, room by room, and Forward walks back out. A room opened by its address adds none.
+ *    `aliases` are old addresses that now belong to the room (#photo opens the Darkroom).
  *  - focus: entering a room focuses its title ([data-house-title]); coming home focuses the door you left by, unless
  *    the address names a section of the TV, which then opens with focus on its screen.
  *  - the room behind: rooms other than the active one are hidden or inert, so nothing behind can be clicked or tabbed to.
@@ -21,7 +22,13 @@
   const home = () => document.getElementById('room');
   // The address after #, decoded. A malformed one (#%E0%A4%A) is used as typed: it names no room, so it leads home.
   const address = () => { const raw = location.hash.slice(1); try { return decodeURIComponent(raw); } catch (e) { return raw; } };
-  const roomAt = hash => Object.values(rooms).find(r => r.hash === hash);
+  const roomAt = hash => Object.values(rooms).find(r => r.hash === hash || (r.aliases || []).includes(hash));
+  /** The room the address names. An old address (an alias) is rewritten to the room's own. */
+  function addressed() {
+    const r = roomAt(address());
+    if (r && address() !== r.hash) history.replaceState(history.state, '', '#' + r.hash);
+    return r;
+  }
   const setInert = (el, on) => { if (!el) return; el.inert = on; if (on) el.setAttribute('aria-hidden', 'true'); else el.removeAttribute('aria-hidden'); };
 
   function hideRoom(r) {
@@ -80,7 +87,7 @@
   }
   // Back, Forward, a typed or followed #address: go wherever the address says.
   function follow() {
-    const r = roomAt(address());
+    const r = addressed();
     if (r) enter(r.id, { fromAddress: true });
     else comeHome(address());
   }
@@ -111,7 +118,7 @@
     if (!spec || !spec.id || spec.id === HOME || !spec.el || !spec.hash) throw new Error('House.register: id, hash and el are required');
     rooms[spec.id] = spec;
     spec.el.hidden = true;
-    if (address() === spec.hash) enter(spec.id, { fromAddress: true });
+    if (addressed() === spec) enter(spec.id, { fromAddress: true });
   }
 
   window.House = {

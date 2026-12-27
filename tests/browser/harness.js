@@ -21,7 +21,26 @@ function watchErrors(page) {
   return errors;
 }
 
-module.exports = { test, tests, assert, isolate, watchErrors };
+/** Close whatever the Darkroom has open. */
+async function darkroomClear(page, base) {
+  await page.goto(`${base}#darkroom`);
+  await page.waitForSelector('#darkroomRoom:not([hidden])');
+  if (await page.isVisible('#darkroomCard')) await page.click('#darkroomClose');
+}
+/** Owner: the cameras, stats and recipes form, in the Darkroom's Owner workspace. */
+async function photoEditor(page, base) {
+  await darkroomClear(page, base);
+  await page.click('#darkroomManage');
+  await page.waitForSelector('#darkroomPhotoEditor .pe-form', { timeout: 10000 });
+}
+/** Open one of the Darkroom's collections from its Contents. */
+async function darkroomSection(page, base, name) {
+  await darkroomClear(page, base);
+  await page.click('#darkroomIndex');
+  await page.click(`.darkroom-index button:text-is("${name}")`);
+}
+
+module.exports = { photoEditor, darkroomSection, test, tests, assert, isolate, watchErrors };
 
 /* A fake GitHub API for owner-mode tests: no real credentials, no network. */
 function mockGitHub(initialFiles) {

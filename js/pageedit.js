@@ -1,4 +1,4 @@
-/* Owner editors for the sections that have no editor of their own: Photography, Support and social links, the
+/* Owner editors for the sections that have no editor of their own: the Darkroom (cameras, stats, recipes, archive), Support and social links, the
  * Forum, and the hidden thank-you transmission. Each editor is a form built from a field list below; the field
  * rules mirror the file's schema in schemas/, so a draft that saves can be published.
  *
@@ -22,8 +22,8 @@
   const SLUG = /^[a-z0-9-]{1,40}$/;
   const videoOk = v => !!(window.Tube && window.Tube.videoId && window.Tube.videoId(v));
   const FILES = [
-    { path: 'data/photo.json', title: 'Photography', view: 'photo', module: () => window.Photo,
-      intro: 'Gear, the numbers on the Stats tab and film recipes, which show as cards on the Film Recipes tab.',
+    { path: 'data/photo.json', title: 'Cameras, stats and film recipes', view: 'darkroom', mount: '#darkroomPhotoEditor', module: () => window.Photo,
+      intro: 'The camera timeline and the shooting stats in Gear inventory, and film recipes with their settings, which show as cards in Film simulations.',
       fields: [
         { key: 'since', label: 'Shooting since (month)', type: 'month' },
         { key: 'images', label: 'Images taken', type: 'int', nullable: true },

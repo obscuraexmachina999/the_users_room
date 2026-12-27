@@ -10,7 +10,7 @@ for (const [label, opts] of [['desktop', { viewport: { width: 1280, height: 800 
     const errors = watchErrors(page);
     await page.goto(base);
     const spots = await page.$$eval('.hotspot[data-view]', els => els.map(e => ({ view: e.dataset.view, label: e.getAttribute('aria-label') })));
-    assert.ok(spots.length >= 18, `expected the room's objects, found ${spots.length}`);
+    assert.ok(spots.length >= 17, `expected the room's objects, found ${spots.length}`);
     for (const [i, s] of spots.entries()) {
       await page.evaluate(n => document.querySelectorAll('.hotspot[data-view]')[n].click(), i);
       const want = ['log', 'prompt', 'reference', 'conversation', 'music', 'writing'].includes(s.view) ? 'collection' : s.view;
@@ -28,7 +28,7 @@ for (const [label, opts] of [['desktop', { viewport: { width: 1280, height: 800 
     await isolate(ctx);
     const page = await ctx.newPage();
     const errors = watchErrors(page);
-    const views = ['dashboard', 'log', 'conversation', 'music', 'stats', 'glossary', 'genealogy', 'photo', 'shop', 'forum', 'youtube', 'support', 'import'];
+    const views = ['dashboard', 'log', 'conversation', 'music', 'stats', 'glossary', 'genealogy', 'shop', 'forum', 'youtube', 'support', 'import'];
     const wide = [];
     for (const v of views) {
       await page.goto(`${base}#${v}`);
@@ -50,7 +50,7 @@ test('direct links open the right section', async ({ browser, base }) => {
   await isolate(ctx);
   const page = await ctx.newPage();
   const errors = watchErrors(page);
-  for (const [hash, view] of [['dashboard', 'dashboard'], ['log', 'collection'], ['forum', 'forum'], ['shop', 'shop'], ['photo', 'photo'], ['youtube', 'youtube'], ['glossary', 'glossary'], ['import', 'import']]) {
+  for (const [hash, view] of [['dashboard', 'dashboard'], ['log', 'collection'], ['forum', 'forum'], ['shop', 'shop'], ['youtube', 'youtube'], ['glossary', 'glossary'], ['import', 'import']]) {
     await page.goto(`${base}#${hash}`);
     await page.reload();
     await page.waitForSelector(`#view-${view}.active`, { timeout: 3000 });

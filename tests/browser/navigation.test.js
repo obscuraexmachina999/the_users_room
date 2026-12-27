@@ -1,6 +1,6 @@
 /* Navigation and accessibility: Back button, the Channels menu, keyboard use, reduced motion, error states. */
 'use strict';
-const { test, assert, isolate, watchErrors } = require('./harness');
+const { test, assert, isolate, watchErrors, darkroomSection } = require('./harness');
 
 async function open(browser, base, opts = {}, stubs = {}) {
   const ctx = await browser.newContext(opts);
@@ -38,7 +38,7 @@ test('nav: every section is reachable from the Channels menu and the All section
   await page.click('#allSectionsBtn');
   await page.waitForSelector('#channelMenu.open');
   const tabs = await page.$$eval('#channelMenu .tab', t => t.map(x => x.dataset.view));
-  for (const v of ['dashboard', 'log', 'prompt', 'reference', 'conversation', 'music', 'writing', 'photo', 'youtube', 'forum', 'shop', 'support', 'stats', 'glossary', 'genealogy', 'import']) assert.ok(tabs.includes(v), `${v} missing from the menu`);
+  for (const v of ['dashboard', 'log', 'prompt', 'reference', 'conversation', 'music', 'writing', 'youtube', 'forum', 'shop', 'support', 'stats', 'glossary', 'genealogy', 'import']) assert.ok(tabs.includes(v), `${v} missing from the menu`);
   await page.click('#channelMenu .tab[data-view="shop"]');
   await page.waitForSelector('#view-shop.active');
   assert.ok(!(await page.isVisible('#channelMenu')), 'menu should close after choosing');
@@ -100,7 +100,8 @@ test('states: sections say so when their data cannot load', async ({ browser, ba
   await page.waitForFunction(() => /could not load/.test(document.querySelector('#forumBody').textContent));
   await page.goto(`${base}#shop`); await page.reload();
   await page.waitForFunction(() => /could not load/.test(document.querySelector('#shopEmpty').textContent) && !document.querySelector('#shopEmpty').hidden);
-  await page.goto(`${base}#photo`); await page.reload();
-  await page.waitForFunction(() => /could not load/.test(document.querySelector('#photoGear').textContent));
+  await page.goto(`${base}#darkroom`); await page.reload();
+  await darkroomSection(page, base, 'Gear inventory');
+  await page.waitForFunction(() => /could not load/.test(document.querySelector('#darkroomContent').textContent));
   await ctx.close();
 });

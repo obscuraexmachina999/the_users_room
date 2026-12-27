@@ -1,9 +1,9 @@
-/* Owner editors for Photography, Support and social links, the Forum, the hidden transmission and the shop's
+/* Owner editors for the Darkroom's cameras, stats and recipes, Support and social links, the Forum, the hidden transmission and the shop's
  * settings: drafts, previews, field checks, and publishing through the reviewed workflow (fake GitHub, no network). */
 'use strict';
 const fs = require('fs');
 const path = require('path');
-const { test, assert, isolate, watchErrors, mockGitHub } = require('./harness');
+const { test, assert, isolate, watchErrors, mockGitHub, photoEditor, darkroomSection } = require('./harness');
 const { validate } = require('../lib/schema');
 
 const ROOT = path.resolve(__dirname, '../..');
@@ -35,7 +35,8 @@ async function ownerPage(browser, base, { hash = 'photo', owner = true, gh = nul
   page.on('dialog', d => { dialogs.push(d.message()); d.accept(); });
   const errors = watchErrors(page);
   await page.goto(`${base}#${hash}`);
-  if (owner && hash !== 'import') await page.waitForSelector(`#view-${hash} .page-edit .pe-form`, { timeout: 10000 });
+  if (owner && hash === 'photo') await photoEditor(page, base);
+  else if (owner && hash !== 'import') await page.waitForSelector(`#view-${hash} .page-edit .pe-form`, { timeout: 10000 });
   return { ctx, page, errors, dialogs };
 }
 async function set(page, file, p, value) {
@@ -75,7 +76,9 @@ const changedFiles = (gh, files) => Object.keys(gh.lastCommit.files).filter(f =>
 
 test('pages: visitors get no editors, and nothing changes for them', async ({ browser, base }) => {
   const { ctx, page, errors } = await ownerPage(browser, base, { owner: false });
-  for (const v of ['photo', 'support', 'forum']) {
+  assert.strictEqual(await page.locator('#darkroomPhotoEditor .page-edit').evaluate(e => e.innerHTML.trim()), '', 'an editor was built for visitors in the Darkroom');
+  assert.ok(await page.isHidden('#darkroomManage'));
+  for (const v of ['support', 'forum']) {
     await page.goto(`${base}#${v}`);
     assert.strictEqual(await page.locator(`#view-${v} .page-edit`).evaluate(e => e.innerHTML.trim()), '', `an editor was built for visitors in ${v}`);
     assert.strictEqual(await page.locator(`#view-${v} .page-edit`).isVisible(), false);
@@ -88,7 +91,7 @@ test('pages: visitors get no editors, and nothing changes for them', async ({ br
   await ctx.close();
 });
 
-test('pages: photography gear is edited in its own tab, previewed, checked, and published through the review', async ({ browser, base }) => {
+test('pages: cameras and stats are edited in the Darkroom, previewed, checked, and published through the review', async ({ browser, base }) => {
   const files = repoFiles();
   const gh = mockGitHub(files);
   const { ctx, page, errors, dialogs } = await ownerPage(browser, base, { gh });
@@ -106,27 +109,33 @@ test('pages: photography gear is edited in its own tab, previewed, checked, and 
   assert.match(await statusOf(page, F), /Saved in this browser as a draft/);
   // The old current camera is sold now.
   await set(page, F, `gear.${n - 1}.status`, 'sold');
-  // Preview: the Gear tab shows the draft.
-  assert.match(await page.textContent('#photoGear'), /X-H2/);
-  assert.strictEqual(await page.locator('#photoGear .gear-item.current').count(), 1);
   assert.match(await page.textContent(`${ED(F)} .tube-preview`), /PREVIEW/);
+  // Preview: Gear inventory shows the draft, and leads back to the form.
+  await darkroomSection(page, base, 'Gear inventory');
+  assert.match(await page.textContent('#darkroomGear'), /X-H2/);
+  assert.strictEqual(await page.locator('#darkroomGear .darkroom-record', { hasText: 'Current' }).filter({ hasText: 'X-H2' }).count(), 1);
+  await page.click('[data-darkroom-edit]');
+  assert.ok(await page.isVisible(`${ED(F)} .pe-form`));
   // Stats: a bad number is refused and the preview keeps the last good one.
   await set(page, F, 'images', '20,000');
   assert.match(await err(page, F, 'images'), /whole number/);
   await set(page, F, 'images', '20000');
-  await page.click('[data-photo="stats"]');
-  assert.match(await page.textContent('#photoStats'), /20,000\+/);
+  await darkroomSection(page, base, 'Gear inventory');
+  assert.match(await page.textContent('#darkroomStats'), /20,000\+/);
+  await photoEditor(page, base);
   await set(page, F, 'since', '2025-13');
   assert.match(await err(page, F, 'since'), /month/);
   await set(page, F, 'since', '2025-03');
   // Move the new camera up one place, then look at the live version and back.
   await press(page, F, 'up', 'gear', n);
   assert.strictEqual((await drafts(page))[F].data.gear[n - 1].body, 'X-H2');
-  await page.click('[data-photo="gear"]');
   await press(page, F, 'toggle-live');
-  assert.ok(!/X-H2/.test(await page.textContent('#photoGear')), 'the live version still shows the draft');
+  await darkroomSection(page, base, 'Gear inventory');
+  assert.ok(!/X-H2/.test(await page.textContent('#darkroomGear')), 'the live version still shows the draft');
+  await photoEditor(page, base);
   await press(page, F, 'toggle-live');
-  assert.match(await page.textContent('#photoGear'), /X-H2/);
+  await darkroomSection(page, base, 'Gear inventory');
+  assert.match(await page.textContent('#darkroomGear'), /X-H2/);
   // Publish: only photo.json, valid, everything else in it unchanged.
   const row = await review(page, base, ['photo.json']);
   assert.strictEqual(await row('photo.json').locator('.pr-warn').count(), 0, 'a draft from the live version shows a conflict');
@@ -160,8 +169,9 @@ test('pages: film recipes with their settings, and removing items, change only w
   assert.match(await err(page, F, 'recipes.0.settings'), /same name/);
   await set(page, F, 'recipes.0.settings.1.k', 'WB');
   assert.match(await statusOf(page, F), /Saved/);
-  await page.click('[data-photo="recipes"]');
-  assert.match(await page.textContent('#photoRecipes .recipe-card'), /Kodachrome-ish[\s\S]*Grain[\s\S]*Weak, small/);
+  await darkroomSection(page, base, 'Film simulations');
+  assert.match(await page.textContent('#darkroomRecipes .recipe-card'), /Kodachrome-ish[\s\S]*Grain[\s\S]*Weak, small/);
+  await photoEditor(page, base);
   const d = (await drafts(page))[F].data;
   assert.deepStrictEqual(d.recipes, [{ name: 'Kodachrome-ish', base: 'Classic Chrome', settings: { Grain: 'Weak, small', WB: 'value without a name' }, note: '' }]);
   assert.deepStrictEqual(validate(schema('photo'), d), []);
@@ -312,8 +322,7 @@ test('pages: live changes made elsewhere are kept, and edits made in another tab
   await review(page, base, ['photo.json']);
   const tab = await ctx.newPage();
   const errors2 = watchErrors(tab);
-  await tab.goto(`${base}#photo`);
-  await tab.waitForSelector(`${ED(F)} .pe-form`);
+  await photoEditor(tab, base);
   await set(tab, F, 'since', live(F).since);                // reverted in another tab during the review
   assert.match(await publish(page), /Published/);
   const out = JSON.parse(gh.lastCommit.files[F]);
@@ -344,8 +353,8 @@ test('pages: when browser storage is full nothing claims to be saved and what wa
   assert.strictEqual(await page.locator(`${ED(F)} [data-pe-f="images"]`).inputValue(), '12345', 'what was typed was thrown away');
   assert.deepStrictEqual(await drafts(page), {});
   assert.strictEqual(await page.locator(`${ED(F)} .tube-preview`).count(), 0, 'a preview of an unsaved change is shown');
-  await page.click('[data-photo="stats"]');
-  assert.ok(!/12,345/.test(await page.textContent('#photoStats')), 'the section shows a change that was not saved');
+  await darkroomSection(page, base, 'Gear inventory');
+  assert.ok(!/12,345/.test(await page.textContent('#darkroomStats')), 'the section shows a change that was not saved');
   assert.deepStrictEqual(errors, [], errors.join(' | '));
   await ctx.close();
 });

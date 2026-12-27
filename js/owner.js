@@ -159,7 +159,7 @@
       if (tv) { files['data/tv.json'] = tv.json; after['data/tv.json'] = tv.done; if (tv.base) bases['data/tv.json'] = tv.base; }
     }
     if (window.PageEdit) {
-      // Photography, links, forum and the hidden transmission: drafts from their section editors (js/pageedit.js).
+      // Cameras and stats, links, forum and the hidden transmission: drafts from their section editors (js/pageedit.js).
       for (const x of window.PageEdit.exportForPublish()) { files[x.path] = x.json; Object.assign(images, x.images || {}); after[x.path] = x.done; if (x.base) bases[x.path] = x.base; }
     }
     if (window.Secret) {

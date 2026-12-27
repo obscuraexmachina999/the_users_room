@@ -4,7 +4,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
-const { test, assert, isolate, watchErrors, mockGitHub } = require('./harness');
+const { test, assert, isolate, watchErrors, mockGitHub, photoEditor } = require('./harness');
 
 const ROOT = path.resolve(__dirname, '../..');
 const TOKEN = 'github_pat_TEST' + 'c'.repeat(30);
@@ -36,7 +36,7 @@ async function tab(ctx, base, hash) {
   const t = { page, answer: true, dialogs: [], errors: watchErrors(page) };
   page.on('dialog', d => { t.dialogs.push(d.message()); if (t.answer) d.accept(); else d.dismiss(); });
   await page.goto(`${base}#${hash}`);
-  if (hash === 'photo') await page.waitForSelector(`${ED} .pe-form`);
+  if (hash === 'photo') await photoEditor(page, base);
   return t;
 }
 async function set(page, p, value) {
@@ -111,7 +111,7 @@ test('OE-04: the advanced editor notices a draft deleted, reverted or published 
       }
       await B.page.click('#prGo');
       await B.page.waitForFunction(() => /Published/.test(document.querySelector('#ownerStatus').textContent));
-      await B.page.goto(`${base}#photo`);
+      await photoEditor(B.page, base);
     },
   };
   for (const [what, act] of Object.entries(cases)) {
@@ -130,7 +130,7 @@ test('OE-04: the advanced editor notices a draft deleted, reverted or published 
   // The section's form in the same tab counts too.
   await set(B.page, 'images', '777');
   const loaded = await rawLoad(A.page, base);
-  await A.page.goto(`${base}#photo`);
+  await photoEditor(A.page, base);
   await set(A.page, 'recipesMade', '5');
   await A.page.goto(`${base}#import`);
   assert.match(await rawSave(A.page, { ...loaded, images: 778 }), /Not saved[\s\S]*changed since you loaded it/);

@@ -24,11 +24,12 @@ Loaded in this order at the end of `index.html`. Each file is an IIFE that publi
 | `js/preview.js` | `LinkPreview` | Link previews (YouTube direct, others through microlink.io) |
 | `js/fieldlog.js` | `FieldLog` | Field Log; loads `js/usmap.js` only when its map is first drawn |
 | `js/extras.js` | `Extras` | Stats datasets, glossary, genealogy |
-| `js/photo.js`, `js/support.js` | | Photography, Support sections |
+| `js/photo.js` | `Photo` | Loads `data/photo.json` (cameras, stats, recipes) and builds what the Darkroom shows of it |
+| `js/support.js` | | Support section |
 | `js/tube.js` | `Tube` | On Air television: channels, weekly rotation, video link checks, the owner's programming editor, draft and private archive |
 | `js/shop.js` | `Shop` | The Bazaar storefront; owner product editor and shop settings |
 | `js/schemacheck.js` | `SchemaCheck` | JSON Schema checker for the files in `schemas/`, used by owner mode before committing and by the tests |
-| `js/pageedit.js` | `PageEdit` | Owner editors for Photography, Support and social links, the Forum and the hidden transmission: forms built from field lists that mirror the schemas, drafts, previews and reconciliation after publishing |
+| `js/pageedit.js` | `PageEdit` | Owner editors for the Darkroom, Support and social links, the Forum and the hidden transmission: forms built from field lists that mirror the schemas, drafts, previews and reconciliation after publishing |
 | `js/forum.js` | | Forum boards and pinned posts (read-only) |
 | `js/secret.js` | | Hidden terminal game and the conspiracy wall |
 | `js/quickfill.js` | | Quick journal entry |

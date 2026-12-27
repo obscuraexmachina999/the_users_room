@@ -5,7 +5,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
-const { test, assert, isolate, watchErrors, mockGitHub } = require('./harness');
+const { test, assert, isolate, watchErrors, mockGitHub, photoEditor, darkroomSection } = require('./harness');
 const { validate } = require('../lib/schema');
 
 const ROOT = path.resolve(__dirname, '../..');
@@ -88,9 +88,8 @@ test('OE-01: the advanced JSON editor never commits by itself; its edit goes thr
   assert.match(msg, /review/i);
   assert.strictEqual((await drafts(page))[F].data.images, 31337, 'the edit is not waiting as a draft');
   // The section previews it like any other draft.
-  await page.goto(`${base}#photo`);
-  await page.click('[data-photo="stats"]');
-  assert.match(await page.textContent('#photoStats'), /31,337/);
+  await darkroomSection(page, base, 'Gear inventory');
+  assert.match(await page.textContent('#darkroomStats'), /31,337/);
   const row = await review(page, base, ['photo.json']);
   assert.strictEqual(await row('photo.json').count(), 1);
   assert.match(await publish(page), /Published/);
@@ -354,7 +353,7 @@ test('OE-03: a file that breaks its schema after merging is blocked, whichever m
   const ctx = await ownerContext(browser, gh);
   const { page, errors } = await openPage(ctx, base, 'photo');
   const F = 'data/photo.json', L = live(F);
-  await page.waitForSelector('[data-pe-file="data/photo.json"] .pe-form');
+  await photoEditor(page, base);
   // A draft written by an older version (or a hand edit) with a value the schema refuses.
   await page.evaluate(([d, b]) => localStorage.setItem('fitm.pages.v1', JSON.stringify({ 'data/photo.json': { data: d, base: b, editedAt: new Date().toISOString() } })), [{ ...L, images: -1 }, L]);
   const row = await review(page, base, ['photo.json']);

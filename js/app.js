@@ -265,10 +265,10 @@
 
   /* ---------- Navigation ---------- */
   /* ---------- The room ---------- */
-  const CHANNELS = ['dashboard', 'log', 'prompt', 'reference', 'conversation', 'music', 'writing', 'stats', 'glossary', 'genealogy', 'photo', 'shop', 'forum', 'youtube', 'support', 'import'];
+  const CHANNELS = ['dashboard', 'log', 'prompt', 'reference', 'conversation', 'music', 'writing', 'stats', 'glossary', 'genealogy', 'shop', 'forum', 'youtube', 'support', 'import'];
   const HIDDEN_VIEWS = ['static', 'conspiracy'];
   const ROUTABLE = CHANNELS;   // sections a #link can open; hidden rooms are never reachable by address
-  const CHANNEL_NAMES = { dashboard: 'DASHBOARD', log: 'PROGRESS LOG', prompt: 'PROMPTS', reference: 'REFERENCES', conversation: 'CONVERSATIONS', music: 'MUSIC', writing: 'WRITING', stats: 'STATS', glossary: 'GLOSSARY', genealogy: 'GENEALOGY', support: 'SUPPORT', photo: 'PHOTO', shop: 'BAZAAR', forum: 'FORUM', youtube: 'ON AIR', static: 'NO SIGNAL', conspiracy: '', import: 'IMPORT', all: 'SEARCH' };
+  const CHANNEL_NAMES = { dashboard: 'DASHBOARD', log: 'PROGRESS LOG', prompt: 'PROMPTS', reference: 'REFERENCES', conversation: 'CONVERSATIONS', music: 'MUSIC', writing: 'WRITING', stats: 'STATS', glossary: 'GLOSSARY', genealogy: 'GENEALOGY', support: 'SUPPORT', shop: 'BAZAAR', forum: 'FORUM', youtube: 'ON AIR', static: 'NO SIGNAL', conspiracy: '', import: 'IMPORT', all: 'SEARCH' };
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let osdTimer, lastHotspot = null;
 
@@ -377,7 +377,6 @@
     if (view === 'dashboard') { $('#view-dashboard').classList.add('active'); renderDashboard(); }
     else if (view === 'import') { $('#view-import').classList.add('active'); }
     else if (view === 'support') { $('#view-support').classList.add('active'); window.Support.render(); }
-    else if (view === 'photo') { $('#view-photo').classList.add('active'); window.Photo.render(); }
     else if (view === 'shop') { $('#view-shop').classList.add('active'); window.Shop.render(); }
     else if (view === 'youtube') { $('#view-youtube').classList.add('active'); window.Tube.render(); }
     else if (view === 'forum') { $('#view-forum').classList.add('active'); window.Forum.render(); }
@@ -412,7 +411,7 @@
     if (currentView === 'room') return;
     if (currentView === 'dashboard') renderDashboard();
     else if (EXTRA_VIEWS.includes(currentView)) window.Extras.render(currentView);
-    else if (currentView !== 'import' && currentView !== 'support' && currentView !== 'photo' && currentView !== 'shop' && currentView !== 'forum' && currentView !== 'youtube' && !HIDDEN_VIEWS.includes(currentView)) renderCollection();
+    else if (currentView !== 'import' && currentView !== 'support' && currentView !== 'shop' && currentView !== 'forum' && currentView !== 'youtube' && !HIDDEN_VIEWS.includes(currentView)) renderCollection();
   }
 
   /* ---------- Dashboard ---------- */

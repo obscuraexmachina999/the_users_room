@@ -206,3 +206,36 @@ test('darkroom: the Home button goes straight back into The User\'s Room, and Fo
   assert.deepStrictEqual(errors, [], errors.join(' | '));
   await ctx.close();
 });
+
+for (const [label, opts] of [['desktop', {}], ['phone', { viewport: { width: 390, height: 844 }, mobile: true }]]) {
+  test(`darkroom: photography lives only here, and old #photo addresses lead here (${label})`, async ({ browser, base }) => {
+    const { ctx, page, errors } = await open(browser, base, opts);
+    // Nothing photographic is left in the main room, its menu or its TV.
+    assert.strictEqual(await page.locator('#room [data-view="photo"], .tab[data-view="photo"], #view-photo, [data-photo]').count(), 0);
+    // An old address, followed from inside the TV, then opened directly.
+    await page.goto(`${base}#log`);
+    await page.waitForSelector('#terminal:not([hidden])');
+    await page.evaluate(() => { location.hash = 'photo'; });
+    await page.waitForSelector('#darkroomRoom:not([hidden])');
+    assert.strictEqual(new URL(page.url()).hash, '#darkroom');
+    assert.ok(await page.isHidden('#terminal'));
+    await page.goto(`${base}?direct#photo`);
+    await page.waitForSelector('#darkroomRoom:not([hidden])');
+    assert.strictEqual(new URL(page.url()).hash, '#darkroom');
+    // The stats and the cameras are behind the camera.
+    await page.click('#darkroomIndex');
+    await page.getByRole('button', { name: 'Gear inventory', exact: true }).click();
+    await page.waitForFunction(() => /15,000\+/.test(document.querySelector('#darkroomStats')?.textContent || ''));
+    assert.strictEqual(await page.locator('#darkroomStats .stat').count(), 7);
+    assert.strictEqual(await page.locator('#darkroomGear .darkroom-record').count(), 5);
+    assert.strictEqual(await page.locator('[data-darkroom-edit]').count(), 0, 'a visitor sees an owner button');
+    const wide = await page.evaluate(() => { const c = document.querySelector('#darkroomCard'); return [c.scrollWidth - c.clientWidth, document.documentElement.scrollWidth - document.documentElement.clientWidth]; });
+    assert.ok(wide.every(x => x <= 2), `sideways overflow: ${wide}`);
+    await page.click('#darkroomClose');
+    await page.click('#darkroomHome');
+    await page.waitForFunction(() => window.House.current === 'room');
+    assert.ok(await page.isHidden('#terminal'));
+    assert.deepStrictEqual(errors, [], errors.join(' | '));
+    await ctx.close();
+  });
+}
