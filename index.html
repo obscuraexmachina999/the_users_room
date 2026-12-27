@@ -77,7 +77,7 @@
    <button class="hotspot" type="button" data-door="door-3" style="left:8.7%;top:10%;width:12.1%;height:82%" aria-label="Door 3: Radio Room"><span class="hs-label"><span class="hs-obj">Door 3</span> <span class="hs-name">Radio Room</span></span></button>
    <button class="hotspot" type="button" data-door="side-door" data-house-door="darkroom" style="left:27.3%;top:20.5%;width:5.1%;height:61.5%" aria-label="The Darkroom"><span class="hs-label"><span class="hs-obj">Door</span> <span class="hs-name">Darkroom</span></span></button>
    <button class="hotspot" type="button" data-door="far-door" style="left:43%;top:25.7%;width:9.6%;height:40%" aria-label="The far door"><span class="hs-label"><span class="hs-obj">Door</span> <span class="hs-name">At the end</span></span></button>
-   <button class="hotspot" type="button" data-door="door-5" style="left:65.3%;top:25.7%;width:4%;height:45.3%" aria-label="Door 5"><span class="hs-label"><span class="hs-obj">Door</span> <span class="hs-name">5</span></span></button>
+   <button class="hotspot" type="button" data-door="door-5" data-house-door="scraproom" style="left:65.3%;top:25.7%;width:4%;height:45.3%" aria-label="Door 5: Scrap Room"><span class="hs-label"><span class="hs-obj">Door 5</span> <span class="hs-name">Scrap Room</span></span></button>
    <button class="hotspot" type="button" data-door="door-4" style="left:82.8%;top:2.6%;width:12.9%;height:90%" aria-label="Door 4"><span class="hs-label"><span class="hs-obj">Door</span> <span class="hs-name">4</span></span></button>
    <button class="hotspot" type="button" data-house-home style="left:30%;top:86%;width:24%;height:14%" aria-label="Behind you: back into The User's Room"><span class="hs-label"><span class="hs-obj">Behind you</span> <span class="hs-name">The User's Room</span></span></button>
    <button class="hotspot small" type="button" data-hall="fuse" style="left:75.2%;top:8.1%;width:4.8%;height:12%" aria-label="Fuse box: switch the hallway lights"><span class="hs-label"><span class="hs-obj">Fuse box</span> <span class="hs-name">Lights</span></span></button>
@@ -111,6 +111,20 @@
  </div>
 </section>
 
+
+<section class="outside" id="scraproom" hidden aria-labelledby="scraproomTitle">
+ <div class="room scraproom" id="scraproomScene">
+  <div class="scene scraproom-image">
+   <img class="scene-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/scraproom.jpg" width="1600" height="1052" alt="A trashed, hoarded room at night, lit by a bare bulb and a candle: metal shelves, a rusty locker, dead televisions, stacks of books and tapes, tires, a bicycle and an unmade bed. Through the rainy window on the right, a giant satellite dish stands over neon-lit apartment blocks.">
+   <button class="hotspot" type="button" data-house-back style="left:34%;top:88%;width:24%;height:12%" aria-label="Behind you: back to the hallway"><span class="hs-label"><span class="hs-obj">Behind you</span> <span class="hs-name">The Hallway</span></span></button>
+  </div>
+  <div class="room-hud">
+   <h2 id="scraproomTitle" tabindex="-1" data-house-title>The Scrap Room</h2>
+   <p><span class="intro">Where the ideas that didn't make it go.</span><span class="pan-hint">Swipe sideways to look around.</span></p>
+   <div class="hud-row"><button class="btn small" type="button" data-house-back>◄ Hallway (Esc)</button></div>
+  </div>
+ </div>
+</section>
 
 <section class="outside" id="darkroomRoom" hidden aria-labelledby="darkroomTitle">
  <div class="room darkroom" id="darkroomScene">
@@ -981,6 +995,7 @@
   <script src="js/quickfill.js"></script>
   <script src="js/app.js"></script>
   <script src="js/rooms/hallway.js"></script>
+  <script src="js/rooms/scraproom.js"></script>
   <script src="js/rooms/darkroom.js"></script>
 </body>
 </html>
