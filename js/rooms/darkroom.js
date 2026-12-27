@@ -261,44 +261,69 @@
     const heading=t.match(/^#\s+(.+)$/m);
     return [record({title:heading?heading[1].trim():name.replace(/\.[^.]+$/,'')||'Imported notes',body:t},kind,collaborator)];
   }
-  async function importDraft(){
-    if(!owner()||importing)return;
-    const status=$('#darkroomImportStatus');importing=true;$('#darkroomImport').disabled=true;
+  /* Add records to the private draft, all or none. build(next) makes them, seeing the draft as it stands; anything wrong
+     throws, and nothing is saved. */
+  async function stage(build){
+    if(!owner())throw Error('Owner mode is off.');
+    if(importing)throw Error('Another import is still running.');
+    importing=true;$('#darkroomImport').disabled=true;
     try {
       const base=await load();if(!base)throw Error('The published archive must load before importing.');
       const snap=window.PageEdit.recordOf(PATH),prior=window.PageEdit.draftOf(PATH),next=clone(prior?.data||base);
-      const kind=$('#darkroomCategory').value, collaborator=$('#darkroomCollaborator').value, files=[...$('#darkroomFiles').files], paste=$('#darkroomPaste').value;
-      if(files.length>30)throw Error('Import at most 30 files per batch.');
-      const additions=[];
-      for(const f of files){
-        if(/\.(jpe?g|png|webp)$/i.test(f.name)){
-          if(!PHOTO_UPLOADS)throw Error(PHOTOS_OFF);
-          const r=record({title:f.name.replace(/\.[^.]+$/,'')},kind,collaborator);
-          r.image=await photoData(f);r.asset='assets/darkroom/'+uuid()+'.jpg'; additions.push(r);
-        }else if(/\.(md|txt|json)$/i.test(f.name)){
-          if(f.size>1024*1024)throw Error('Text file exceeds 1 MB. Split it into smaller files.');
-          additions.push(...parseText(await f.text(),f.name,kind,collaborator));
-        }else throw Error('Unsupported file: '+f.name);
-      }
-      let revised=0;
-      if(paste.trim()){const got=parseText(paste,'Pasted notes',kind,collaborator);revised=got.revised||0;additions.push(...got);}
-      if(!additions.length)throw Error('Select files or paste material first.');
-      // A recipe already in Film simulations (same title) isn't added twice.
-      const have=new Set(next.records.filter(r=>r.category==='recipes').map(r=>r.title.trim().toLowerCase()));
-      const fresh=additions.filter(r=>!(r._recipe && have.has(r.title.trim().toLowerCase())));
-      const recipes=fresh.filter(r=>r._recipe).length, skipped=additions.length-fresh.length;
-      if(!fresh.length)throw Error(`all ${skipped} recipe(s) in that text are already in Film simulations. Nothing was added.`);
-      additions.length=0;additions.push(...fresh);
+      const additions=await build(next);
       next.records.push(...additions);
       if(next.records.length>1000)throw Error('Archive is limited to 1,000 records per file.');
       const issues=checkRecords(next);if(issues.length)throw Error(issues[0]);
       if(window.PageEdit.recordOf(PATH)!==snap)throw Error('The draft changed in another editor. Your inputs are retained; review and retry.');
       if(!owner()||!window.PageEdit.adopt(PATH,next,prior?.base||base))throw Error('Draft not saved. Browser storage may be full. Inputs are retained; export a backup and try a smaller batch.');
-      draft=next;$('#darkroomPaste').value='';$('#darkroomFiles').value='';
-      status.textContent=(recipes?`${recipes} recipe(s) found and imported privately, one record each`+(skipped?`; ${skipped} already in Film simulations skipped`:'')+(revised?`; ${revised} earlier version(s) replaced by the later one in the conversation`:'')+(additions.length>recipes?`; ${additions.length-recipes} other record(s)`:'')+'.'
-        :additions.length+' record(s) imported privately.'+(kind==='recipes'&&paste.trim()?' No recipes were found in the pasted text, so it was kept as one notes record.':''))+' Edit and preview before publishing.';
+      draft=next;return additions;
+    } finally{importing=false;$('#darkroomImport').disabled=false;}
+  }
+  async function photoRecord(file,input,kind,collaborator){
+    if(!PHOTO_UPLOADS)throw Error(PHOTOS_OFF);
+    const r=record(input,kind,collaborator);
+    r.image=await photoData(file);r.asset='assets/darkroom/'+uuid()+'.jpg';return r;
+  }
+  /* One AI-generated picture with its description, for the Stairwell's portfolios. Resolves to the new record's id. */
+  async function addCard({file,collaborator,source,description}){
+    const body=String(description||'').trim();
+    if(!file || !/\.(jpe?g|png|webp)$/i.test(file.name))throw Error('Choose a JPEG, PNG or WebP image.');
+    if(!body)throw Error('Write a brief description.');
+    const line=body.split('\n')[0].trim(),title=line.length>80?line.slice(0,79).trimEnd()+'…':line;
+    const [r]=await stage(async()=>[await photoRecord(file,{title,body,source},'experiments',collaborator)]);
+    return r.id;
+  }
+  async function importDraft(){
+    if(!owner()||importing)return;
+    const status=$('#darkroomImportStatus');
+    try {
+      const kind=$('#darkroomCategory').value, paste=$('#darkroomPaste').value;
+      let recipes=0, skipped=0, revised=0;
+      const added=await stage(async next=>{
+        const collaborator=$('#darkroomCollaborator').value, files=[...$('#darkroomFiles').files];
+        if(files.length>30)throw Error('Import at most 30 files per batch.');
+        const additions=[];
+        for(const f of files){
+          if(/\.(jpe?g|png|webp)$/i.test(f.name)){
+            additions.push(await photoRecord(f,{title:f.name.replace(/\.[^.]+$/,'')},kind,collaborator));
+          }else if(/\.(md|txt|json)$/i.test(f.name)){
+            if(f.size>1024*1024)throw Error('Text file exceeds 1 MB. Split it into smaller files.');
+            additions.push(...parseText(await f.text(),f.name,kind,collaborator));
+          }else throw Error('Unsupported file: '+f.name);
+        }
+        if(paste.trim()){const got=parseText(paste,'Pasted notes',kind,collaborator);revised=got.revised||0;additions.push(...got);}
+        if(!additions.length)throw Error('Select files or paste material first.');
+        // A recipe already in Film simulations (same title) isn't added twice.
+        const have=new Set(next.records.filter(r=>r.category==='recipes').map(r=>r.title.trim().toLowerCase()));
+        const fresh=additions.filter(r=>!(r._recipe && have.has(r.title.trim().toLowerCase())));
+        recipes=fresh.filter(r=>r._recipe).length; skipped=additions.length-fresh.length;
+        if(!fresh.length)throw Error(`all ${skipped} recipe(s) in that text are already in Film simulations. Nothing was added.`);
+        return fresh;
+      });
+      $('#darkroomPaste').value='';$('#darkroomFiles').value='';
+      status.textContent=(recipes?`${recipes} recipe(s) found and imported privately, one record each`+(skipped?`; ${skipped} already in Film simulations skipped`:'')+(revised?`; ${revised} earlier version(s) replaced by the later one in the conversation`:'')+(added.length>recipes?`; ${added.length-recipes} other record(s)`:'')+'.'
+        :added.length+' record(s) imported privately.'+(kind==='recipes'&&paste.trim()?' No recipes were found in the pasted text, so it was kept as one notes record.':''))+' Edit and preview before publishing.';
     } catch(e){status.textContent='Not saved: '+e.message;}
-    finally{importing=false;$('#darkroomImport').disabled=false;}
   }
   function backup(){
     if(!owner()||!live)return;
@@ -329,6 +354,6 @@
     $('#darkroomFiles').accept='.md,.txt,.json,text/markdown,text/plain,application/json';
     const lab=document.querySelector('label[for="darkroomFiles"]');if(lab)lab.textContent='Import Markdown, text or structured JSON (photo imports are off in this release)';
   }
-  window.Darkroom={preview,preparePublish,normalizePublished,checkRecords,photoUploads:PHOTO_UPLOADS};
+  window.Darkroom={addCard,preview,preparePublish,normalizePublished,checkRecords,photoUploads:PHOTO_UPLOADS};
   window.House.register({id:'darkroom',hash:'darkroom',el:page,enter,leave:()=>close(true),escape:()=>close()});
 })();
