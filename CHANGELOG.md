@@ -3,6 +3,20 @@
 Semantic versioning; see [docs/MAINTENANCE.md](docs/MAINTENANCE.md#versioning). The site stays
 `0.x` until the owner declares it production-ready.
 
+## 0.15.2: two fixes from Copilot's audit
+
+Numbered after a branch still in review (#36: 0.15.1), so no number is used twice.
+
+### Import
+- A web address that does not say how big its file is can no longer fill up memory: the download stops at 5 MB.
+
+### Shop
+- Removing an item while browser storage is full now says that it was not removed, and keeps the editor open. Before, it
+  looked removed and came back on reload.
+
+### Tests
+- One for each, in `tests/browser/import.test.js` and `tests/browser/store.test.js`.
+
 ## 0.15.0: the Stairwell
 
 ### House

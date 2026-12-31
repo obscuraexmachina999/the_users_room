@@ -53,3 +53,19 @@ test('store: listings, totals, payment allowlists and sold-out state', async ({ 
   assert.deepStrictEqual(errors, [], errors.join(' | '));
   await ctx.close();
 });
+
+test('store: removing an item with browser storage full says so and keeps the item', async ({ browser, base }) => {
+  const ctx = await browser.newContext(); await isolate(ctx);
+  await ctx.route('**/data/shop.json', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(shop) }));
+  const page = await ctx.newPage(), errors = watchErrors(page); page.on('dialog', d => d.accept());
+  await page.addInitScript(() => {
+    localStorage.setItem('fitm.owner.on', '1'); const set = Storage.prototype.setItem; window.full = true;
+    Storage.prototype.setItem = function (k, v) { if (window.full && k === 'fitm.shop.v1') throw new DOMException('full', 'QuotaExceededError'); return set.call(this, k, v); };
+  });
+  await page.goto(`${base}#shop`); await page.reload(); await page.click('.listing[data-listing="ship"]'); await page.click('#listingDialog [data-edit-product="ship"]');
+  await page.click('#productDelete'); assert.ok(await page.evaluate(() => document.querySelector('#productDialog').open), 'the editor stays open');
+  assert.strictEqual(await page.locator('.listing[data-listing="ship"]').count(), 1);
+  await page.evaluate(() => { window.full = false; }); await page.click('#productDelete');
+  assert.strictEqual(await page.locator('.listing[data-listing="ship"]').count(), 0); assert.ok(!(await page.evaluate(() => document.querySelector('#productDialog').open)));
+  assert.deepStrictEqual(errors, []); await ctx.close();
+});

@@ -142,3 +142,20 @@ test('import: when browser storage is full nothing is half-imported and the page
   assert.ok(await t.page.evaluate(() => document.body.classList.contains('unsaved')), 'no storage-full warning shown');
   await t.ctx.close();
 });
+
+test('import: a web address that sends too much, without saying how much, is stopped at the limit', async ({ browser, base }) => {
+  const http = require('http'); let sent = 0;
+  const big = http.createServer((req, res) => {
+    let n = 0, gone = false; res.on('close', () => { gone = true; });
+    res.writeHead(200, { 'Content-Type': 'text/plain', 'Access-Control-Allow-Origin': '*' });   // no Content-Length
+    (function more() { if (gone) return; if (n++ >= 60) { res.end(); return; } sent++; res.write(Buffer.alloc(1 << 20, 97), () => setTimeout(more, 2)); })();
+  });
+  await new Promise(r => big.listen(0, '127.0.0.1', r));
+  const ctx = await browser.newContext({ bypassCSP: true }); await isolate(ctx);   // the test server is http, which the page's own rules refuse
+  const page = await ctx.newPage(), errors = watchErrors(page);
+  await page.goto(`${base}#import`); await page.reload(); await page.waitForSelector('#view-import.active');
+  await page.fill('#urlInput', `http://127.0.0.1:${big.address().port}/big.txt`); await page.click('#fetchUrlBtn');
+  await page.waitForSelector('#importLog li.err'); assert.match(await page.textContent('#importLog li.err'), /over 5 MB/);
+  assert.ok(sent < 40, `the download went on: ${sent} MB sent`); assert.ok(await page.isEnabled('#fetchUrlBtn'));
+  assert.deepStrictEqual(errors, []); await ctx.close(); big.closeAllConnections(); big.close();
+});

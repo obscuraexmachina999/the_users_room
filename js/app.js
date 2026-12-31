@@ -767,6 +767,20 @@
     }
   }
 
+  /** The whole reply, unless it passes `max` bytes: then the download stops there. The length a site states can be missing or wrong. */
+  async function readCapped(res, max) {
+    if (!res.body) return res.blob();
+    const reader = res.body.getReader(), parts = [];
+    for (let size = 0; ;) {
+      const { done, value } = await reader.read();
+      if (done) return new Blob(parts);
+      size += value.byteLength;
+      if (size > max) { reader.cancel().catch(() => {}); throw new Error(TOO_BIG); }
+      parts.push(value);
+    }
+  }
+  const TOO_BIG = 'that file is too big to keep in this browser (over 5 MB)';
+
   async function importFromUrl() {
     const url = safeUrl($('#urlInput').value.trim());
     if (!url || url.startsWith('mailto:')) { toast('Enter a valid http(s) URL'); return; }
@@ -777,9 +791,9 @@
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const ctype = res.headers.get('content-type') || '';
       const len = +res.headers.get('content-length');
-      if (len > window.Importers.MAX_IMPORT_BYTES) throw new Error('that file is too big to keep in this browser (over 5 MB)');
+      if (len > window.Importers.MAX_IMPORT_BYTES) throw new Error(TOO_BIG);
       const name0 = new URL(url).pathname.split('/').pop() || 'remote';
-      const blob = await res.blob();
+      const blob = await readCapped(res, window.Importers.MAX_IMPORT_BYTES);
       const ext = (name0.match(/\.(json|csv|md|markdown|txt|text)$/i) || [])[1] || (/json/.test(ctype) ? 'json' : /csv/.test(ctype) ? 'csv' : 'txt');
       const text = await window.Importers.readText({ name: `remote.${ext}`, size: blob.size, arrayBuffer: () => blob.arrayBuffer() });
       if (/text\/html/.test(ctype) && !/\.(json|csv|md|txt)(\?|$)/i.test(url)) {

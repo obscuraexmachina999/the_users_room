@@ -243,9 +243,11 @@
   }
   function deleteProduct() {
     if (!editing || !confirm('Remove this item from the shop?')) return;
+    const before = local ? JSON.parse(JSON.stringify(local)) : null;
     if (!local) local = startDraft();
     local.products = local.products.filter(x => x.id !== editing);
-    saveLocal(); $('#productDialog').close(); render();
+    if (!saveLocal()) { local = before; ctx && ctx.toast('Not removed: browser storage is full. The item is still in the shop.'); return; }
+    $('#productDialog').close(); render();
   }
 
   /* ---------- owner: shop settings (PayPal and contact links; Cash App is in the Support links) ---------- */
