@@ -248,10 +248,21 @@
       if(!Array.isArray(list))throw Error('JSON must be an array or an object with records.');
       return list.map(x=>record(x,kind,collaborator));
     }
+    // Film simulations: a pasted conversation (any AI) or notes become one record per recipe found in them.
+    if(kind==='recipes' && window.RecipePaste){
+      const found=window.RecipePaste.parse(t);
+      if(found.length){
+        const list=window.RecipePaste.latest(found).map(r=>record({title:r.name,body:window.RecipePaste.toText(r)},kind,collaborator));
+        list.forEach(r=>Object.defineProperty(r,'_recipe',{value:true}));
+        list.revised=found.length-list.length;
+        return list;
+      }
+    }
     const heading=t.match(/^#\s+(.+)$/m);
     return [record({title:heading?heading[1].trim():name.replace(/\.[^.]+$/,'')||'Imported notes',body:t},kind,collaborator)];
   }
-  /* Add records to the private draft, all or none. build() makes them; anything wrong throws, and nothing is saved. */
+  /* Add records to the private draft, all or none. build(next) makes them, seeing the draft as it stands; anything wrong
+     throws, and nothing is saved. */
   async function stage(build){
     if(!owner())throw Error('Owner mode is off.');
     if(importing)throw Error('Another import is still running.');
@@ -259,7 +270,7 @@
     try {
       const base=await load();if(!base)throw Error('The published archive must load before importing.');
       const snap=window.PageEdit.recordOf(PATH),prior=window.PageEdit.draftOf(PATH),next=clone(prior?.data||base);
-      const additions=await build();
+      const additions=await build(next);
       next.records.push(...additions);
       if(next.records.length>1000)throw Error('Archive is limited to 1,000 records per file.');
       const issues=checkRecords(next);if(issues.length)throw Error(issues[0]);
@@ -286,8 +297,10 @@
     if(!owner()||importing)return;
     const status=$('#darkroomImportStatus');
     try {
-      const added=await stage(async()=>{
-        const kind=$('#darkroomCategory').value, collaborator=$('#darkroomCollaborator').value, files=[...$('#darkroomFiles').files], paste=$('#darkroomPaste').value;
+      const kind=$('#darkroomCategory').value, paste=$('#darkroomPaste').value;
+      let recipes=0, skipped=0, revised=0;
+      const added=await stage(async next=>{
+        const collaborator=$('#darkroomCollaborator').value, files=[...$('#darkroomFiles').files];
         if(files.length>30)throw Error('Import at most 30 files per batch.');
         const additions=[];
         for(const f of files){
@@ -298,12 +311,18 @@
             additions.push(...parseText(await f.text(),f.name,kind,collaborator));
           }else throw Error('Unsupported file: '+f.name);
         }
-        if(paste.trim())additions.push(...parseText(paste,'Pasted notes',kind,collaborator));
+        if(paste.trim()){const got=parseText(paste,'Pasted notes',kind,collaborator);revised=got.revised||0;additions.push(...got);}
         if(!additions.length)throw Error('Select files or paste material first.');
-        return additions;
+        // A recipe already in Film simulations (same title) isn't added twice.
+        const have=new Set(next.records.filter(r=>r.category==='recipes').map(r=>r.title.trim().toLowerCase()));
+        const fresh=additions.filter(r=>!(r._recipe && have.has(r.title.trim().toLowerCase())));
+        recipes=fresh.filter(r=>r._recipe).length; skipped=additions.length-fresh.length;
+        if(!fresh.length)throw Error(`all ${skipped} recipe(s) in that text are already in Film simulations. Nothing was added.`);
+        return fresh;
       });
       $('#darkroomPaste').value='';$('#darkroomFiles').value='';
-      status.textContent=added.length+' record(s) imported privately. Edit and preview before publishing.';
+      status.textContent=(recipes?`${recipes} recipe(s) found and imported privately, one record each`+(skipped?`; ${skipped} already in Film simulations skipped`:'')+(revised?`; ${revised} earlier version(s) replaced by the later one in the conversation`:'')+(added.length>recipes?`; ${added.length-recipes} other record(s)`:'')+'.'
+        :added.length+' record(s) imported privately.'+(kind==='recipes'&&paste.trim()?' No recipes were found in the pasted text, so it was kept as one notes record.':''))+' Edit and preview before publishing.';
     } catch(e){status.textContent='Not saved: '+e.message;}
   }
   function backup(){

@@ -99,6 +99,23 @@ anything on the page; your changes win over the published files.
 
 Re-importing the same data skips duplicates.
 
+## Film recipes from AI conversations
+
+In owner mode, copy a whole conversation with ChatGPT, Claude, Gemini or any other AI and paste it in:
+
+- **Photography editor → Film recipes → Paste recipes from an AI conversation**, or the same box in
+  the **Darkroom archive** editor: press **Find recipes**, tick the ones you want, then **Add the ticked
+  recipes to the draft**;
+- or the **Darkroom import** box with the destination set to **Film simulations**: each recipe becomes
+  its own record.
+
+Recipes are found by their settings (Film Simulation, Highlight, Shadow, Color, Grain Effect, White
+Balance and so on, one per line or in a table) and named from the heading above them. When the
+conversation revises a recipe, the last version is used; names already in the list are skipped. Nothing
+is sent anywhere: the recipes go into a draft and out through the usual review when you publish. While
+a cookbook link is set, the Photography **Film Recipes** tab shows the cookbook instead of recipe cards;
+the Darkroom's Film simulations collection shows its records either way.
+
 ## Where data is stored
 
 Entries are saved in your browser's `localStorage`, so they stay on that device and browser.

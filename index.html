@@ -147,7 +147,8 @@
     <label for="darkroomCategory">Destination</label><select id="darkroomCategory"></select>
     <label for="darkroomCollaborator">AI collaborator (optional)</label><select id="darkroomCollaborator"><option value="">None / general</option></select>
     <label for="darkroomFiles">Import photos, Markdown, text or structured JSON</label><input type="file" id="darkroomFiles" multiple accept=".jpg,.jpeg,.png,.webp,.md,.txt,.json,image/jpeg,image/png,image/webp">
-    <label for="darkroomPaste">Paste notes or a JSON record list</label><textarea id="darkroomPaste" rows="5" placeholder="Paste notes, lists or a JSON record array…"></textarea>
+    <label for="darkroomPaste">Paste notes, a whole AI conversation or a JSON record list</label><textarea id="darkroomPaste" rows="5" placeholder="Paste notes, lists, a conversation copied from any AI, or a JSON record array…" aria-describedby="darkroomPasteHint"></textarea>
+    <p id="darkroomPasteHint" class="muted small">With the destination set to Film simulations, each recipe in the pasted text (found by its settings, such as Film Simulation, Highlight, Shadow, Grain Effect) becomes its own record, named from the heading above it.</p>
     <div class="row"><button class="btn primary" id="darkroomImport" type="button">Import as private draft</button><button class="btn" id="darkroomBackup" type="button">Export draft / metadata JSON</button><a class="btn" href="#import">Review and publish in Owner Mode</a></div>
     <p id="darkroomImportStatus" role="status"></p>
     <div id="darkroomEditor"></div>
@@ -1187,6 +1188,7 @@
   <script src="js/found.js"></script>
   <script src="js/secret.js"></script>
   <script src="js/tube.js"></script>
+  <script src="js/recipepaste.js"></script>
   <script src="js/pageedit.js"></script>
   <script src="js/extras.js"></script>
   <script src="js/preview.js"></script>

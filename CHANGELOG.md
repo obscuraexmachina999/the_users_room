@@ -49,6 +49,37 @@ Numbered after the two branches still in review (#29: 0.11.3 and 0.12.0; #30: 0.
   file has none, that it is its own asset and that the record points at it. It no longer assumes the live
   archive is empty (it failed on main once the archive had records). The test GitHub mock keeps uploaded
   blobs so tests can inspect them.
+## 0.12.0: paste film recipes from AI conversations (branch, not on main, awaiting review)
+
+### Owner mode
+- New: paste a whole conversation from any AI (or notes, a web page, a Markdown table) to add film
+  simulation recipes in bulk. `js/recipepaste.js` finds recipes by their settings (at least three
+  known camera settings, one per line in any common style or in a table either way round), names
+  them from the heading above, keeps signs and values as written, takes the film simulation as the
+  base, and collects "Best for", "Why it works" and similar lines as the note. Prose that only
+  mentions settings is not a recipe.
+- Photography and Darkroom editors: a **Paste recipes from an AI conversation** box. Found recipes
+  are listed with their settings to tick or untick; the last version of a revised recipe and names
+  not yet in the list are ticked. Adding puts them into the draft as ordinary list items (Darkroom:
+  Film simulations records, settings one per line); nothing is saved until you add, and publishing
+  goes through the usual review.
+- Darkroom import with destination **Film simulations**: a pasted conversation becomes one record
+  per recipe instead of one record holding the whole chat. Text with no recipe is imported as
+  before, and the status says so. Recipes already in Film simulations are skipped.
+- Nothing is fetched or sent: the text is parsed in the browser. Every value is escaped on display.
+- Tests: `tests/browser/recipepaste.test.js` (5) with ChatGPT, Claude and Gemini-style fixtures in
+  `tests/fixtures/recipes/`, including a phone-sized run of paste, pick, draft, review and publish.
+
+## 0.11.3: editor dropdowns match the publish check (branch, not on main, awaiting review)
+
+### Owner mode
+- Fixed: the Photography editor's gear **Status** and the Forum editor's board **Who posts**
+  offered a blank "—" choice that saved as a draft but that the publish review then refused
+  ("gear #4.status: "" is not one of current, sold"). Both are now required, with no blank
+  choice. An existing draft with a blank value shows the field flagged in the editor and isn't
+  saved until a choice is made, instead of failing at publish.
+- Tests: `tests/browser/pageedit.test.js` (+2), including a check that every editor dropdown
+  offers only values its schema accepts. Both failed before the fix.
 
 ## 0.11.2: owner editors, stale draft protection (same branch, not on main, awaiting review)
 

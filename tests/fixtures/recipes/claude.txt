@@ -1,0 +1,26 @@
+I'd love a recipe that looks like expired Fujicolor Superia.
+
+Here's a recipe that leans into that slightly faded, green-shifted expired-film feel.
+
+**Expired Superia 400**
+
+Film Simulation: Classic Negative
+Grain Effect: Strong, Large
+Color Chrome Effect: Strong
+Color Chrome FX Blue: Off
+White Balance: Auto, +1 Red & -2 Blue
+Dynamic Range: DR-Auto
+Highlight: +0.5
+Shadow: +1.5
+Color: -1
+Sharpness: -2
+High ISO NR: -4
+Clarity: -2
+ISO: Auto up to 3200
+Exposure Compensation: +2/3 (typically)
+
+This works on X-Trans IV and V sensors. If your camera doesn't support Clarity, just skip it.
+
+A couple of tips:
+- Overexpose a little: expired film was usually shot generously.
+- Try it in shade for the strongest green cast.
