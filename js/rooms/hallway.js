@@ -17,17 +17,20 @@
   if (!page || !hall || !window.House) return;
   // Where each door leads, until its room exists: the name its notice shows.
   const DOORS = {
-    'door-3': { name: 'Door 3 · Radio Room' },
-    'side-door': { name: 'The unmarked door' },
-    'door-5': { name: 'Door 5' },
-    'door-4': { name: 'Door 4' },
+    'door-3': { name: 'Door 7 · The Users Room' },
+    'side-door': { name: 'Door 8 · The Darkroom' },
+    'door-5': { name: 'Door 10 · Scrap Room' },
+    'door-4': { name: 'Door 9 · TV Room & Library' },
   };
-  let opener = null, data = null, step = 0;
+  let opener = null, data = null, step = 0, atticFound = false;
+  try { atticFound = sessionStorage.getItem('fitm.house.attic') === '1'; } catch (e) { /* optional discovery storage */ }
+  const attic = $('.hotspot[data-hall="attic"]');
+  function updateAttic() { attic.hidden = !atticFound && hall.dataset.lamp !== 'off'; }
 
   function enter() {
     const img = hall.querySelector('img[data-src]');
     if (img) { img.src = img.dataset.src; img.removeAttribute('data-src'); }
-    delete hall.dataset.lamp; $('.hotspot[data-hall="glow"]').hidden = true;
+    delete hall.dataset.lamp; $('.hotspot[data-hall="glow"]').hidden = true; updateAttic();
     // On narrow screens the hallway pans: start looking down the middle.
     requestAnimationFrame(() => { hall.scrollLeft = (hall.scrollWidth - hall.clientWidth) / 2; });
   }
@@ -106,10 +109,16 @@
   $('.hotspot[data-hall="fuse"]').addEventListener('click', () => {
     const off = hall.dataset.lamp !== 'off';
     if (off) hall.dataset.lamp = 'off'; else delete hall.dataset.lamp;
-    $('.hotspot[data-hall="glow"]').hidden = !off;
+    $('.hotspot[data-hall="glow"]').hidden = !off; updateAttic();
   });
   $('.hotspot[data-hall="glow"]').addEventListener('click', ev => riddle(ev.currentTarget));
 
+  attic.addEventListener('click', () => {
+    if (attic.hidden) return;
+    atticFound = true;
+    try { sessionStorage.setItem('fitm.house.attic', '1'); } catch (e) { /* discovery works for this visit */ }
+    window.House.go('hidden-attic', attic);
+  });
   window.House.register({ id: 'hallway', hash: 'hallway', el: page, enter, leave: () => closeCard(true), escape: () => closeCard() });
-  window.Hallway = { doors: DOORS };
+  window.Hallway = { doors: DOORS, atticDiscovered: () => atticFound };
 })();

@@ -181,13 +181,8 @@
     opener = ev.currentTarget; scene.inert = true; notice.hidden = false;
     $('#stairsNoticeTitle').focus({ preventScroll: true });
   });
-  // Turn around: always the hallway, also when the stairwell was opened by its address and has no door behind it in
-  // the history (House.back would go home then). That entry becomes the hallway's, so the way home still works.
-  $('#stairsTurn').addEventListener('click', () => {
-    if (history.state && history.state.fitmHouse === 'stairwell') { window.House.back(); return; }
-    history.replaceState(null, '', '#hallway');
-    window.House.go('hallway');
-  });
+  // The upstairs exit works when approaching from either direction or by a direct hash.
+  $('#stairsTurn').addEventListener('click', () => { window.House.go('hallway', $('#stairsTurn')); });
   $('#stairsNoticeClose').addEventListener('click', () => close());
   $('#stairwellClose').addEventListener('click', () => close());
   window.House.register({ id: 'stairwell', hash: 'stairwell', el: page, enter, leave: () => close(true),

@@ -29,9 +29,24 @@
     r.el.hidden = true;
   }
   function enter(id, opts = {}) {
+    if (id === HOME) {
+      if (current === HOME) return;
+      // The physical Door 7 goes home as a new step, even when the visitor entered from outside.
+      if (!opts.fromAddress) history.pushState(null, '', location.pathname + location.search);
+      comeHome('');
+      return;
+    }
     const r = rooms[id];
     if (!r || current === id) return;
+    if (r.canEnter && !r.canEnter()) {
+      if (opts.fromAddress && r.deniedRoute && rooms[r.deniedRoute]) {
+        history.replaceState(null, '', '#' + rooms[r.deniedRoute].hash);
+        enter(r.deniedRoute, { fromAddress: true });
+      }
+      return;
+    }
     settle = null;
+    const homeOrigin = current === HOME && !roomAt(address()) || !!(history.state && history.state.homeOrigin);
     const fromDepth = depth(); // doors between home and the room being left, read before it changes
     if (current === HOME) document.dispatchEvent(new CustomEvent('house:away'));
     else hideRoom(rooms[current]);
@@ -40,7 +55,7 @@
     current = id;
     r.el.hidden = false;
     // depth: how many doors from home this history entry is, so the way home can retrace all of them at once.
-    if (!opts.fromAddress && address() !== r.hash) history.pushState({ fitmHouse: id, depth: fromDepth + 1 }, '', '#' + r.hash);
+    if (!opts.fromAddress && address() !== r.hash) history.pushState({ fitmHouse: id, depth: fromDepth + 1, homeOrigin }, '', '#' + r.hash);
     if (r.enter) r.enter();
     const title = r.el.querySelector('[data-house-title]') || r.el;
     title.focus({ preventScroll: true });
@@ -67,7 +82,7 @@
   function goHome() {
     if (current === HOME) return;
     const d = depth();
-    if (d > 0) { history.go(-d); return; }
+    if (d > 0 && history.state.homeOrigin) { history.go(-d); return; }
     history.replaceState(null, '', location.pathname + location.search);
     comeHome('');
   }
@@ -93,7 +108,7 @@
   }, true);
   document.addEventListener('click', ev => {
     const door = ev.target.closest('[data-house-door]');
-    if (door && rooms[door.dataset.houseDoor]) { ev.preventDefault(); enter(door.dataset.houseDoor, { from: door }); return; }
+    if (door && (door.dataset.houseDoor === HOME || rooms[door.dataset.houseDoor])) { ev.preventDefault(); enter(door.dataset.houseDoor, { from: door }); return; }
     if (ev.target.closest('[data-house-back]')) { ev.preventDefault(); back(); return; }
     if (ev.target.closest('[data-house-home]')) { ev.preventDefault(); goHome(); }
   });

@@ -1,0 +1,145 @@
+{
+  "blueprint": "1.1.0",
+  "sourceCommit": "dd5052a6fd14946c5d7919e9ff7abcd2e30fcbb8",
+  "entrance": "exterior-front",
+  "doors": {
+    "7": "users-room",
+    "8": "darkroom",
+    "9": "tv-library",
+    "10": "scrap-room"
+  },
+  "rooms": [
+    {
+      "id": "exterior-front",
+      "route": "exterior-front",
+      "exits": [
+        "entrance-foyer"
+      ],
+      "art": "assets/house/exterior-front-b-1280.webp"
+    },
+    {
+      "id": "entrance-foyer",
+      "route": "entrance-foyer",
+      "exits": [
+        "living-room",
+        "kitchen",
+        "stairs-upper",
+        "stairs-basement",
+        "exterior-front"
+      ],
+      "art": "assets/house/entrance-foyer-a-1280.webp"
+    },
+    {
+      "id": "living-room",
+      "route": "living-room",
+      "exits": [
+        "entrance-foyer"
+      ],
+      "art": "assets/house/living-room-a-1280.webp"
+    },
+    {
+      "id": "kitchen",
+      "route": "kitchen",
+      "exits": [
+        "entrance-foyer",
+        "rear-passage"
+      ],
+      "art": "assets/house/kitchen-a-1280.webp"
+    },
+    {
+      "id": "rear-passage",
+      "route": "rear-passage",
+      "exits": [
+        "kitchen",
+        "bizarre-bazaar"
+      ],
+      "art": "assets/house/rear-passage-a-1280.webp"
+    },
+    {
+      "id": "stairs-upper",
+      "route": "stairs-upper",
+      "exits": [
+        "upper-hallway",
+        "entrance-foyer"
+      ],
+      "alternateView": "stairwell",
+      "art": "assets/house/stairs-upper-a-1280.webp"
+    },
+    {
+      "id": "upper-hallway",
+      "route": "hallway",
+      "exits": [
+        "users-room",
+        "darkroom",
+        "scrap-room",
+        "tv-library",
+        "stairs-upper",
+        "hidden-attic"
+      ],
+      "art": "assets/house/upper-hallway-a-1280.webp"
+    },
+    {
+      "id": "users-room",
+      "route": "room",
+      "exits": [
+        "upper-hallway"
+      ]
+    },
+    {
+      "id": "darkroom",
+      "route": "darkroom",
+      "exits": [
+        "upper-hallway"
+      ]
+    },
+    {
+      "id": "tv-library",
+      "route": "tv-library",
+      "exits": [
+        "upper-hallway"
+      ],
+      "art": "assets/house/tv-library-a-1280.webp"
+    },
+    {
+      "id": "scrap-room",
+      "route": "scrap-room",
+      "exits": [
+        "upper-hallway"
+      ],
+      "art": "assets/house/scrap-room-a-1280.webp"
+    },
+    {
+      "id": "stairs-basement",
+      "route": "stairs-basement",
+      "exits": [
+        "radio-room",
+        "entrance-foyer"
+      ],
+      "art": "assets/house/stairs-basement-a-1280.webp"
+    },
+    {
+      "id": "radio-room",
+      "exits": [
+        "stairs-basement"
+      ],
+      "access": "founder-only; not served by static prebuild"
+    },
+    {
+      "id": "hidden-attic",
+      "route": "hidden-attic",
+      "exits": [
+        "upper-hallway"
+      ],
+      "discoveryOnly": true,
+      "art": "assets/house/hidden-attic-a-1280.webp"
+    },
+    {
+      "id": "bizarre-bazaar",
+      "route": "bizarre-bazaar",
+      "exits": [
+        "rear-passage"
+      ],
+      "art": "assets/house/bizarre-bazaar-a-1280.webp"
+    }
+  ]
+}

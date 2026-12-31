@@ -40,25 +40,15 @@ test('hallway: the exit leads out to the hallway and every way back returns to t
   await ctx.close();
 });
 
-test('hallway: each door without a room yet says it is under construction', async ({ browser, base }) => {
+test('hallway: the BuuBuu doors lead to the four upstairs rooms and the staircase', async ({ browser, base }) => {
   const { ctx, page, errors } = await open(browser, base, { viewport: { width: 1280, height: 800 } }, '#hallway');
-  await page.waitForSelector('#outside:not([hidden])');
-  const doors = await page.$$eval('#hall .hotspot[data-door]', els => els.map(e => e.dataset.door));
-  assert.deepStrictEqual(doors, ['door-3', 'side-door', 'far-door', 'door-5', 'door-4']);
-  const names = [];
-  const built = ['side-door', 'far-door']; // the Darkroom and the Stairwell
-  for (const d of doors.filter(d => !built.includes(d))) {
-    await page.click(`#hall .hotspot[data-door="${d}"]`);
-    await page.waitForSelector('#doorNotice:not([hidden])');
-    assert.match(await page.textContent('#doorTitle'), /Under construction/);
-    names.push((await page.textContent('#doorName')).trim());
-    await page.keyboard.press('Escape'); // closes the notice, not the hallway
-    await page.waitForSelector('#doorNotice', { state: 'hidden' });
-    assert.ok(await shown(page, '#outside'));
-    assert.ok(await page.evaluate(d => document.activeElement.dataset.door === d, d), 'focus did not return to the door');
+  const expected = { 'door-3': 'room', 'side-door': 'darkroom', 'far-door': 'stairwell', 'door-5': 'scrap-room', 'door-4': 'tv-library' };
+  for (const [door, destination] of Object.entries(expected)) {
+    await page.locator('#hall .hotspot[data-door="' + door + '"]').click();
+    await page.waitForFunction(id => window.House.current === id, destination);
+    await page.goBack();
+    await page.waitForFunction(() => window.House.current === 'hallway');
   }
-  assert.strictEqual(new Set(names).size, doors.length - built.length, `doors share a destination: ${names}`);
-  assert.ok(names[0].includes('Radio Room'));
   assert.deepStrictEqual(errors, [], errors.join(' | '));
   await ctx.close();
 });
@@ -206,11 +196,11 @@ test('house: the hallway photo is not loaded with the room, only on the way in',
   page.on('request', r => asked.push(new URL(r.url()).pathname));
   await page.reload();
   await page.waitForLoadState('networkidle');
-  assert.ok(!asked.some(p => p.endsWith('/assets/hallway.jpg')), 'the room loaded the hallway photo');
+  assert.ok(!asked.some(p => p.endsWith('/assets/house/upper-hallway-a-1280.webp')), 'the room loaded the hallway photo');
   assert.ok(asked.some(p => p.endsWith('/assets/room.jpg')) || await page.evaluate(() => document.querySelector('#scene .scene-img').complete));
   await page.click('.hotspot[data-house-door="hallway"]');
-  await page.waitForFunction(() => { const i = document.querySelector('#hall .scene-img'); return i.complete && i.naturalWidth === 1600; });
-  assert.ok(asked.some(p => p.endsWith('/assets/hallway.jpg')));
+  await page.waitForFunction(() => { const i = document.querySelector('#hall .scene-img'); return i.complete && i.naturalWidth === 1280; });
+  assert.ok(asked.some(p => p.endsWith('/assets/house/upper-hallway-a-1280.webp')));
   assert.deepStrictEqual(errors, [], errors.join(' | '));
   await ctx.close();
 });
@@ -297,12 +287,12 @@ test('house: the hallway leads back into The User\'s Room, from the scene, the H
   // the spot behind you in the scene is visible and on top
   await page.click('.hotspot[data-house-door="hallway"]');
   await page.waitForSelector('#outside:not([hidden])');
-  const spot = page.locator('#hall .hotspot[data-house-home]');
+  const spot = page.locator('#hall .hotspot[data-house-door="room"]');
   const box = await spot.boundingBox();
-  assert.ok(await page.evaluate(({ x, y }) => !!document.elementFromPoint(x, y).closest('[data-house-home]'), { x: box.x + box.width / 2, y: box.y + box.height / 2 }), 'the way home is covered');
+  assert.ok(await page.evaluate(({ x, y }) => !!document.elementFromPoint(x, y).closest('[data-house-door="room"]'), { x: box.x + box.width / 2, y: box.y + box.height / 2 }), 'the way home is covered');
   await spot.click();
   await atHome('scene');
-  await page.goForward(); // reversible: Forward walks back out
+  await page.goBack(); // Door 7 is a physical doorway; Back retraces the step
   await page.waitForSelector('#outside:not([hidden])');
   await page.click('#hallHome');
   await atHome('HUD');
