@@ -82,14 +82,13 @@ test('stairwell: a piece opens larger, Next goes on, and Esc steps back one thin
   await ctx.close();
 });
 
-test('stairwell: the posters, the bottom of the stairs and turning around are all the scene does; the stairs are under construction', async ({ browser, base }) => {
+test('stairwell: the posters, the bottom of the stairs and turning around are all the scene does; the stairs reach the entrance foyer', async ({ browser, base }) => {
   const { ctx, page, errors } = await open(browser, base, '#stairwell');
   assert.deepStrictEqual(await page.$$eval('#stairwellScene .hotspot', l => l.map(b => b.dataset.stairwell || b.id)), ['meredith', 'muse', 'midjourney', 'all', 'stairsEnd', 'stairsTurn']);
   await page.click('#stairsEnd');
-  assert.match(await page.textContent('#stairsNotice'), /Under construction/);
+  await page.waitForFunction(() => House.current === 'entrance-foyer');
   await page.keyboard.press('Escape');
-  assert.ok(await page.locator('#stairsNotice').isHidden());
-  assert.strictEqual(await page.evaluate(() => House.current + ' ' + document.activeElement.id), 'stairwell stairsEnd');
+  await page.waitForFunction(() => House.current === 'stairwell');
   assert.deepStrictEqual(errors, []);
   await ctx.close();
 });

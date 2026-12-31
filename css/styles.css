@@ -1131,3 +1131,43 @@ body.notfound { min-height: 100vh; display: grid; place-items: center; backgroun
 .hud-exit { display: none; color: #ff4b3a; border-color: rgba(255, 75, 58, .75); font-family: var(--font-dot); font-weight: 700; letter-spacing: .06em; text-shadow: 0 0 6px rgba(255, 75, 58, .6); }
 .hud-exit:hover, .hud-exit:focus-visible { background: rgba(255, 75, 58, .14); color: #ff7a6c; }
 @media (max-aspect-ratio: 1179/771), (pointer: coarse) { .hud-exit { display: inline-flex; } }
+
+/* F.U.A. expansion scenes reuse the legacy 2D room and hotspot language. */
+.scene.fua-scene {
+  aspect-ratio: var(--fua-ratio);
+  width: max(100vw, calc(100dvh * var(--fua-ratio)));
+  height: auto;
+}
+.fua-hud h2 { margin: 0 0 .4rem; font: 700 clamp(18px,2.2vw,28px)/1.1 var(--font-display); }
+.fua-hud { max-width: min(440px, 88vw); }
+.fua-links { display:flex; flex-wrap:wrap; gap:.35rem; }
+.fua-links .btn { font-size:.8rem; padding:.35rem .55rem; }
+.fua-image-error .scene { visibility:hidden; }
+.fua-image-error .fua-hud { border-color:#ff4b3a; }
+.hall .hall-glow { left:31%; top:46%; width:10%; height:11%; }
+/* House blueprint hatch: a warm seam aligned to the ceiling hotspot, revealed only in darkness. */
+.hall-hatch-glow {
+  position:absolute; left:40.89%; top:18.36%; width:13.65%; height:6.8%;
+  pointer-events:none; opacity:0; border:1px solid #ffc884;
+  box-shadow:0 0 18px rgba(255,180,84,.75), inset 0 0 12px rgba(255,180,84,.35);
+  transition:opacity .35s ease;
+}
+.hall[data-lamp="off"][data-attic-found="false"] .hall-hatch-glow { opacity:1; }
+.hall .hall-ceiling::before { display:none; }
+.hall .hall-ceiling:hover:not(:focus-visible) { border-color:transparent; background:none; box-shadow:none; }
+.hall[data-lamp="off"][data-attic-found="false"] .hall-hatch::before { background:#ffc884; box-shadow:0 0 10px #ffb454; }
+.hall .hall-hint:empty { margin:0; }
+.hall .hall-hint { font-size:.8rem; color:#ffc884; }
+@media (prefers-reduced-motion: reduce) {
+  .hall-hatch-glow { transition:none; }
+  .hall[data-lamp="off"] .hall-glow { animation:none; }
+}
+@media (max-aspect-ratio: 1.53) {
+  .room.fua-room, .room.hall { overflow-x:auto; overflow-y:hidden; }
+  .scene.fua-scene { left:0; top:0; height:100dvh; width:calc(100dvh * var(--fua-ratio)); transform:none; }
+}
+@media (max-width: 600px) {
+  .fua-hud { left:.5rem; right:.5rem; top:auto; bottom:.5rem; max-width:none; padding:.55rem; }
+  .fua-hud h2 { font-size:16px; }
+  .fua-links .btn { font-size:.75rem; }
+}

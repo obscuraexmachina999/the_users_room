@@ -64,3 +64,24 @@ It only shows the AI-generated portfolios (`js/rooms/stairwell.js`). The posters
 - Esc closes what the room has open, then steps back.
 - The way home (`data-house-home`) retraces every door at once. Forward walks back out the same way. A room opened by its address goes home without leaving history behind.
 - Coming home focuses the door you left by. If the address names one of the TV's sections, that section opens, with focus on the TV.
+
+## F.U.A. house expansion: prebuild
+
+The Users Room remains the functional foundation. The physical blueprint is imported from F.U.A. House blueprint 1.1.0,
+without importing its independent controller, placeholder editors, or private Radio Room assets. The floor plan lives at
+`rooms/house-plan.json`; the existing `House.register` controller manages every walkable scene. The legacy hash addresses
+`#hallway`, `#stairwell`, `#darkroom`, and the original root remain supported.
+
+- Front exterior → foyer → living room / kitchen / upstairs / basement stairs.
+- Kitchen → rear passage → backyard Bizarre Bazaar (vending machine and Westenfell).
+- Upstairs: Door 7 = original working Users Room, Door 8 = Darkroom, Door 9 = TV/library,
+  Door 10 = Scrap Room. The existing stairwell gallery is the downward angle of the same upper staircase.
+- The attic hatch is discovered with the hallway lights off. Discovery is not authorization; no sensitive content belongs here.
+- Basement stair door is closed to everyone in the public static prebuild. No private radio imagery, stream URLs or archive contents
+  are copied. Owner Mode does not grant access to it; real server-side authentication and authorization are required first.
+- Existing published broadcasts, references, forum and shop are reachable through scene objects via their existing sections.
+  Vending sales, new social features and any new checkout remain disabled until designed and authorized.
+
+Preview entry: `#exterior-front`. The root address still lands in the original Users Room during prebuild, protecting old bookmarks and workflows.
+The image transfer preserves the selected optimized source assets and their provenance metadata. The House repo stays unchanged.
+Do not deploy until the visual hotspots, mobile navigation, existing pending room PRs and owner publishing are reviewed.
