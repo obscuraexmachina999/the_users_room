@@ -1182,3 +1182,8 @@ body.notfound { min-height: 100vh; display: grid; place-items: center; backgroun
   .fua-hud h2 { font-size:16px; }
   .fua-links .btn { font-size:.75rem; }
 }
+
+/* Alternate communal viewpoints reuse the same room and content controls. */
+.fua-angles { margin:.35rem 0; gap:.35rem; }
+.fua-angles .btn { font-size:.8rem; padding:.35rem .55rem; }
+.fua-angles .btn[aria-pressed="true"] { border-color:#ffc884; color:#ffc884; background:rgba(255,180,84,.1); }

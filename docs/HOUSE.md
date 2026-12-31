@@ -85,3 +85,13 @@ without importing its independent controller, placeholder editors, or private Ra
 Preview entry: `#exterior-front`. The root address still lands in the original Users Room during prebuild, protecting old bookmarks and workflows.
 The image transfer preserves the selected optimized source assets and their provenance metadata. The House repo stays unchanged.
 Do not deploy until the visual hotspots, mobile navigation, existing pending room PRs and owner publishing are reviewed.
+
+## Public spaces: exterior circuit and communal room
+
+- The front exterior and rear yard connect via the path around the side of the house, in addition to the front and back doors. The existing rear-passage scene is labeled **The Alley**; its `#rear-passage` address is preserved.
+- The communal room has three lazy-loaded views (sofa, table, other side). Views B and C are the optimized House source images from blueprint commit `dd5052a6fd14946c5d7919e9ff7abcd2e30fcbb8`: `living-room-b-1280.webp` (Git blob `3dbcf373424354610dbf2aa2da7251aadcc95072`) and `living-room-c-1280.webp` (Git blob `bb3d450eabe99238670d2bbc7f90e89e419a91ee`). View changes stay inside the same room. The existing forum and On Air functions remain the only content engines.
+- The house board opens Fine Print; the discussion table opens the Lobby; kitchen and alley notice boards open Announcements. The communal television control opens the existing On Air screen (no television object is painted into the supplied communal artwork). The attic writing desk and stored papers link to the existing Writing and References sections.
+- When a scene opens an existing content section, **Return to the house** goes back to the physical scene. Edit and publish through the existing owner workflow; no new content records, permissions, or checkout are added.
+- The chalkboard and culinary recipe collection remain empty until the owner chooses content. The Scrap Room remains exit-only by design. The locked Radio Room is not exposed.
+
+This is an interaction and scenery layer, not a new authentication or publishing system.

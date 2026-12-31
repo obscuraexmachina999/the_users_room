@@ -100,3 +100,51 @@ test('FUA: the fuse-box discovery works through the accessible hallway controls 
   assert.deepStrictEqual(errors, []);
   await ctx.close();
 });
+
+test('FUA: walk around the house, through the alley, and into the kitchen', async ({ browser, base }) => {
+  for (const viewport of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
+    const { ctx, page, errors } = await visit(browser, base, viewport);
+    await page.waitForFunction(() => House.current === 'exterior-front');
+    await go(page, 'exterior-front', 'bizarre-bazaar');
+    await go(page, 'bizarre-bazaar', 'exterior-front');
+    await go(page, 'exterior-front', 'bizarre-bazaar');
+    await go(page, 'bizarre-bazaar', 'rear-passage');
+    assert.strictEqual(await page.textContent('#fua-rear-passage-title'), 'The Alley');
+    await go(page, 'rear-passage', 'kitchen');
+    await go(page, 'kitchen', 'rear-passage');
+    await go(page, 'rear-passage', 'bizarre-bazaar');
+    assert.deepStrictEqual(errors, []);
+    await ctx.close();
+  }
+});
+
+test('FUA: alternate communal views load only when opened; shared television and forum return to the room', async ({ browser, base }) => {
+  for (const viewport of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
+    const { ctx, page, errors } = await visit(browser, base, viewport, '#living-room');
+    await page.waitForFunction(() => House.current === 'living-room');
+    const room = page.locator('#fua-living-room');
+    assert.ok(await room.locator('[data-fua-angle="b"] img').getAttribute('data-src'));
+    assert.ok(await room.locator('[data-fua-angle="c"] img').getAttribute('data-src'));
+    for (const key of ['b', 'c', 'a']) {
+      await room.locator('[data-fua-angle-to="' + key + '"]').click();
+      assert.ok(await room.locator('[data-fua-angle="' + key + '"]').isVisible());
+      assert.strictEqual(await room.locator('[data-fua-angle-to="' + key + '"]').getAttribute('aria-pressed'), 'true');
+      await page.waitForFunction(k => {
+        const i = document.querySelector('[data-fua-angle="' + k + '"] img');
+        return i.complete && i.naturalWidth > 1 && !i.dataset.src;
+      }, key);
+    }
+    await room.locator('.fua-links [data-fua-section="youtube"]').click();
+    await page.waitForSelector('#view-youtube.active');
+    await page.locator('#fuaReturn').click();
+    await page.waitForFunction(() => House.current === 'living-room');
+    await room.locator('.fua-links [data-fua-board="fine-print"]').click();
+    await page.waitForSelector('#view-forum.active .board-title');
+    assert.strictEqual(await page.textContent('#view-forum .board-title'), 'The Fine Print');
+    await page.locator('#fuaReturn').click();
+    await page.waitForFunction(() => House.current === 'living-room');
+    assert.ok(await page.locator('#fuaReturn').isHidden());
+    assert.deepStrictEqual(errors, []);
+    await ctx.close();
+  }
+});
