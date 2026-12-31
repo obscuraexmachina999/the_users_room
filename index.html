@@ -75,19 +75,22 @@
   <div class="scene hall-scene fua-scene" style="--fua-ratio:1.5">
    <img class="scene-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/house/upper-hallway-a-1280.webp" width="1280" height="853" alt="An upstairs hallway with four numbered doors, 7 and 8 on the left, 10 and 9 on the right. A satellite dish shows through the rainy window at the end.">
    <div class="hall-glow" aria-hidden="true"></div>
+   <div class="hall-hatch-glow" aria-hidden="true"></div>
    <button class="hotspot" type="button" data-door="door-3" data-house-door="room" style="left:8.960%;top:23.830%;width:9.270%;height:45.700%" aria-label="Door 7 · The Users Room"><span class="hs-label"><span class="hs-name">Door 7 · The Users Room</span></span></button>
    <button class="hotspot" type="button" data-door="side-door" data-house-door="darkroom" style="left:24.370%;top:34.380%;width:5.680%;height:53.130%" aria-label="Door 8 · The Darkroom"><span class="hs-label"><span class="hs-name">Door 8 · The Darkroom</span></span></button>
    <button class="hotspot" type="button" data-door="far-door" data-house-door="stairwell" style="left:0.000%;top:72.660%;width:23.960%;height:27.340%" aria-label="Down the stairs"><span class="hs-label"><span class="hs-name">Down the stairs</span></span></button>
    <button class="hotspot" type="button" data-door="door-5" data-house-door="scrap-room" style="left:71.770%;top:35.160%;width:3.850%;height:40.230%" aria-label="Door 10 · Scrap Room"><span class="hs-label"><span class="hs-name">Door 10 · Scrap Room</span></span></button>
    <button class="hotspot" type="button" data-door="door-4" data-house-door="tv-library" style="left:85.420%;top:22.270%;width:10.310%;height:55.860%" aria-label="Door 9 · TV Room &amp; Library"><span class="hs-label"><span class="hs-name">Door 9 · TV Room &amp; Library</span></span></button>
-   <button class="hotspot" type="button" data-hall="fuse" style="left:1.460%;top:40.000%;width:4.900%;height:14.530%" aria-label="Fuse box · Hall lights"><span class="hs-label"><span class="hs-name">Fuse box · Hall lights</span></span></button>
+   <button class="hotspot" type="button" data-hall="fuse" style="left:1.460%;top:40.000%;width:4.900%;height:14.530%" aria-label="Fuse box · Hall lights" aria-pressed="false"><span class="hs-label"><span class="hs-name">Fuse box · Hall lights</span></span></button>
    <button class="hotspot" type="button" data-hall="glow" style="left:32.900%;top:49.000%;width:5.900%;height:7.300%" aria-label="A hidden note" hidden><span class="hs-label"><span class="hs-name">A hidden note</span></span></button>
-   <button class="hotspot" type="button" data-hall="attic" style="left:40.890%;top:18.360%;width:13.650%;height:6.800%" aria-label="Ceiling hatch" hidden><span class="hs-label"><span class="hs-name">Ceiling hatch</span></span></button>
+   <button class="hotspot hall-ceiling" type="button" data-hall="ceiling" style="left:40.890%;top:18.360%;width:13.650%;height:6.800%" aria-label="Inspect the ceiling"></button>
+   <button class="hotspot hall-hatch" type="button" data-hall="attic" style="left:40.890%;top:18.360%;width:13.650%;height:6.800%" aria-label="A line of light" hidden><span class="hs-label"><span class="hs-name">A line of light</span></span></button>
   </div>
   <div class="room-hud">
    <h2 id="hallTitle" tabindex="-1" data-house-title>The Hallway</h2>
    <p><span class="intro">Outside the room. Every door leads somewhere different.</span><span class="pan-hint">Swipe sideways to look around.</span></p>
-   <div class="hud-row"><button class="btn small" type="button" id="hallBack" data-house-back>◄ Back (Esc)</button><button class="btn small" type="button" id="hallHome" data-house-home>⌂ The User's Room</button><button class="btn small" type="button" data-house-door="stairwell">Downstairs</button><button class="btn small" type="button" data-house-door="darkroom">Door 8</button><button class="btn small" type="button" data-house-door="tv-library">Door 9</button><button class="btn small" type="button" data-house-door="scrap-room">Door 10</button></div>
+   <div class="hud-row"><button class="btn small" type="button" id="hallBack" data-house-back>◄ Back (Esc)</button><button class="btn small" type="button" id="hallHome" data-house-home>⌂ The User's Room</button><button class="btn small" type="button" data-house-door="stairwell">Downstairs</button><button class="btn small" type="button" data-house-door="darkroom">Door 8</button><button class="btn small" type="button" data-house-door="tv-library">Door 9</button><button class="btn small" type="button" data-house-door="scrap-room">Door 10</button><button class="btn small" type="button" id="hallFuse" aria-pressed="false">Fuse box</button><button class="btn small" type="button" id="hallHatch" hidden>A line of light</button></div>
+   <p id="hallHint" class="hall-hint" role="status"></p>
   </div>
  </div>
  <div class="outside-card hall-card" id="doorNotice" hidden role="dialog" aria-modal="true" aria-labelledby="doorTitle">

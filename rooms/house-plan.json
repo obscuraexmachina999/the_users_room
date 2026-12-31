@@ -76,7 +76,13 @@
         "stairs-upper",
         "hidden-attic"
       ],
-      "art": "assets/house/upper-hallway-a-1280.webp"
+      "art": "assets/house/upper-hallway-a-1280.webp",
+      "discovery": {
+        "target": "hidden-attic",
+        "trigger": "fuse-box",
+        "reveal": "ceiling-hatch-light",
+        "remember": "browser-local"
+      }
     },
     {
       "id": "users-room",
