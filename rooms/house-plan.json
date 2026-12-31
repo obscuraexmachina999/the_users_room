@@ -13,7 +13,8 @@
       "id": "exterior-front",
       "route": "exterior-front",
       "exits": [
-        "entrance-foyer"
+        "entrance-foyer",
+        "bizarre-bazaar"
       ],
       "art": "assets/house/exterior-front-b-1280.webp"
     },
@@ -35,7 +36,11 @@
       "exits": [
         "entrance-foyer"
       ],
-      "art": "assets/house/living-room-a-1280.webp"
+      "art": "assets/house/living-room-a-1280.webp",
+      "alternateArt": [
+        "assets/house/living-room-b-1280.webp",
+        "assets/house/living-room-c-1280.webp"
+      ]
     },
     {
       "id": "kitchen",
@@ -53,7 +58,8 @@
         "kitchen",
         "bizarre-bazaar"
       ],
-      "art": "assets/house/rear-passage-a-1280.webp"
+      "art": "assets/house/rear-passage-a-1280.webp",
+      "name": "The Alley"
     },
     {
       "id": "stairs-upper",
@@ -143,7 +149,8 @@
       "id": "bizarre-bazaar",
       "route": "bizarre-bazaar",
       "exits": [
-        "rear-passage"
+        "rear-passage",
+        "exterior-front"
       ],
       "art": "assets/house/bizarre-bazaar-a-1280.webp"
     }
