@@ -32,6 +32,7 @@ Loaded in this order at the end of `index.html`. Each file is an IIFE that publi
 | `js/forum.js` | | Forum boards and pinned posts (read-only) |
 | `js/secret.js` | | Hidden terminal game and the conspiracy wall |
 | `js/quickfill.js` | | Quick journal entry |
+| `js/rooms/tvroom.js` | `Library` | The TV Room behind Door 4: the broadcast (the On Air channels, read through `Tube.lineup()`) and the Library of fictional works (`data/library.json`), with its owner editor in `js/pageedit.js` |
 | `js/owner.js` | `Owner` | Owner mode: publish to GitHub |
 | `js/app.js` | | Journal, routing, search, import/export, everything else |
 

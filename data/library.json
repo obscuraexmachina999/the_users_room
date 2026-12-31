@@ -1,0 +1,45 @@
+{
+  "about": "The Library in the TV Room: fictional works on the shelves, each with its chapters, updates, writing and images.",
+  "works": [
+    {
+      "id": "singularity-farm",
+      "title": "The Singularity Farm",
+      "kind": "series",
+      "status": "in-progress",
+      "summary": "",
+      "cover": "",
+      "link": "",
+      "entries": []
+    },
+    {
+      "id": "the-users-room",
+      "title": "The User's Room",
+      "kind": "blog",
+      "status": "in-progress",
+      "summary": "",
+      "cover": "",
+      "link": "https://www.tumblr.com/the-users-room",
+      "entries": []
+    },
+    {
+      "id": "the-fua-ezine",
+      "title": "The FUA Ezine",
+      "kind": "zine",
+      "status": "in-progress",
+      "summary": "",
+      "cover": "",
+      "link": "https://www.tumblr.com/the-fua-ezine",
+      "entries": []
+    },
+    {
+      "id": "40mm-too-close",
+      "title": "40mm Too Close",
+      "kind": "newsletter",
+      "status": "in-progress",
+      "summary": "",
+      "cover": "",
+      "link": "https://open.substack.com/pub/40mmtooclose",
+      "entries": []
+    }
+  ]
+}

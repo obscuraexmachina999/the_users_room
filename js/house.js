@@ -6,7 +6,8 @@
  *    shortcuts (/, L, `) check House.owns('room') before acting.
  *  - the address bar: each room has its own #hash. Walking through a door adds one history entry, so the browser's
  *    Back retraces the way in, room by room, and Forward walks back out. A room opened by its address adds none.
- *  - focus: entering a room focuses its title ([data-house-title]); coming home focuses the door you left by, unless
+ *  - focus: entering a room focuses its title ([data-house-title]), or, stepping back into it, the door you came out of;
+ *    coming home focuses the door you left by, unless
  *    the address names a section of the TV, which then opens with focus on its screen.
  *  - the room behind: rooms other than the active one are hidden or inert, so nothing behind can be clicked or tabbed to.
  *
@@ -17,7 +18,7 @@
   'use strict';
   const HOME = 'room';
   const rooms = {};
-  let current = HOME, opener = null, settle = null;
+  let current = HOME, opener = null, settle = null, homing = false;
   const home = () => document.getElementById('room');
   // The address after #, decoded. A malformed one (#%E0%A4%A) is used as typed: it names no room, so it leads home.
   const address = () => { const raw = location.hash.slice(1); try { return decodeURIComponent(raw); } catch (e) { return raw; } };
@@ -33,6 +34,7 @@
     if (!r || current === id) return;
     settle = null;
     const fromDepth = depth(); // doors between home and the room being left, read before it changes
+    const left = current;
     if (current === HOME) document.dispatchEvent(new CustomEvent('house:away'));
     else hideRoom(rooms[current]);
     setInert(home(), true);
@@ -42,8 +44,10 @@
     // depth: how many doors from home this history entry is, so the way home can retrace all of them at once.
     if (!opts.fromAddress && address() !== r.hash) history.pushState({ fitmHouse: id, depth: fromDepth + 1 }, '', '#' + r.hash);
     if (r.enter) r.enter();
+    // Stepping back into a room (Back, Escape) lands on the door you came out of; walking in lands on the room's title.
+    const door = opts.fromAddress && left !== HOME && r.el.querySelector(`[data-house-door="${left}"]`);
     const title = r.el.querySelector('[data-house-title]') || r.el;
-    title.focus({ preventScroll: true });
+    (door && !door.hidden ? door : title).focus({ preventScroll: true });
   }
   function comeHome(section) {
     if (current === HOME) return;
@@ -67,7 +71,7 @@
   function goHome() {
     if (current === HOME) return;
     const d = depth();
-    if (d > 0) { history.go(-d); return; }
+    if (d > 0) { homing = true; history.go(-d); return; }
     history.replaceState(null, '', location.pathname + location.search);
     comeHome('');
   }
@@ -80,6 +84,8 @@
   }
   // Back, Forward, a typed or followed #address: go wherever the address says.
   function follow() {
+    // On the way home, retracing lands on a room that was itself opened by its address (#hallway): carry on home from there.
+    if (homing) { homing = false; if (roomAt(address())) { history.replaceState(null, '', location.pathname + location.search); comeHome(''); return; } }
     const r = roomAt(address());
     if (r) enter(r.id, { fromAddress: true });
     else comeHome(address());

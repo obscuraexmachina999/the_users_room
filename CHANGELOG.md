@@ -49,6 +49,45 @@ Numbered after the two branches still in review (#29: 0.11.3 and 0.12.0; #30: 0.
   file has none, that it is its own asset and that the record points at it. It no longer assumes the live
   archive is empty (it failed on main once the archive had records). The test GitHub mock keeps uploaded
   blobs so tests can inspect them.
+## 0.13.0: the TV Room and the Library (branch `claude/tv-room-library`, not on main, awaiting review)
+
+Independent of the recipe paste branch (`claude/editor-fixes-recipe-paste`, 0.11.3 and 0.12.0).
+
+### The house
+- New room behind **Door 4** (`#tvroom`, `js/rooms/tvroom.js`, photo `assets/tvroom.webp`): the
+  TV Room. The hallway door now walks in instead of saying "under construction".
+- **Broadcast:** the TV (and the remote) shows the On Air channels through a new read-only
+  `Tube.lineup()`, following the owner's draft preview like On Air. Same safety: video ids only,
+  `youtube-nocookie.com`, sandboxed, loaded when pressed; closing or changing channel stops it.
+- **The Library:** fictional works on the shelves (`data/library.json`, `schemas/library.schema.json`):
+  works with a kind, status, summary, cover and an optional outside link, and entries (chapters or
+  updates) in reading order with Markdown writing, an image and a caption. Seeded with The
+  Singularity Farm, The User's Room and The FUA Ezine (Tumblr) and 40mm Too Close (Substack).
+  Images come only from `assets/library/`; outside links only https, opened in a new tab.
+- Owner mode: a **Library** section editor under the shelf (drafts, preview on the shelf, publish
+  through the review).
+- The **closet door** in the TV Room goes straight back to The User's Room.
+- House: stepping back into a room focuses the door you came out of (hallway: Door 4, the
+  Darkroom's door). The way home now goes all the way home when the way in started at a room's
+  address (such as `#hallway`).
+- A hotspot at the right edge of a scene (`.edge-right`) opens its label leftwards, so it no
+  longer widens the scene.
+- Placement (QA): Door 4's label sits on the door, beside its number; it used to open above the
+  door, off the top of the window, at every screen size. The closet door's hotspot moves off the
+  window's curtain onto the strip of right wall beyond it, the wall the TV Room shares with The
+  User's Room (the picture has no closet door drawn). The fuse box label sits beside the box and the
+  big bookshelf's label sits on the shelves, below the title panel; both ran off the top on wide
+  screens.
+
+### Owner editors
+- Fixed: filling in an id from a title redrew the form and dropped the field tapped next, so the
+  first words typed in it were lost (Forum boards and posts, Library works and entries).
+
+### Tests
+- `tests/browser/tvroom.test.js` (7): the seventh checks, at six screen sizes, that every hallway
+  and TV Room label stays in view and the closet door is on the right wall. The hallway test knows Door 4 leads somewhere. The Darkroom
+  publishing test no longer assumes the live archive is empty (it failed on main once the archive
+  had records).
 
 ## 0.11.2: owner editors, stale draft protection (same branch, not on main, awaiting review)
 

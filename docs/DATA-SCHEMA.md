@@ -19,6 +19,7 @@ check needs no extra package.
 | `data/photo.json` | `photo.schema.json` | `js/photo.js` | yes (section editor) |
 | `data/forum.json` | `forum.schema.json` | `js/forum.js` | yes (section editor) |
 | `data/secret.json` | `secret.schema.json` | `js/secret.js` | yes (section editor) |
+| `data/library.json` | `library.schema.json` | `js/rooms/tvroom.js` | yes (Library editor in the TV Room) |
 
 ## Rules the schemas enforce
 

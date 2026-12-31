@@ -20,6 +20,9 @@
   /* ---------- field lists (rules mirror schemas/*.schema.json) ---------- */
   const HTTPS = /^https:\/\/[^\s"'<>]+$/;
   const SLUG = /^[a-z0-9-]{1,40}$/;
+  const LIBRARY_IMAGE = /^(|assets\/library\/[a-z0-9-]{1,80}\.(jpg|jpeg|png|webp))$/;
+  const LIBRARY_IMAGE_MSG = 'An image in assets/library/ with a lowercase name: assets/library/NAME.jpg, .png or .webp';
+  const LIBRARY_KINDS = [['series', 'Series'], ['novel', 'Novel'], ['serial', 'Serial'], ['short-story', 'Short story'], ['poetry', 'Poetry'], ['world', 'World or setting'], ['zine', 'Zine'], ['blog', 'Blog'], ['newsletter', 'Newsletter'], ['other', 'Other']];
   const videoOk = v => !!(window.Tube && window.Tube.videoId && window.Tube.videoId(v));
   const FILES = [
     { path: 'data/photo.json', title: 'Photography', view: 'photo', module: () => window.Photo,
@@ -58,6 +61,37 @@
         ] }],
       check: w => { const out={}; const seen=new Set(); (w.records||[]).forEach((r,i)=>{if(seen.has(r.id))out['records.'+i+'.id']='ID is already in use';seen.add(r.id);}); return out; }
     },
+    { path: 'data/library.json', title: 'The Library', view: 'library', mount: '#libraryEditor', module: () => window.Library,
+      intro: 'The fictional works on the TV Room shelves. Each work has its chapters or updates, in reading order: writing (Markdown) and, if you like, an image. Images are files in assets/library/ (see the README there); type the path, such as assets/library/farm-cover.webp.',
+      fields: [{ key: 'works', label: 'Works on the shelf', type: 'list', item: 'work', max: 100,
+        blank: () => ({ id: '', title: '', kind: 'series', status: 'in-progress', summary: '', cover: '', link: '', entries: [] }), title: w => w.title || 'New work', fields: [
+          { key: 'title', label: 'Title', type: 'text', max: 120, required: true },
+          { key: 'id', label: 'Id (lowercase, digits, dashes)', type: 'text', required: true, pattern: SLUG, patternMsg: 'Lowercase letters, digits and dashes only', fromTitle: 'title' },
+          { key: 'kind', label: 'Kind', type: 'select', required: true, options: () => LIBRARY_KINDS },
+          { key: 'status', label: 'Status', type: 'select', options: () => [['in-progress', 'In progress'], ['complete', 'Complete'], ['on-hiatus', 'On hiatus']] },
+          { key: 'summary', label: 'Summary (Markdown)', type: 'area', max: 4000, rows: 5 },
+          { key: 'cover', label: 'Cover image (optional)', type: 'text', max: 120, pattern: LIBRARY_IMAGE, patternMsg: LIBRARY_IMAGE_MSG, hint: 'assets/library/NAME.webp' },
+          { key: 'link', label: 'Read it elsewhere (optional link, such as a Tumblr or Substack)', type: 'url', max: 300 },
+          { key: 'entries', label: 'Chapters and updates', type: 'list', item: 'entry', max: 500,
+            blank: () => ({ id: '', title: '', date: new Date().toISOString().slice(0, 10), body: '', image: '', caption: '' }), title: e => [e.date, e.title].filter(Boolean).join(' · ') || 'New entry', fields: [
+              { key: 'title', label: 'Title', type: 'text', max: 180, required: true },
+              { key: 'id', label: 'Id (lowercase, digits, dashes)', type: 'text', required: true, pattern: SLUG, patternMsg: 'Lowercase letters, digits and dashes only', fromTitle: 'title' },
+              { key: 'date', label: 'Date (optional)', type: 'date' },
+              { key: 'body', label: 'Writing (Markdown)', type: 'area', max: 60000, rows: 12 },
+              { key: 'image', label: 'Image (optional)', type: 'text', max: 120, pattern: LIBRARY_IMAGE, patternMsg: LIBRARY_IMAGE_MSG, hint: 'assets/library/NAME.jpg' },
+              { key: 'caption', label: 'Image caption and description', type: 'text', max: 300 },
+            ] },
+        ] }],
+      check: w => {
+        const out = {}, seen = new Set();
+        (w.works || []).forEach((x, i) => {
+          if (x.id && seen.has(x.id)) out[`works.${i}.id`] = 'Another work already uses this id';
+          seen.add(x.id);
+          const ids = new Set();
+          (x.entries || []).forEach((e, j) => { if (e.id && ids.has(e.id)) out[`works.${i}.entries.${j}.id`] = 'Another entry in this work already uses this id'; ids.add(e.id); });
+        });
+        return out;
+      } },
     { path: 'data/links.json', title: 'Support and social links', view: 'support', module: () => window.Support,
       intro: 'Substack, Ko-fi and Cash App on this page, the social icons (here and in the room), the YouTube channel link on On Air, and the videos On Air falls back to if its programming cannot load. The shop uses the Cash App link too.',
       fields: [
@@ -336,7 +370,12 @@
     if (field && ev.type === 'change') {
       const parent = getAt(st.work, p.split('.').slice(0, -1).join('.'));
       const idField = parentFields(byPath(path).fields, p).find(f => f.fromTitle === field.key);
-      if (idField && parent && !parent[idField.key]) { parent[idField.key] = slugOf(parent[field.key]); rememberOpen(path); render(path); }
+      // Filled in place: redrawing the form here would drop the field just tapped (the change fires as focus moves on).
+      if (idField && parent && !parent[idField.key]) {
+        parent[idField.key] = slugOf(parent[field.key]);
+        const idEl = b.querySelector(`[data-pe-f="${p.split('.').slice(0, -1).concat(idField.key).join('.')}"]`);
+        if (idEl) idEl.value = parent[idField.key]; else { rememberOpen(path); render(path); }
+      }
     }
     if (ev.type === 'change') commitWork(path);
   }

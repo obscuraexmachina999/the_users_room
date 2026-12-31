@@ -41,7 +41,7 @@ Every room's artwork has to read as part of the same physical building:
 - **Perspective changes** according to each room's position in the house.
 - **Consistent weather, nighttime lighting and surrounding buildings.**
 
-Room positions so far: The User's room opens onto the hallway. The Darkroom is the second door on the left, immediately past Door 3. The Stairwell is behind the door at the end of the hallway: you stand at the top of the stairs, looking down to a window with the dish in view.
+Room positions so far: The User's room opens onto the hallway. The Darkroom is the second door on the left, immediately past Door 3. The TV Room is Door 4, on the right side of the hallway; a closet door in it leads back into The User's room. The Stairwell is behind the door at the end of the hallway: you stand at the top of the stairs, looking down to a window with the dish in view.
 
 ## The Stairwell
 
@@ -61,6 +61,6 @@ It only shows the AI-generated portfolios (`js/rooms/stairwell.js`). The posters
 - A room opened by its address (`#hallway`) adds no entry, and its way back goes home.
 - Only the active room is shown and usable. The rooms behind it are hidden or inert.
 - Only the active room gets keys. Home's shortcuts (`/`, `L`, `` ` ``) do nothing elsewhere.
-- Esc closes what the room has open, then steps back.
-- The way home (`data-house-home`) retraces every door at once. Forward walks back out the same way. A room opened by its address goes home without leaving history behind.
+- Esc closes what the room has open, then steps back. Stepping back into a room focuses the door you came out of.
+- The way home (`data-house-home`) retraces every door at once. Forward walks back out the same way. A room opened by its address goes home without leaving history behind; so does a way in that started at an address (`#hallway`, then a door): retracing stops at that room, and the house carries on home from there.
 - Coming home focuses the door you left by. If the address names one of the TV's sections, that section opens, with focus on the TV.

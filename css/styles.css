@@ -1037,7 +1037,8 @@ body.notfound { min-height: 100vh; display: grid; place-items: center; backgroun
 @keyframes hallPulse { 50% { opacity: .55; } }
 .hall .room-hud h2 { margin: 0; font: 700 clamp(18px, 2.2vw, 28px)/1.1 var(--font-display); letter-spacing: .02em; outline: none; }
 .hall .hotspot[data-door="door-4"] .hs-label, .hall .hotspot[data-hall="fuse"] .hs-label { left: auto; right: 0; transform: none; }
-.hall .hotspot[data-door="door-3"] .hs-label { top: 20%; bottom: auto; }
+.hall .hotspot[data-door="door-3"] .hs-label, .hall .hotspot[data-door="door-4"] .hs-label { top: 20%; bottom: auto; }   /* tall doors reach the top of the picture: label on the door, by its number */
+.hall .hotspot[data-hall="fuse"] .hs-label { bottom: auto; top: 25%; right: calc(100% + 8px); }   /* beside the box: above it runs off the top on wide screens, below it covers Door 5 */
 .hall .hotspot[data-house-home] .hs-label { bottom: auto; top: -2.2em; }
 .hall .hotspot[data-hall="glow"] .hs-label { bottom: auto; top: calc(100% + 8px); }
 .hall-card {
@@ -1131,3 +1132,39 @@ body.notfound { min-height: 100vh; display: grid; place-items: center; backgroun
 .hud-exit { display: none; color: #ff4b3a; border-color: rgba(255, 75, 58, .75); font-family: var(--font-dot); font-weight: 700; letter-spacing: .06em; text-shadow: 0 0 6px rgba(255, 75, 58, .6); }
 .hud-exit:hover, .hud-exit:focus-visible { background: rgba(255, 75, 58, .14); color: #ff7a6c; }
 @media (max-aspect-ratio: 1179/771), (pointer: coarse) { .hud-exit { display: inline-flex; } }
+
+/* ---------- The TV Room (js/rooms/tvroom.js): the broadcast and the Library ---------- */
+.tvroom .room-hud h2 { margin: 0; font: 700 clamp(18px, 2.2vw, 28px)/1.1 var(--font-display); }
+.tvroom-image { aspect-ratio: 1776/1168; width: max(100vw, calc(100dvh * 1776 / 1168)); }
+@media (max-aspect-ratio: 1179/771) { .tvroom-image { width: calc(100dvh * 1776 / 1168); } }
+.tvroom-card .room-hud { pointer-events: auto; }
+.tvroom-set { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1rem; align-items: start; }
+@media (max-width: 700px) { .tvroom-set { grid-template-columns: minmax(0, 1fr); } }
+.tvroom-screen { position: relative; aspect-ratio: 16/9; background: #000; border: 10px solid #1d1510; border-radius: 18px; box-shadow: inset 0 0 40px rgba(0, 0, 0, .8), 0 0 18px rgba(57, 255, 106, .12); overflow: hidden; }
+.tvroom-screen iframe, .tvroom-screen .tube-thumb, .tvroom-screen .tube-offair { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.tvroom-screen .tube-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.tvroom-ch { font-family: var(--mono); letter-spacing: .08em; margin: 0 0 .3rem; }
+.tvroom-info h3 { margin: .2rem 0 .4rem; overflow-wrap: break-word; }
+.tvroom-controls { margin: .6rem 0; }
+.tvroom-presets { display: flex; flex-wrap: wrap; gap: .35rem; }
+.library-shelf { list-style: none; padding: 0; margin: .6rem 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: .7rem; }
+.library-spine { display: flex; flex-direction: column; gap: .3rem; width: 100%; min-height: 6.5rem; text-align: left; padding: .8rem .9rem; cursor: pointer; font: inherit; color: var(--text);
+  background: linear-gradient(90deg, rgba(0, 0, 0, .45) 0 6px, transparent 6px), linear-gradient(180deg, #3a1712, #1d0b09); border: 1px solid var(--line); border-radius: 3px 6px 6px 3px; overflow-wrap: break-word; }
+.library-spine:hover, .library-spine:focus-visible { outline: 1px solid var(--text); box-shadow: 0 0 10px rgba(57, 255, 106, .3); }
+.library-spine strong { font-size: 1.05em; }
+.library-cover { width: 100%; max-height: 180px; object-fit: cover; border-radius: 2px; }
+.library-image { display: block; width: 100%; max-height: 70dvh; object-fit: contain; background: #0b0b0b; margin: .6rem 0; }
+.library-figure { margin: .6rem 0; }
+.library-figure figcaption { margin-top: .3rem; }
+.library-link { display: inline-block; margin: .6rem 0; }
+.library-contents { padding-left: 1.4rem; }
+.library-contents li { margin: .35rem 0; }
+.library-entry { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem .8rem; width: 100%; text-align: left; overflow-wrap: break-word; }
+.library-page { max-width: 42rem; line-height: 1.6; }
+.library-nav { justify-content: space-between; margin-top: 1rem; }
+#libraryOwner[hidden] { display: none; }
+#libraryOwner .page-edit { margin-top: 1.2rem; }
+/* A hotspot at the right edge of a scene: its label opens leftwards, so it never widens the scene. */
+/* The big bookshelf fills the top-left corner: its label goes on the shelves, below the title panel. */
+.tvroom .hotspot.edge-left .hs-label, .tvroom .hotspot.edge-left:hover .hs-label, .tvroom .hotspot.edge-left:focus-visible .hs-label, .room.labels .tvroom-image .hotspot.edge-left .hs-label { left: 8px; bottom: auto; top: 30%; transform: none; }
+.hotspot.edge-right .hs-label, .hotspot.edge-right:hover .hs-label, .hotspot.edge-right:focus-visible .hs-label, .room.labels .hotspot.edge-right .hs-label { left: auto; right: 0; transform: none; }

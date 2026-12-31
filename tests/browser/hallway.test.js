@@ -40,13 +40,15 @@ test('hallway: the exit leads out to the hallway and every way back returns to t
   await ctx.close();
 });
 
-test('hallway: each door without a room yet says it is under construction', async ({ browser, base }) => {
+test('hallway: each door leads somewhere of its own; doors without a room yet say they are under construction', async ({ browser, base }) => {
   const { ctx, page, errors } = await open(browser, base, { viewport: { width: 1280, height: 800 } }, '#hallway');
   await page.waitForSelector('#outside:not([hidden])');
   const doors = await page.$$eval('#hall .hotspot[data-door]', els => els.map(e => e.dataset.door));
   assert.deepStrictEqual(doors, ['door-3', 'side-door', 'far-door', 'door-5', 'door-4']);
+  // Doors with a room walk into it (the Darkroom, the Stairwell, Door 4's TV Room); the rest are under construction.
+  assert.deepStrictEqual(await page.$$eval('#hall .hotspot[data-house-door]', els => els.map(e => [e.dataset.door, e.dataset.houseDoor])), [['side-door', 'darkroom'], ['far-door', 'stairwell'], ['door-4', 'tvroom']]);
+  const built = ['side-door', 'far-door', 'door-4']; // the Darkroom, the Stairwell and the TV Room
   const names = [];
-  const built = ['side-door', 'far-door']; // the Darkroom and the Stairwell
   for (const d of doors.filter(d => !built.includes(d))) {
     await page.click(`#hall .hotspot[data-door="${d}"]`);
     await page.waitForSelector('#doorNotice:not([hidden])');

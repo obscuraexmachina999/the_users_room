@@ -177,7 +177,18 @@
     const vis = visible();
     if (shuffle && vis.length) currentId = vis[Math.floor(Math.random() * vis.length)].id;   // a different station each visit
     loaded = true;
-    if ($('#view-youtube').classList.contains('active')) render();
+    if ($('#view-youtube').classList.contains('active')) render(); else announce();
+  }
+  /** Tell other sets (the TV Room) that what is on air may have changed. */
+  const announce = () => document.dispatchEvent(new CustomEvent('tube:change'));
+  /** What every set in the house shows: the channels on air, in order, each with its program on air now. Read-only;
+   *  in owner mode it follows the same draft preview as On Air. */
+  function lineup() {
+    return visible().map((c, i) => {
+      const p = onAir(c), id = p ? videoId(p.url) : '';
+      return { id: c.id, number: i + 1, name: c.name, rotation: c.rotation, index: programIndex(c), count: c.programs.length,
+        program: p && id ? { id: p.id, videoId: id, url: watchUrl(id), title: p.title, description: p.description } : null };
+    });
   }
 
   /* ---------- the set ---------- */
@@ -259,6 +270,7 @@
       setTimeout(() => { $('#tubeDial').classList.remove('sweep'); screen(); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1100);
     } else if (!$('#tubeScreen iframe') || playing !== playKey(vis[current], vis[current] && onAir(vis[current]))) screen();   // the player never runs on under captions for another program
     renderEditor();
+    announce();
   }
 
   /* ---------- owner: programming editor ---------- */
@@ -518,7 +530,9 @@
     window.addEventListener('storage', ev => {
       if (ev.key === K_DRAFT) { local = loadDraft(); render(); } else if (ev.key === K_ARCHIVE) renderEditor();
     });
-    return load();
+    ready = load();
+    return ready;
   }
-  window.Tube = { init, render, exportForPublish, exportBackup, importBackup, videoId, _test: { videoId, programIndex, weekNumber, mondayOf, normChannels, keepOnAir, showing, setOnAir, reconcile } };
+  let ready = null;
+  window.Tube = { init, render, lineup, get ready() { return ready; }, get channelUrl() { return channelUrl_; }, exportForPublish, exportBackup, importBackup, videoId, _test: { videoId, programIndex, weekNumber, mondayOf, normChannels, keepOnAir, showing, setOnAir, reconcile } };
 })();
