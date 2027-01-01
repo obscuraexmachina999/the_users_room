@@ -187,7 +187,7 @@
     let changed = false;
     await Promise.all(Object.entries(PUBLISHED).map(async ([kind, url]) => {
       try {
-        const res = await fetch(url, { cache: 'no-cache' });
+        const res = await fetch(url);
         if (!res.ok) return;
         const data = await res.json();
         const r = merge(kind, data[kind] || data[{ datasets: 'stats', glossary: 'terms', lineage: 'genealogy' }[kind]] || (Array.isArray(data) ? data : []), 'published');

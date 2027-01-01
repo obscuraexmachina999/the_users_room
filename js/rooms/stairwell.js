@@ -38,7 +38,7 @@
 
   async function load() {
     try {
-      const res = await fetch('data/darkroom.json', { cache: 'no-cache' });
+      const res = await fetch('data/darkroom.json');
       if (!res.ok) throw new Error('unavailable');
       const d = await res.json();
       pieces = hung(d.records, s => ASSET.test(s));

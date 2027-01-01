@@ -55,7 +55,7 @@
   const markFound = id => { if (window.Found) window.Found.mark(id); };
   async function loadRiddles() {
     if (data) return data;
-    try { const r = await fetch('data/hallway.json', { cache: 'no-cache' }); if (r.ok) data = await r.json(); } catch (e) { data = null; }
+    try { const r = await fetch('data/hallway.json'); if (r.ok) data = await r.json(); } catch (e) { data = null; }
     return data;
   }
   function paintStep() {

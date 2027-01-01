@@ -892,7 +892,7 @@
 
   async function loadPublished(silent) {
     try {
-      const res = await fetch(PUBLISHED_URL, { cache: 'no-cache' });
+      const res = await fetch(PUBLISHED_URL);
       if (!res.ok) throw new Error(res.status === 404 ? 'no data/journal.json published yet' : `HTTP ${res.status}`);
       let data;
       try { data = await res.json(); } catch (_) { throw new Error('data/journal.json is not valid JSON'); }

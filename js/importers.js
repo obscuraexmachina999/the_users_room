@@ -320,7 +320,7 @@
   const dataCache = new Map();
   function fetchJson(path) {
     if (!dataCache.has(path)) {
-      dataCache.set(path, fetch(path, { cache: 'no-cache' }).then(res => {
+      dataCache.set(path, fetch(path).then(res => {
         if (!res.ok) throw new Error(`${path}: HTTP ${res.status}`);
         return res.json();
       }));

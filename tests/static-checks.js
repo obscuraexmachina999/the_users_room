@@ -36,6 +36,13 @@ check('JSON files parse', jsonFiles.flatMap(f => {
 
 /* 3. Schemas */
 check('Every data file has a schema', dataFiles.filter(f => !exists(`schemas/${path.basename(f, '.json')}.schema.json`)));
+check('Same-origin JSON fetches allow browser caching', jsFiles.flatMap(f => {
+  const problems = [];
+  for (const m of read(f).matchAll(/fetch\(([^,\n]+),\s*\{\s*cache:\s*['"]no-cache['"]\s*\}/g)) {
+    if (/^['"][^:]+\.json['"]/.test(m[1].trim()) || /PUBLISHED|published/i.test(m[1])) problems.push(`${f}: ${m[0]}`);
+  }
+  return problems;
+}));
 check('Published data matches its schema', dataFiles.flatMap(f => {
   const s = `schemas/${path.basename(f, '.json')}.schema.json`;
   if (!parsed[f] || !parsed[s]) return [];

@@ -162,7 +162,7 @@
       try { links = await window.SiteData.fetchJson('data/links.json'); } catch (e) { /* no channel link */ }
       if (links) { channelUrl_ = channelUrl(links.youtube); handle = (channelUrl_.match(/@[\w.-]+/) || [''])[0]; }
       try {
-        const res = await fetch('data/tv.json', { cache: 'no-cache' });
+        const res = await fetch('data/tv.json');
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const d = await res.json();
         published = { channels: normChannels(d.channels), updatedAt: String(d.updatedAt || '') };

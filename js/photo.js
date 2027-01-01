@@ -26,7 +26,7 @@
   async function load() {
     if (location.protocol === 'file:') return;
     try {
-      const res = await fetch('data/photo.json', { cache: 'no-cache' });
+      const res = await fetch('data/photo.json');
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       live = await res.json();
       failed = false;
