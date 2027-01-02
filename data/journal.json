@@ -397,6 +397,42 @@
       "source": "",
       "createdAt": "2026-12-21T06:44:26.486Z",
       "updatedAt": "2026-12-21T06:44:26.486Z"
+    },
+    {
+      "id": "ai-lab-evidence-first-engineering",
+      "type": "reference",
+      "title": "Evidence-first AI engineering",
+      "date": "2026-12-20",
+      "body": "A technical methodology distilled from the AI//LAB Learning Doctrine (working record, December 20, 2026).\n\nDistinguish established facts, recognized standards, contextual best practices, hypotheses and project-specific methods. Confidence is not evidence. Trace the real code, test acceptance conditions, document contradictions and limitations, and repeat key experiments before concluding that a workflow is reliable. Identify whether a failure originated in the instruction, the implementation, or both.\n\nThis is a working engineering method, not a claim of experimental validation.",
+      "outcome": "",
+      "tags": [
+        "ur:research",
+        "topic:prompt-engineering",
+        "topic:evaluation",
+        "fua:division-13"
+      ],
+      "model": "",
+      "category": "",
+      "url": "",
+      "visibility": "public"
+    },
+    {
+      "id": "ai-lab-implementation-review-retest",
+      "type": "prompt",
+      "title": "Implementation → review → verified retest",
+      "date": "2026-12-20",
+      "body": "Reusable prompt template derived from the AI//LAB Learning Doctrine; adapted for public technical use.\n\nReview the supplied implementation against its intended behavior. State the acceptance criteria, inspect the relevant code or evidence, identify discrepancies and limitations, then propose a controlled repeatable test. Separate verified results from assumptions and report unresolved findings. Do not treat a passing claim as proof unless the test and its outcome are available. Do not modify the source or expand permissions without authorization.",
+      "outcome": "",
+      "tags": [
+        "ur:prompt",
+        "topic:verification",
+        "topic:technical-literacy",
+        "fua:division-9"
+      ],
+      "model": "",
+      "category": "",
+      "url": "",
+      "visibility": "public"
     }
   ]
 }
