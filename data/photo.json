@@ -1,8 +1,8 @@
 {
   "about": "Photography section data. Recipes: name, base, settings (object of setting -> value), note.",
   "since": "2025-03",
-  "images": 15000,
-  "recipesMade": 13,
+  "images": 16250,
+  "recipesMade": 33,
   "gear": [
     {
       "brand": "Canon",
