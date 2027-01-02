@@ -177,6 +177,25 @@
     return res;
   }
 
+  // Append-only tagged staging: do not modify existing records or claim a save on quota failure.
+  function stageTagged(bundle) {
+    const old = db;
+    const next = { ...db, datasets: [...db.datasets], glossary: [...db.glossary], lineage: [...db.lineage] };
+    let added = 0, skipped = 0;
+    for (const kind of ['datasets', 'glossary', 'lineage']) {
+      const ids = new Set(next[kind].map(x => x.id));
+      for (const raw of bundle[kind] || []) {
+        const item = NORM[kind]({ ...raw, origin: 'local' });
+        if (!item || ids.has(item.id) || db.deleted.includes(kind + ':' + item.id)) { skipped++; continue; }
+        ids.add(item.id); next[kind].push(item); added++;
+      }
+    }
+    try { if (added) localStorage.setItem(KEY, JSON.stringify(next)); }
+    catch (err) { db = old; throw Error('Browser storage is full; no structured records staged.'); }
+    db = next; rerender();
+    return { added, skipped };
+  }
+
   function exportData() {
     const strip = x => { const { origin, ...rest } = x; return rest; };
     return { datasets: db.datasets.map(strip), glossary: db.glossary.map(strip), lineage: db.lineage.map(strip), ...(window.FieldLog ? window.FieldLog.exportData() : {}) };
@@ -940,5 +959,5 @@
     return Promise.all([loadPublished(), window.FieldLog ? window.FieldLog.init(context) : null]);
   }
 
-  window.Extras = { init, render, importData, exportData, loadPublished, clearAll, counts, parseTable };
+  window.Extras = { init, render, importData, stageTagged, exportData, loadPublished, clearAll, counts, parseTable };
 })();
