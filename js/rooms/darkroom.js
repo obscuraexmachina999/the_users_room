@@ -83,7 +83,7 @@
   async function load() {
     if(live) return live;
     if(loadPromise) return loadPromise;
-    loadPromise=fetch(PATH,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Archive unavailable');return r.json();})
+    loadPromise=fetch(PATH).then(r=>{if(!r.ok)throw Error('Archive unavailable');return r.json();})
       .then(d=>{if(!d || !Array.isArray(d.records))throw Error('Invalid archive');live=d;loadError=false;return d;})
       .catch(()=>{loadError=true;return null;}).finally(()=>{loadPromise=null;if(active && active!=='owner')render();});
     return loadPromise;

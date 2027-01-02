@@ -150,7 +150,7 @@
   async function loadPublished() {
     if (location.protocol === 'file:') return;
     try {
-      const res = await fetch(PUBLISHED, { cache: 'no-cache' });
+      const res = await fetch(PUBLISHED);
       if (!res.ok) return;
       const r = importData(await res.json(), 'published');
       if (r && (r.added || r.updated)) render();

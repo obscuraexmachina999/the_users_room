@@ -53,7 +53,7 @@
     if (local && !Array.isArray(local.sets)) local = null;
     if (location.protocol === 'file:') return;
     try {
-      const [s, c] = await Promise.all([fetch('data/secret.json', { cache: 'no-cache' }), fetch('data/conspiracy.json', { cache: 'no-cache' })]);
+      const [s, c] = await Promise.all([fetch('data/secret.json'), fetch('data/conspiracy.json')]);
       if (s.ok) { const d = await s.json(); secret = { message: String(d.message || ''), signature: String(d.signature || '') }; }
       if (c.ok) {
         const d = await c.json();

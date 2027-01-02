@@ -82,7 +82,7 @@
     local = loadLocal();
     if (location.protocol !== 'file:') {
       try {
-        const [s, links] = await Promise.all([fetch('data/shop.json', { cache: 'no-cache' }), window.SiteData.fetchJson('data/links.json').catch(() => null)]);
+        const [s, links] = await Promise.all([fetch('data/shop.json'), window.SiteData.fetchJson('data/links.json').catch(() => null)]);
         if (!s.ok) throw new Error(`HTTP ${s.status}`);
         failed = false;
         if (s.ok) { const d = await s.json(); publishedFile = d; published = { products: (d.products || []).map(norm).filter(Boolean), updatedAt: String(d.updatedAt || '') }; settings.paypal = d.paypal || ''; settings.contact = d.contact || ''; }

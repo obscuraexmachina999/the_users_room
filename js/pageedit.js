@@ -472,7 +472,7 @@
   async function loadLive(file) {
     const st = state[file.path];
     try {
-      const d = file.path === 'data/links.json' ? await window.SiteData.fetchJson(file.path) : await fetch(file.path, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); });
+      const d = file.path === 'data/links.json' ? await window.SiteData.fetchJson(file.path) : await fetch(file.path).then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); });
       st.live = clone(d);
     } catch (e) { st.liveFailed = true; render(file.path); return; }
     const all = readAll(), d = all[file.path];

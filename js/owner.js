@@ -272,7 +272,7 @@
   async function schemaFor(path) {
     const m = /^data\/([a-z]+)\.json$/.exec(path);
     if (!m) return null;
-    if (!schemaCache[path]) schemaCache[path] = fetch(`schemas/${m[1]}.schema.json`, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); });
+    if (!schemaCache[path]) schemaCache[path] = fetch(`schemas/${m[1]}.schema.json`).then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); });
     try { return await schemaCache[path]; } catch (e) { delete schemaCache[path]; throw e; }
   }
   /** Readable problems with this file as it would be committed; empty when it can go out. */
