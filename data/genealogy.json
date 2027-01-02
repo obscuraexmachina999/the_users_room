@@ -8,7 +8,9 @@
       "parents": [],
       "authors": "Radford et al. (OpenAI)",
       "paper": "Language Models are Unsupervised Multitask Learners",
-      "summary": "GPT-2 showed that a large language model could do tasks such as translation and summarization from a plain natural-language instruction, with no task-specific training. The starting point of prompting as a way to program a model."
+      "url": "",
+      "summary": "GPT-2 showed that a large language model could do tasks such as translation and summarization from a plain natural-language instruction, with no task-specific training. The starting point of prompting as a way to program a model.",
+      "practice": false
     },
     {
       "id": "cloze-prompts",
@@ -18,8 +20,9 @@
       "parents": [],
       "authors": "Petroni et al.",
       "paper": "Language Models as Knowledge Bases?",
+      "url": "https://arxiv.org/search/?searchtype=title&query=Language%20Models%20as%20Knowledge%20Bases%3F",
       "summary": "Probed what a pretrained model \"knows\" by asking it to fill in a blank, e.g. \"Dante was born in [MASK].\" The earliest systematic use of hand-written prompt templates.",
-      "url": "https://arxiv.org/search/?searchtype=title&query=Language%20Models%20as%20Knowledge%20Bases%3F"
+      "practice": false
     },
     {
       "id": "few-shot",
@@ -31,8 +34,9 @@
       ],
       "authors": "Brown et al. (OpenAI)",
       "paper": "Language Models are Few-Shot Learners",
+      "url": "https://arxiv.org/search/?searchtype=title&query=Language%20Models%20are%20Few-Shot%20Learners",
       "summary": "GPT-3 showed that putting a few worked examples in the prompt lets a model pick up a new task with no weight updates. \"Show, don't tell\" became the core prompting move.",
-      "url": "https://arxiv.org/search/?searchtype=title&query=Language%20Models%20are%20Few-Shot%20Learners"
+      "practice": false
     },
     {
       "id": "pet",
@@ -44,8 +48,9 @@
       ],
       "authors": "Schick & Schütze",
       "paper": "Exploiting Cloze Questions for Few Shot Text Classification and Natural Language Inference",
+      "url": "https://arxiv.org/search/?searchtype=title&query=Exploiting%20Cloze%20Questions%20for%20Few%20Shot%20Text%20Classification%20and%20Natural%20Language%20Inference",
       "summary": "Reframed classification tasks as cloze-style patterns, then fine-tuned on them with very little labeled data. A bridge between hand-written prompts and training.",
-      "url": "https://arxiv.org/search/?searchtype=title&query=Exploiting%20Cloze%20Questions%20for%20Few%20Shot%20Text%20Classification%20and%20Natural%20Language%20Inference"
+      "practice": false
     },
     {
       "id": "autoprompt",
@@ -57,8 +62,9 @@
       ],
       "authors": "Shin et al.",
       "paper": "AutoPrompt: Eliciting Knowledge from Language Models with Automatically Generated Prompts",
+      "url": "https://arxiv.org/search/?searchtype=title&query=AutoPrompt%3A%20Eliciting%20Knowledge%20from%20Language%20Models%20with%20Automatically%20Generated%20Prompts",
       "summary": "Searched for trigger tokens automatically using gradients instead of writing prompts by hand. The first step toward letting machines engineer prompts.",
-      "url": "https://arxiv.org/search/?searchtype=title&query=AutoPrompt%3A%20Eliciting%20Knowledge%20from%20Language%20Models%20with%20Automatically%20Generated%20Prompts"
+      "practice": false
     },
     {
       "id": "rag",
@@ -70,8 +76,9 @@
       ],
       "authors": "Lewis et al.",
       "paper": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+      "url": "https://arxiv.org/search/?searchtype=title&query=Retrieval-Augmented%20Generation%20for%20Knowledge-Intensive%20NLP%20Tasks",
       "summary": "Fetch relevant documents first, then generate an answer from them. Today the standard way to ground a model in up-to-date or private information by putting it into the prompt.",
-      "url": "https://arxiv.org/search/?searchtype=title&query=Retrieval-Augmented%20Generation%20for%20Knowledge-Intensive%20NLP%20Tasks"
+      "practice": false
     },
     {
       "id": "prefix-tuning",
@@ -83,8 +90,9 @@
       ],
       "authors": "Li & Liang",
       "paper": "Prefix-Tuning: Optimizing Continuous Prompts for Generation",
+      "url": "https://arxiv.org/search/?searchtype=title&query=Prefix-Tuning%3A%20Optimizing%20Continuous%20Prompts%20for%20Generation",
       "summary": "Instead of words, learn a short sequence of continuous vectors (\"soft prompt\") placed before the input, keeping the model itself frozen.",
-      "url": "https://arxiv.org/search/?searchtype=title&query=Prefix-Tuning%3A%20Optimizing%20Continuous%20Prompts%20for%20Generation"
+      "practice": false
     },
     {
       "id": "p-tuning",
@@ -96,8 +104,9 @@
       ],
       "authors": "Liu et al.",
       "paper": "GPT Understands, Too",
+      "url": "https://arxiv.org/search/?searchtype=title&query=GPT%20Understands%2C%20Too",
       "summary": "Learned continuous prompt embeddings with a small encoder, showing soft prompts could make GPT-style models competitive on understanding tasks.",
-      "url": "https://arxiv.org/search/?searchtype=title&query=GPT%20Understands%2C%20Too"
+      "practice": false
     },
     {
       "id": "prompt-tuning",
@@ -109,8 +118,9 @@
       ],
       "authors": "Lester et al.",
       "paper": "The Power of Scale for Parameter-Efficient Prompt Tuning",
+      "url": "https://arxiv.org/search/?searchtype=title&query=The%20Power%20of%20Scale%20for%20Parameter-Efficient%20Prompt%20Tuning",
       "summary": "A simplified soft prompt added only at the input. Showed that as models get larger, tuning just the prompt nearly matches full fine-tuning.",
-      "url": "https://arxiv.org/search/?searchtype=title&query=The%20Power%20of%20Scale%20for%20Parameter-Efficient%20Prompt%20Tuning"
+      "practice": false
     },
     {
       "id": "instruction-tuning",
@@ -123,8 +133,9 @@
       ],
       "authors": "Wei et al. (Google)",
       "paper": "Finetuned Language Models Are Zero-Shot Learners",
+      "url": "https://arxiv.org/search/?searchtype=title&query=Finetuned%20Language%20Models%20Are%20Zero-Shot%20Learners",
       "summary": "Fine-tuned a model on many tasks phrased as instructions, which made it much better at following new instructions zero-shot. Prompts started to look like plain requests.",
-      "url": "https://arxiv.org/search/?searchtype=title&query=Finetuned%20Language%20Models%20Are%20Zero-Shot%20Learners"
+      "practice": false
     },
     {
       "id": "prompt-chaining",
@@ -136,8 +147,9 @@
       ],
       "authors": "Wu et al.",
       "paper": "AI Chains: Transparent and Controllable Human-AI Interaction by Chaining Large Language Model Prompts",
+      "url": "https://arxiv.org/search/?searchtype=title&query=AI%20Chains%3A%20Transparent%20and%20Controllable%20Human-AI%20Interaction%20by%20Chaining%20Large%20Language%20Model%20Prompts",
       "summary": "Split a complex job into steps where each prompt's output feeds the next. Easier to debug and steer than one giant prompt; the ancestor of LLM pipelines.",
-      "url": "https://arxiv.org/search/?searchtype=title&query=AI%20Chains%3A%20Transparent%20and%20Controllable%20Human-AI%20Interaction%20by%20Chaining%20Large%20Language%20Model%20Prompts"
+      "practice": false
     },
     {
       "id": "generated-knowledge",
@@ -149,8 +161,9 @@
       ],
       "authors": "Liu et al.",
       "paper": "Generated Knowledge Prompting for Commonsense Reasoning",
+      "url": "https://arxiv.org/search/?searchtype=title&query=Generated%20Knowledge%20Prompting%20for%20Commonsense%20Reasoning",
       "summary": "Ask the model to write out relevant facts first, then answer using them. Retrieval from the model's own memory.",
-      "url": "https://arxiv.org/search/?searchtype=title&query=Generated%20Knowledge%20Prompting%20for%20Commonsense%20Reasoning"
+      "practice": false
     },
     {
       "id": "rlhf",
@@ -162,8 +175,9 @@
       ],
       "authors": "Ouyang et al. (OpenAI)",
       "paper": "Training language models to follow instructions with human feedback",
+      "url": "https://arxiv.org/search/?searchtype=title&query=Training%20language%20models%20to%20follow%20instructions%20with%20human%20feedback",
       "summary": "Trained models on human preference feedback so they follow instructions helpfully. Set the pattern for chat assistants and made conversational prompting mainstream.",
-      "url": "https://arxiv.org/search/?searchtype=title&query=Training%20language%20models%20to%20follow%20instructions%20with%20human%20feedback"
+      "practice": false
     },
     {
       "id": "cot",
@@ -175,8 +189,9 @@
       ],
       "authors": "Wei et al. (Google)",
       "paper": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+      "url": "https://arxiv.org/search/?searchtype=title&query=Chain-of-Thought%20Prompting%20Elicits%20Reasoning%20in%20Large%20Language%20Models",
       "summary": "Few-shot examples that include step-by-step reasoning make large models reason step by step too, sharply improving math and logic results.",
-      "url": "https://arxiv.org/search/?searchtype=title&query=Chain-of-Thought%20Prompting%20Elicits%20Reasoning%20in%20Large%20Language%20Models"
+      "practice": false
     },
     {
       "id": "self-consistency",
@@ -188,8 +203,9 @@
       ],
       "authors": "Wang et al.",
       "paper": "Self-Consistency Improves Chain of Thought Reasoning in Language Models",
+      "url": "https://arxiv.org/search/?searchtype=title&query=Self-Consistency%20Improves%20Chain%20of%20Thought%20Reasoning%20in%20Language%20Models",
       "summary": "Sample several reasoning paths and take the majority answer. Trades extra compute for reliability.",
-      "url": "https://arxiv.org/search/?searchtype=title&query=Self-Consistency%20Improves%20Chain%20of%20Thought%20Reasoning%20in%20Language%20Models"
+      "practice": false
     },
     {
       "id": "zero-shot-cot",
@@ -202,8 +218,9 @@
       ],
       "authors": "Kojima et al.",
       "paper": "Large Language Models are Zero-Shot Reasoners",
+      "url": "https://arxiv.org/search/?searchtype=title&query=Large%20Language%20Models%20are%20Zero-Shot%20Reasoners",
       "summary": "Showed one trigger phrase, \"Let's think step by step\", unlocks reasoning without any examples.",
-      "url": "https://arxiv.org/search/?searchtype=title&query=Large%20Language%20Models%20are%20Zero-Shot%20Reasoners"
+      "practice": false
     },
     {
       "id": "least-to-most",
@@ -215,8 +232,9 @@
       ],
       "authors": "Zhou et al.",
       "paper": "Least-to-Most Prompting Enables Complex Reasoning in Large Language Models",
+      "url": "https://arxiv.org/search/?searchtype=title&query=Least-to-Most%20Prompting%20Enables%20Complex%20Reasoning%20in%20Large%20Language%20Models",
       "summary": "First break a problem into simpler sub-problems, then solve them in order, feeding each answer forward. Generalizes to harder problems than seen in examples.",
-      "url": "https://arxiv.org/search/?searchtype=title&query=Least-to-Most%20Prompting%20Enables%20Complex%20Reasoning%20in%20Large%20Language%20Models"
+      "practice": false
     },
     {
       "id": "self-ask",
@@ -228,8 +246,9 @@
       ],
       "authors": "Press et al.",
       "paper": "Measuring and Narrowing the Compositionality Gap in Language Models",
+      "url": "https://arxiv.org/search/?searchtype=title&query=Measuring%20and%20Narrowing%20the%20Compositionality%20Gap%20in%20Language%20Models",
       "summary": "The model explicitly asks and answers its own follow-up questions before giving the final answer; pairs naturally with a search engine.",
-      "url": "https://arxiv.org/search/?searchtype=title&query=Measuring%20and%20Narrowing%20the%20Compositionality%20Gap%20in%20Language%20Models"
+      "practice": false
     },
     {
       "id": "react",
@@ -242,8 +261,9 @@
       ],
       "authors": "Yao et al.",
       "paper": "ReAct: Synergizing Reasoning and Acting in Language Models",
+      "url": "https://arxiv.org/search/?searchtype=title&query=ReAct%3A%20Synergizing%20Reasoning%20and%20Acting%20in%20Language%20Models",
       "summary": "Interleave reasoning (\"Thought\") with actions (\"Act\": search, lookup, tool calls) and observations. The basic loop behind most LLM agents.",
-      "url": "https://arxiv.org/search/?searchtype=title&query=ReAct%3A%20Synergizing%20Reasoning%20and%20Acting%20in%20Language%20Models"
+      "practice": false
     },
     {
       "id": "pal",
@@ -255,8 +275,9 @@
       ],
       "authors": "Gao et al.",
       "paper": "PAL: Program-aided Language Models",
+      "url": "https://arxiv.org/search/?searchtype=title&query=PAL%3A%20Program-aided%20Language%20Models",
       "summary": "Have the model write its reasoning as code and let an interpreter compute the answer, removing arithmetic mistakes.",
-      "url": "https://arxiv.org/search/?searchtype=title&query=PAL%3A%20Program-aided%20Language%20Models"
+      "practice": false
     },
     {
       "id": "ape",
@@ -269,8 +290,9 @@
       ],
       "authors": "Zhou et al.",
       "paper": "Large Language Models Are Human-Level Prompt Engineers",
+      "url": "https://arxiv.org/search/?searchtype=title&query=Large%20Language%20Models%20Are%20Human-Level%20Prompt%20Engineers",
       "summary": "Use an LLM to propose candidate instructions and score them on examples, keeping the best. Prompts written by models for models.",
-      "url": "https://arxiv.org/search/?searchtype=title&query=Large%20Language%20Models%20Are%20Human-Level%20Prompt%20Engineers"
+      "practice": false
     },
     {
       "id": "role-prompting",
@@ -282,6 +304,7 @@
       ],
       "authors": "Community practice",
       "paper": "",
+      "url": "",
       "summary": "Setting a persona, rules and context in a system message (\"You are an expert editor…\"). Spread widely once chat APIs exposed a separate system role.",
       "practice": true
     },
@@ -295,8 +318,9 @@
       ],
       "authors": "Schick et al. (Meta)",
       "paper": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "url": "https://arxiv.org/search/?searchtype=title&query=Toolformer%3A%20Language%20Models%20Can%20Teach%20Themselves%20to%20Use%20Tools",
       "summary": "A model taught itself when to call APIs (calculator, search, calendar) by learning from its own annotated examples.",
-      "url": "https://arxiv.org/search/?searchtype=title&query=Toolformer%3A%20Language%20Models%20Can%20Teach%20Themselves%20to%20Use%20Tools"
+      "practice": false
     },
     {
       "id": "self-refine",
@@ -308,8 +332,9 @@
       ],
       "authors": "Madaan et al.",
       "paper": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "url": "https://arxiv.org/search/?searchtype=title&query=Self-Refine%3A%20Iterative%20Refinement%20with%20Self-Feedback",
       "summary": "Generate, critique your own output, revise; repeat. No extra training needed.",
-      "url": "https://arxiv.org/search/?searchtype=title&query=Self-Refine%3A%20Iterative%20Refinement%20with%20Self-Feedback"
+      "practice": false
     },
     {
       "id": "reflexion",
@@ -322,8 +347,9 @@
       ],
       "authors": "Shinn et al.",
       "paper": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+      "url": "https://arxiv.org/search/?searchtype=title&query=Reflexion%3A%20Language%20Agents%20with%20Verbal%20Reinforcement%20Learning",
       "summary": "Agents write a short reflection after a failed attempt and keep it in memory for the next try, improving across episodes.",
-      "url": "https://arxiv.org/search/?searchtype=title&query=Reflexion%3A%20Language%20Agents%20with%20Verbal%20Reinforcement%20Learning"
+      "practice": false
     },
     {
       "id": "tot",
@@ -336,8 +362,9 @@
       ],
       "authors": "Yao et al.",
       "paper": "Tree of Thoughts: Deliberate Problem Solving with Large Language Models",
+      "url": "https://arxiv.org/search/?searchtype=title&query=Tree%20of%20Thoughts%3A%20Deliberate%20Problem%20Solving%20with%20Large%20Language%20Models",
       "summary": "Explore several partial reasoning paths as a tree, evaluate them, and backtrack: search instead of a single chain.",
-      "url": "https://arxiv.org/search/?searchtype=title&query=Tree%20of%20Thoughts%3A%20Deliberate%20Problem%20Solving%20with%20Large%20Language%20Models"
+      "practice": false
     },
     {
       "id": "plan-and-solve",
@@ -349,8 +376,9 @@
       ],
       "authors": "Wang et al.",
       "paper": "Plan-and-Solve Prompting: Improving Zero-Shot Chain-of-Thought Reasoning by Large Language Models",
+      "url": "https://arxiv.org/search/?searchtype=title&query=Plan-and-Solve%20Prompting%3A%20Improving%20Zero-Shot%20Chain-of-Thought%20Reasoning%20by%20Large%20Language%20Models",
       "summary": "Zero-shot prompt that first asks for a plan, then for carrying it out step by step, reducing skipped steps.",
-      "url": "https://arxiv.org/search/?searchtype=title&query=Plan-and-Solve%20Prompting%3A%20Improving%20Zero-Shot%20Chain-of-Thought%20Reasoning%20by%20Large%20Language%20Models"
+      "practice": false
     },
     {
       "id": "structured-prompts",
@@ -362,6 +390,7 @@
       ],
       "authors": "Community practice",
       "paper": "",
+      "url": "",
       "summary": "Delimiting parts of a prompt with XML tags or headings, and asking for JSON or schema-shaped output, so instructions and data stay separate and results are machine-readable.",
       "practice": true
     },
@@ -376,6 +405,7 @@
       ],
       "authors": "Model providers",
       "paper": "",
+      "url": "",
       "summary": "Models emit structured calls to developer-defined tools, which the application executes and returns. Turned ReAct-style agents into a standard API feature.",
       "practice": true
     },
@@ -389,8 +419,9 @@
       ],
       "authors": "Besta et al.",
       "paper": "Graph of Thoughts: Solving Elaborate Problems with Large Language Models",
+      "url": "https://arxiv.org/search/?searchtype=title&query=Graph%20of%20Thoughts%3A%20Solving%20Elaborate%20Problems%20with%20Large%20Language%20Models",
       "summary": "Generalizes Tree of Thoughts to arbitrary graphs, so thoughts can be merged and refined, not just branched.",
-      "url": "https://arxiv.org/search/?searchtype=title&query=Graph%20of%20Thoughts%3A%20Solving%20Elaborate%20Problems%20with%20Large%20Language%20Models"
+      "practice": false
     },
     {
       "id": "opro",
@@ -402,8 +433,9 @@
       ],
       "authors": "Yang et al. (Google)",
       "paper": "Large Language Models as Optimizers",
+      "url": "https://arxiv.org/search/?searchtype=title&query=Large%20Language%20Models%20as%20Optimizers",
       "summary": "Iteratively show the model past prompts with their scores and ask for a better one. Found prompts such as \"Take a deep breath and work on this problem step-by-step.\"",
-      "url": "https://arxiv.org/search/?searchtype=title&query=Large%20Language%20Models%20as%20Optimizers"
+      "practice": false
     },
     {
       "id": "cove",
@@ -416,8 +448,9 @@
       ],
       "authors": "Dhuliawala et al. (Meta)",
       "paper": "Chain-of-Verification Reduces Hallucination in Large Language Models",
+      "url": "https://arxiv.org/search/?searchtype=title&query=Chain-of-Verification%20Reduces%20Hallucination%20in%20Large%20Language%20Models",
       "summary": "Draft an answer, plan verification questions, answer them independently, then revise. Reduces made-up facts.",
-      "url": "https://arxiv.org/search/?searchtype=title&query=Chain-of-Verification%20Reduces%20Hallucination%20in%20Large%20Language%20Models"
+      "practice": false
     },
     {
       "id": "step-back",
@@ -429,8 +462,9 @@
       ],
       "authors": "Zheng et al. (Google DeepMind)",
       "paper": "Take a Step Back: Evoking Reasoning via Abstraction in Large Language Models",
+      "url": "https://arxiv.org/search/?searchtype=title&query=Take%20a%20Step%20Back%3A%20Evoking%20Reasoning%20via%20Abstraction%20in%20Large%20Language%20Models",
       "summary": "Ask a more general question first (the principle or concept behind the problem), then reason from it.",
-      "url": "https://arxiv.org/search/?searchtype=title&query=Take%20a%20Step%20Back%3A%20Evoking%20Reasoning%20via%20Abstraction%20in%20Large%20Language%20Models"
+      "practice": false
     },
     {
       "id": "dspy",
@@ -443,8 +477,9 @@
       ],
       "authors": "Khattab et al.",
       "paper": "DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines",
+      "url": "https://arxiv.org/search/?searchtype=title&query=DSPy%3A%20Compiling%20Declarative%20Language%20Model%20Calls%20into%20Self-Improving%20Pipelines",
       "summary": "Write LLM pipelines as code with declared inputs and outputs; an optimizer \"compiles\" them into effective prompts and examples. Prompt engineering as programming.",
-      "url": "https://arxiv.org/search/?searchtype=title&query=DSPy%3A%20Compiling%20Declarative%20Language%20Model%20Calls%20into%20Self-Improving%20Pipelines"
+      "practice": false
     },
     {
       "id": "meta-prompting",
@@ -457,8 +492,9 @@
       ],
       "authors": "Suzgun & Kalai",
       "paper": "Meta-Prompting: Enhancing Language Models with Task-Agnostic Scaffolding",
+      "url": "https://arxiv.org/search/?searchtype=title&query=Meta-Prompting%3A%20Enhancing%20Language%20Models%20with%20Task-Agnostic%20Scaffolding",
       "summary": "One model acts as a conductor that splits the task and hands pieces to \"expert\" instances of itself, then combines the results.",
-      "url": "https://arxiv.org/search/?searchtype=title&query=Meta-Prompting%3A%20Enhancing%20Language%20Models%20with%20Task-Agnostic%20Scaffolding"
+      "practice": false
     },
     {
       "id": "reasoning-models",
@@ -471,6 +507,7 @@
       ],
       "authors": "Model providers",
       "paper": "",
+      "url": "",
       "summary": "Models trained to think at length before answering, with controllable thinking budgets. Chain-of-thought moved from the prompt into the model, changing what prompts need to say.",
       "practice": true
     },
@@ -486,8 +523,31 @@
       ],
       "authors": "Community practice",
       "paper": "",
+      "url": "",
       "summary": "Designing everything a model sees across a long task (instructions, retrieved documents, tool results, memory, conversation history), not just the wording of one prompt. The working frame for building agents.",
       "practice": true
+    },
+    {
+      "id": "hihroglphygpt",
+      "name": "HihroglphyGPT",
+      "year": 2027,
+      "family": "Ai Agents",
+      "parents": [
+        "zero-shot",
+        "few-shot",
+        "rag",
+        "prompt-chaining",
+        "function-calling",
+        "role-prompting",
+        "structured-prompts",
+        "meta-prompting",
+        "context-engineering"
+      ],
+      "authors": "Bobby B/ChatGPT/Claude",
+      "paper": "HihroglyphGPT",
+      "url": "",
+      "summary": "HihroglyphGPT (Hihro) is a privately developed, skill-driven AI agent operating within The Singularity Farm, an Obsidian-based knowledge ecosystem. Established on December 31, 2026, Hihro serves as the Vault Keeper, responsible for knowledge assimilation, contextual reconciliation, archival maintenance, governance auditing, and institutional continuity. Equipped with persistent documentation, specialized operational skills, and controlled read/write capabilities, Hihro represents the creator’s first independently implemented AI agent outside the native ChatGPT environment, marking Epoch Zero of the POSTOLI era. Its operational autonomy remains bounded by the authority of the Vault Master, with independent background execution yet to be verified.",
+      "practice": false
     }
   ]
 }
