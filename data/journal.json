@@ -433,6 +433,632 @@
       "category": "",
       "url": "",
       "visibility": "public"
+    },
+    {
+      "id": "primo-pp-001",
+      "type": "prompt",
+      "title": "PP-001 — Visual Reverse Engineering",
+      "date": "2027-01-01",
+      "body": "Analyze the supplied image and reverse-engineer it into a detailed, generation-ready image prompt.\n\nIdentify its subject, composition, perspective, lighting, color palette, textures, atmosphere, visual medium and distinguishing aesthetic characteristics.\n\nTranslate these observations into descriptive language suitable for an image-generation model. Separate what is directly visible from what you infer.\n\nReturn a complete standalone prompt that captures the underlying visual principles without requiring the reference image itself.\n\nDo not invent hidden metadata, camera settings, model parameters or the original creator's exact prompt.\n\n---\n**Method origin:** Bobby Banks Jr. / YogiSixThePromoGod (self-directed creator-led practice).\n**Record class:** Reconstructed reusable template; original exact wording not recovered.\n**Evidence:** 2026-11-25 — founder's reported image-to-language prompt-generator breakthrough.\n**Catalog date:** January 1, 2027.",
+      "outcome": "",
+      "tags": [
+        "ur:prompt",
+        "fua:division-9",
+        "series:primo-prompts",
+        "topic:visual-generation",
+        "provenance:reconstructed",
+        "review:flagship",
+        "release:approved"
+      ],
+      "model": "",
+      "category": "",
+      "url": "",
+      "visibility": "public"
+    },
+    {
+      "id": "primo-pp-002",
+      "type": "prompt",
+      "title": "PP-002 — Blueprint Without Presets",
+      "date": "2027-01-01",
+      "body": "Translate my supplied architectural concept or original reference into an image-generation prompt for a technical blueprint. Describe the plan views, spatial relationships, orthographic perspective, line weights, annotations, measurement conventions, paper/grid treatment and visual hierarchy. Keep artistic blueprint conventions distinct from actual verified measurements. Return a standalone prompt in plain language; do not depend on a named preset or fabricate dimensions.\n\n---\n**Method origin:** Bobby Banks Jr. / YogiSixThePromoGod (self-directed creator-led practice).\n**Record class:** Reconstructed reusable template; original exact wording not recovered.\n**Evidence:** 2026-11-25 — founder reported generating blueprint imagery before encountering a blueprint preset.\n**Catalog date:** January 1, 2027.",
+      "outcome": "",
+      "tags": [
+        "ur:prompt",
+        "fua:division-9",
+        "series:primo-prompts",
+        "topic:visual-generation",
+        "provenance:reconstructed",
+        "review:flagship",
+        "release:approved"
+      ],
+      "model": "",
+      "category": "",
+      "url": "",
+      "visibility": "public"
+    },
+    {
+      "id": "primo-pp-003",
+      "type": "prompt",
+      "title": "PP-003 — Semantic Drift — Variation, Not Density",
+      "date": "2027-01-01",
+      "body": "Use the supplied subject and mandatory visual constraints. When I ask for chaos, interpret it as meaningful compositional and conceptual variation between independent generations, not simply more visual clutter, distortion or detail within one frame. Produce distinct approaches while retaining the specified medium and subject. Describe which dimensions you changed and which you preserved. If results converge, flag the observable repetition rather than speculating about the model's internal mechanisms.\n\n---\n**Method origin:** Bobby Banks Jr. / YogiSixThePromoGod (self-directed creator-led practice).\n**Record class:** Reconstructed reusable template; original exact wording not recovered.\n**Evidence:** November 2026 — pen-and-ink variation experiment; Operator Style Assessment 001, 2026-12-18.\n**Catalog date:** January 1, 2027.",
+      "outcome": "",
+      "tags": [
+        "ur:prompt",
+        "fua:division-9",
+        "series:primo-prompts",
+        "topic:visual-generation",
+        "provenance:reconstructed",
+        "review:flagship",
+        "release:approved"
+      ],
+      "model": "",
+      "category": "",
+      "url": "",
+      "visibility": "public"
+    },
+    {
+      "id": "primo-pp-004",
+      "type": "prompt",
+      "title": "PP-004 — Reference-Prompt Differential",
+      "date": "2027-01-01",
+      "body": "Compare my original prompt, revised prompt and attached reference image. Identify which words likely changed how the reference was described or interpreted. Separate observable differences in the generated results from possible explanations. Design a controlled follow-up where only one wording change is made, with the same source image, model and available generation settings. Do not claim causation from one trial.\n\n---\n**Method origin:** Bobby Banks Jr. / YogiSixThePromoGod (self-directed creator-led practice).\n**Record class:** Reconstructed reusable template; original exact wording not recovered.\n**Evidence:** 2026-11-13 — founder reported changing prompt wording altered the model's interpretation of an attached image.\n**Catalog date:** January 1, 2027.",
+      "outcome": "",
+      "tags": [
+        "ur:prompt",
+        "fua:division-9",
+        "series:primo-prompts",
+        "topic:visual-generation",
+        "provenance:reconstructed",
+        "release:approved"
+      ],
+      "model": "",
+      "category": "",
+      "url": "",
+      "visibility": "public"
+    },
+    {
+      "id": "primo-pp-005",
+      "type": "prompt",
+      "title": "PP-005 — Architectural Scene Continuity",
+      "date": "2027-01-01",
+      "body": "Generate a standalone visual prompt for one viewpoint of an original environment. Use my approved floor plan, established artwork and viewpoint notes as constraints. Describe the camera position, sightlines, visible door and window relationships, lighting and orientation. Keep all fixed architecture consistent; only change the requested viewpoint or furnishing. Flag a contradiction before inventing new structural features. Output one prompt, not a collection of incompatible views.\n\n---\n**Method origin:** Bobby Banks Jr. / YogiSixThePromoGod (self-directed creator-led practice).\n**Record class:** Reconstructed reusable template; original exact wording not recovered.\n**Evidence:** 2026-12-29 — F.U.A. House scene-direction work; one view at a time, spatial consistency, negative space.\n**Catalog date:** January 1, 2027.",
+      "outcome": "",
+      "tags": [
+        "ur:prompt",
+        "fua:division-9",
+        "series:primo-prompts",
+        "topic:visual-generation",
+        "provenance:reconstructed",
+        "release:approved"
+      ],
+      "model": "",
+      "category": "",
+      "url": "",
+      "visibility": "public"
+    },
+    {
+      "id": "primo-pp-006",
+      "type": "prompt",
+      "title": "PP-006 — Film Recipe From a Visual Target",
+      "date": "2027-01-01",
+      "body": "Study the attached image or description as an aesthetic target for an original straight-out-of-camera JPEG recipe. Separate observed tonal and color qualities from unknown capture or editing history. Using only the controls available on the specified camera model, propose a film-simulation base, dynamic range, highlight and shadow settings, white balance and shift, color, sharpening, grain, noise reduction and clarity where supported. Provide a controlled field test and identify uncertain estimates. Do not claim an exact proprietary film stock or simulation reconstruction.\n\n---\n**Method origin:** Bobby Banks Jr. / YogiSixThePromoGod (self-directed creator-led practice).\n**Record class:** Reconstructed reusable template; original exact wording not recovered.\n**Evidence:** November–December 2026 — founder's original Fujifilm SOOC recipe development and visual tuning.\n**Catalog date:** January 1, 2027.",
+      "outcome": "",
+      "tags": [
+        "ur:prompt",
+        "fua:division-9",
+        "series:primo-prompts",
+        "topic:photography",
+        "provenance:reconstructed",
+        "release:approved"
+      ],
+      "model": "",
+      "category": "",
+      "url": "",
+      "visibility": "public"
+    },
+    {
+      "id": "primo-pp-007",
+      "type": "prompt",
+      "title": "PP-007 — Outcome-Focused Learning Prompt",
+      "date": "2027-01-01",
+      "body": "Create a beginner lesson on Python functions. Include a runnable example, expected output, and a distinction between tested and predicted behavior. Return Markdown for my learning vault.\n\n---\n**Method origin:** Bobby Banks Jr. / YogiSixThePromoGod (self-directed creator-led practice).\n**Record class:** Textbook teaching prompt reproduced from the documented edition; not a verbatim historical user prompt.\n**Evidence:** PROMPT//ENGINEERING V1.0, November 2026, chapter 01 (published wording in the private textbook; reconstructed teaching prompt).\n**Catalog date:** January 1, 2027.",
+      "outcome": "",
+      "tags": [
+        "ur:prompt",
+        "fua:division-9",
+        "series:primo-prompts",
+        "topic:learning",
+        "provenance:textbook",
+        "release:approved"
+      ],
+      "model": "",
+      "category": "",
+      "url": "",
+      "visibility": "public"
+    },
+    {
+      "id": "primo-pp-008",
+      "type": "prompt",
+      "title": "PP-008 — Context Packet — Confirmed, Proposed, Unknown",
+      "date": "2027-01-01",
+      "body": "Use the supplied project brief as context. Treat confirmed decisions as requirements, exploratory notes as proposals, and missing information as unknown. List conflicts before producing the requested artifact.\n\n---\n**Method origin:** Bobby Banks Jr. / YogiSixThePromoGod (self-directed creator-led practice).\n**Record class:** Textbook teaching prompt reproduced from the documented edition; not a verbatim historical user prompt.\n**Evidence:** PROMPT//ENGINEERING V1.0, November 2026, chapter 02 (teaching reconstruction).\n**Catalog date:** January 1, 2027.",
+      "outcome": "",
+      "tags": [
+        "ur:prompt",
+        "fua:division-9",
+        "series:primo-prompts",
+        "topic:context-engineering",
+        "provenance:textbook",
+        "release:approved"
+      ],
+      "model": "",
+      "category": "",
+      "url": "",
+      "visibility": "public"
+    },
+    {
+      "id": "primo-pp-009",
+      "type": "prompt",
+      "title": "PP-009 — Canon and Proposal Separation",
+      "date": "2027-01-01",
+      "body": "Classify the supplied notes as confirmed, proposed or conflicting. Do not promote any proposal to confirmed status. Suggest changes and identify the evidence needed for approval.\n\n---\n**Method origin:** Bobby Banks Jr. / YogiSixThePromoGod (self-directed creator-led practice).\n**Record class:** Textbook teaching prompt reproduced from the documented edition; not a verbatim historical user prompt.\n**Evidence:** PROMPT//ENGINEERING V1.0, November 2026, chapter 03; transferable vault governance principle (teaching reconstruction).\n**Catalog date:** January 1, 2027.",
+      "outcome": "",
+      "tags": [
+        "ur:prompt",
+        "fua:division-9",
+        "series:primo-prompts",
+        "topic:governance",
+        "provenance:textbook",
+        "release:approved"
+      ],
+      "model": "",
+      "category": "",
+      "url": "",
+      "visibility": "public"
+    },
+    {
+      "id": "primo-pp-010",
+      "type": "prompt",
+      "title": "PP-010 — Preservation-First Revision",
+      "date": "2027-01-01",
+      "body": "Revise the previous template. Preserve all existing fields and tags except the identified textbook tag. Output only valid YAML frontmatter, with opening and closing delimiters. Explain any remaining editor dependency separately.\n\n---\n**Method origin:** Bobby Banks Jr. / YogiSixThePromoGod (self-directed creator-led practice).\n**Record class:** Textbook teaching prompt reproduced from the documented edition; not a verbatim historical user prompt.\n**Evidence:** PROMPT//ENGINEERING V1.0, November 2026, chapter 04 (teaching reconstruction).\n**Catalog date:** January 1, 2027.",
+      "outcome": "",
+      "tags": [
+        "ur:prompt",
+        "fua:division-9",
+        "series:primo-prompts",
+        "topic:context-engineering",
+        "provenance:textbook",
+        "release:approved"
+      ],
+      "model": "",
+      "category": "",
+      "url": "",
+      "visibility": "public"
+    },
+    {
+      "id": "primo-pp-011",
+      "type": "prompt",
+      "title": "PP-011 — Controlled Visual Trial",
+      "date": "2027-01-01",
+      "body": "Generate a test specification for five visual trials. Hold subject and composition fixed. Vary only the stated stylistic intensity. Define a scoring rubric for line density, distortion and subject recognizability.\n\n---\n**Method origin:** Bobby Banks Jr. / YogiSixThePromoGod (self-directed creator-led practice).\n**Record class:** Textbook teaching prompt reproduced from the documented edition; not a verbatim historical user prompt.\n**Evidence:** PROMPT//ENGINEERING V1.0, November 2026, chapter 05 (teaching reconstruction).\n**Catalog date:** January 1, 2027.",
+      "outcome": "",
+      "tags": [
+        "ur:prompt",
+        "fua:division-9",
+        "series:primo-prompts",
+        "topic:visual-generation",
+        "provenance:textbook",
+        "release:approved"
+      ],
+      "model": "",
+      "category": "",
+      "url": "",
+      "visibility": "public"
+    },
+    {
+      "id": "primo-pp-012",
+      "type": "prompt",
+      "title": "PP-012 — Vault-Ready Knowledge Note",
+      "date": "2027-01-01",
+      "body": "Produce a vault-ready note with title, status, source date, summary, verified facts, open questions and related wikilinks. Use no live query blocks unless the note requires a calculated view.\n\n---\n**Method origin:** Bobby Banks Jr. / YogiSixThePromoGod (self-directed creator-led practice).\n**Record class:** Textbook teaching prompt reproduced from the documented edition; not a verbatim historical user prompt.\n**Evidence:** PROMPT//ENGINEERING V1.0, November 2026, chapter 06 (teaching reconstruction).\n**Catalog date:** January 1, 2027.",
+      "outcome": "",
+      "tags": [
+        "ur:prompt",
+        "fua:division-9",
+        "series:primo-prompts",
+        "topic:knowledge-management",
+        "provenance:textbook",
+        "release:approved"
+      ],
+      "model": "",
+      "category": "",
+      "url": "",
+      "visibility": "public"
+    },
+    {
+      "id": "primo-pp-013",
+      "type": "prompt",
+      "title": "PP-013 — One Verified Local Step",
+      "date": "2027-01-01",
+      "body": "Give me one implementation step for the local Python project. Include prerequisites, the exact command, expected output and a safe rollback. Wait for my observed result before proceeding.\n\n---\n**Method origin:** Bobby Banks Jr. / YogiSixThePromoGod (self-directed creator-led practice).\n**Record class:** Textbook teaching prompt reproduced from the documented edition; not a verbatim historical user prompt.\n**Evidence:** PROMPT//ENGINEERING V1.0, November 2026, chapter 07 (teaching reconstruction).\n**Catalog date:** January 1, 2027.",
+      "outcome": "",
+      "tags": [
+        "ur:prompt",
+        "fua:division-9",
+        "series:primo-prompts",
+        "topic:software-engineering",
+        "provenance:textbook",
+        "release:approved"
+      ],
+      "model": "",
+      "category": "",
+      "url": "",
+      "visibility": "public"
+    },
+    {
+      "id": "primo-pp-014",
+      "type": "prompt",
+      "title": "PP-014 — Cross-Model Reconciliation",
+      "date": "2027-01-01",
+      "body": "Compare these two supplied proposals against the same requirements. Identify agreements, contradictions, unsupported claims and implementation risks. Recommend a synthesis only where evidence supports it.\n\n---\n**Method origin:** Bobby Banks Jr. / YogiSixThePromoGod (self-directed creator-led practice).\n**Record class:** Textbook teaching prompt reproduced from the documented edition; not a verbatim historical user prompt.\n**Evidence:** PROMPT//ENGINEERING V1.0, November 2026, chapter 08 (teaching reconstruction).\n**Catalog date:** January 1, 2027.",
+      "outcome": "",
+      "tags": [
+        "ur:prompt",
+        "fua:division-9",
+        "series:primo-prompts",
+        "topic:orchestration",
+        "provenance:textbook",
+        "release:approved"
+      ],
+      "model": "",
+      "category": "",
+      "url": "",
+      "visibility": "public"
+    },
+    {
+      "id": "primo-pp-015",
+      "type": "prompt",
+      "title": "PP-015 — Prompt Telemetry From Exports",
+      "date": "2027-01-01",
+      "body": "Analyze the supplied export locally. Define a user prompt as a user-authored message node with a valid timestamp. Report branch handling, missing data, text extraction rules and counts before interpreting trends.\n\n---\n**Method origin:** Bobby Banks Jr. / YogiSixThePromoGod (self-directed creator-led practice).\n**Record class:** Textbook teaching prompt reproduced from the documented edition; not a verbatim historical user prompt.\n**Evidence:** PROMPT//ENGINEERING V1.0, November 2026, chapter 09 (teaching reconstruction).\n**Catalog date:** January 1, 2027.",
+      "outcome": "",
+      "tags": [
+        "ur:prompt",
+        "fua:division-9",
+        "series:primo-prompts",
+        "topic:evaluation",
+        "provenance:textbook",
+        "release:approved"
+      ],
+      "model": "",
+      "category": "",
+      "url": "",
+      "visibility": "public"
+    },
+    {
+      "id": "primo-pp-016",
+      "type": "prompt",
+      "title": "PP-016 — Privacy-Aware Capture Workflow",
+      "date": "2027-01-01",
+      "body": "Design a capture workflow with timestamp, source, privacy level, observation and verification status. Allow incomplete entries. Require approval before sharing private data. Identify which steps can actually be automated.\n\n---\n**Method origin:** Bobby Banks Jr. / YogiSixThePromoGod (self-directed creator-led practice).\n**Record class:** Textbook teaching prompt reproduced from the documented edition; not a verbatim historical user prompt.\n**Evidence:** PROMPT//ENGINEERING V1.0, November 2026, chapter 10 (teaching reconstruction).\n**Catalog date:** January 1, 2027.",
+      "outcome": "",
+      "tags": [
+        "ur:prompt",
+        "fua:division-9",
+        "series:primo-prompts",
+        "topic:knowledge-management",
+        "provenance:textbook",
+        "release:approved"
+      ],
+      "model": "",
+      "category": "",
+      "url": "",
+      "visibility": "public"
+    },
+    {
+      "id": "primo-pp-017",
+      "type": "prompt",
+      "title": "PP-017 — Skeptical Collaborator",
+      "date": "2027-01-01",
+      "body": "Review my proposal as a skeptical collaborator. Identify the strongest objection, the evidence that would resolve it, and the smallest reversible experiment. Do not invent evidence or agree merely to be supportive.\n\n---\n**Method origin:** Bobby Banks Jr. / YogiSixThePromoGod (self-directed creator-led practice).\n**Record class:** Textbook teaching prompt reproduced from the documented edition; not a verbatim historical user prompt.\n**Evidence:** PROMPT//ENGINEERING V1.0, November 2026, chapter 11 (teaching reconstruction).\n**Catalog date:** January 1, 2027.",
+      "outcome": "",
+      "tags": [
+        "ur:prompt",
+        "fua:division-9",
+        "series:primo-prompts",
+        "topic:evaluation",
+        "provenance:textbook",
+        "review:flagship",
+        "release:approved"
+      ],
+      "model": "",
+      "category": "",
+      "url": "",
+      "visibility": "public"
+    },
+    {
+      "id": "primo-pp-018",
+      "type": "prompt",
+      "title": "PP-018 — Versioned Prompt Operating System",
+      "date": "2027-01-01",
+      "body": "Create a versioned specification for the supplied project. Separate confirmed scope, deferred features, assumptions and acceptance tests. Propose one minimal implementation milestone and a verification plan. Do not deploy or spend money.\n\n---\n**Method origin:** Bobby Banks Jr. / YogiSixThePromoGod (self-directed creator-led practice).\n**Record class:** Textbook teaching prompt reproduced from the documented edition; not a verbatim historical user prompt.\n**Evidence:** PROMPT//ENGINEERING V1.0, November 2026, chapter 12 (teaching reconstruction).\n**Catalog date:** January 1, 2027.",
+      "outcome": "",
+      "tags": [
+        "ur:prompt",
+        "fua:division-9",
+        "series:primo-prompts",
+        "topic:governance",
+        "provenance:textbook",
+        "release:approved"
+      ],
+      "model": "",
+      "category": "",
+      "url": "",
+      "visibility": "public"
+    },
+    {
+      "id": "primo-pp-019",
+      "type": "prompt",
+      "title": "PP-019 — Analogical Compression — RPG Interface",
+      "date": "2027-01-01",
+      "body": "Historical quoted wording:\nThink of it as an in real life rpg like menu tab\n\nPortable adaptation:\nTranslate my supplied analogy into a functional interface specification. Identify the relevant interaction patterns, visual hierarchy, navigation and feedback from the analogy. Exclude irrelevant elements. Explain the practical function of each proposed component, then create a visually distinct original design.\n\n---\n**Method origin:** Bobby Banks Jr. / YogiSixThePromoGod (self-directed creator-led practice).\n**Record class:** Historical user wording as quoted in a retrospective, followed by a newly adapted portable template.\n**Evidence:** CyberDecking retrospective, 2026-12-20; original user wording quoted in StatChat case; underlying date not established.\n**Catalog date:** January 1, 2027.",
+      "outcome": "",
+      "tags": [
+        "ur:prompt",
+        "fua:division-9",
+        "series:primo-prompts",
+        "topic:interface-design",
+        "provenance:recorded-quote",
+        "review:flagship",
+        "release:approved"
+      ],
+      "model": "",
+      "category": "",
+      "url": "",
+      "visibility": "public"
+    },
+    {
+      "id": "primo-pp-020",
+      "type": "prompt",
+      "title": "PP-020 — MAC//CONTROL V1 — Local Requirements",
+      "date": "2027-01-01",
+      "body": "Historical quoted wording:\nBuild MAC//CONTROL V1 as a compact floating monitor with a cyberpunk neon green and black theme. Use my existing MacBook Air Node.js and Homebrew environment. Give me copy-and-paste Terminal commands, real system readings, and a local-first build without Replit.\n\nPortable adaptation:\nBuild [application] with [visual requirements] in [verified existing environment]. Use real data rather than fabricated examples. Deliver copy-and-paste implementation commands and a local-first architecture. Identify acceptance criteria and limitations before adding dependencies.\n\n---\n**Method origin:** Bobby Banks Jr. / YogiSixThePromoGod (self-directed creator-led practice).\n**Record class:** Historical user wording as quoted in a retrospective, followed by a newly adapted portable template.\n**Evidence:** CyberDecking retrospective, 2026-12-20; original prompt recorded as 2026-11-18.\n**Catalog date:** January 1, 2027.",
+      "outcome": "",
+      "tags": [
+        "ur:prompt",
+        "fua:division-9",
+        "series:primo-prompts",
+        "topic:software-engineering",
+        "provenance:recorded-quote",
+        "release:approved"
+      ],
+      "model": "",
+      "category": "",
+      "url": "",
+      "visibility": "public"
+    },
+    {
+      "id": "primo-pp-021",
+      "type": "prompt",
+      "title": "PP-021 — Screenshot-Driven Debugging",
+      "date": "2027-01-01",
+      "body": "Inspect the screenshot and any error output I supplied. Compare the observed state against the intended result, identify the smallest evidenced discrepancy, and propose the next safe troubleshooting step. State which conclusions are visible in the evidence and which remain hypotheses. Give the exact action to test, expected result and rollback. Wait for the outcome before moving to a different problem.\n\n---\n**Method origin:** Bobby Banks Jr. / YogiSixThePromoGod (self-directed creator-led practice).\n**Record class:** Reconstructed reusable template; original exact wording not recovered.\n**Evidence:** CyberDecking retrospective, 2026-12-20 — documented screenshot-as-evidence feedback loop.\n**Catalog date:** January 1, 2027.",
+      "outcome": "",
+      "tags": [
+        "ur:prompt",
+        "fua:division-9",
+        "series:primo-prompts",
+        "topic:software-engineering",
+        "provenance:reconstructed",
+        "review:flagship",
+        "release:approved"
+      ],
+      "model": "",
+      "category": "",
+      "url": "",
+      "visibility": "public"
+    },
+    {
+      "id": "primo-pp-022",
+      "type": "prompt",
+      "title": "PP-022 — Software-First, One-Step Build",
+      "date": "2027-01-01",
+      "body": "Historical quoted wording:\nAll five PHONE//ZERO V1 apps are installed. Begin the software-first build, one verified step at a time, without buying hardware.\n\nPortable adaptation:\nWork with the existing tools I have confirmed. Begin with the smallest local implementation step. Test it before advancing. Do not assume an installed tool is connected or working. Do not buy hardware, subscribe to a service or expand the scope without explicit approval.\n\n---\n**Method origin:** Bobby Banks Jr. / YogiSixThePromoGod (self-directed creator-led practice).\n**Record class:** Historical user wording as quoted in a retrospective, followed by a newly adapted portable template.\n**Evidence:** CyberDecking retrospective, 2026-12-20 — PHONE//ZERO example; original date not established.\n**Catalog date:** January 1, 2027.",
+      "outcome": "",
+      "tags": [
+        "ur:prompt",
+        "fua:division-9",
+        "series:primo-prompts",
+        "topic:software-engineering",
+        "provenance:recorded-quote",
+        "release:approved"
+      ],
+      "model": "",
+      "category": "",
+      "url": "",
+      "visibility": "public"
+    },
+    {
+      "id": "primo-pp-023",
+      "type": "prompt",
+      "title": "PP-023 — FOOD — External Knowledge Assimilation",
+      "date": "2027-01-01",
+      "body": "Accept the supplied outside research as source material, not automatically authoritative knowledge. Record its provenance, classify the claims, identify conflicts and unknowns, and produce a concise assimilation receipt listing the records inspected, proposed destination, material findings and verification gaps. Do not overwrite authoritative records, promote proposals or transmit private content. Wait for scope approval where required.\n\n---\n**Method origin:** Bobby Banks Jr. / YogiSixThePromoGod (self-directed creator-led practice).\n**Record class:** Reconstructed reusable template; original exact wording not recovered.\n**Evidence:** 2026-12-31 — user-directed Hihroglyph external knowledge ingestion protocol; public-safe generalization, not private operational instructions.\n**Catalog date:** January 1, 2027.",
+      "outcome": "",
+      "tags": [
+        "ur:prompt",
+        "fua:division-9",
+        "series:primo-prompts",
+        "topic:knowledge-management",
+        "provenance:reconstructed",
+        "release:approved"
+      ],
+      "model": "",
+      "category": "",
+      "url": "",
+      "visibility": "public"
+    },
+    {
+      "id": "primo-pp-024",
+      "type": "prompt",
+      "title": "PP-024 — Read-Only Capability Audit",
+      "date": "2027-01-01",
+      "body": "Audit the specified system in read-only mode. Inventory actual accessible tools and documented permissions. Classify capabilities as verified, partial, failed or untested based on reproducible evidence. Distinguish operations within an active assignment from independent scheduled or background execution. Do not infer authority from an instruction or infer capability from tool presence. Report unresolved issues and a proposed controlled test before changes.\n\n---\n**Method origin:** Bobby Banks Jr. / YogiSixThePromoGod (self-directed creator-led practice).\n**Record class:** Reconstructed reusable template; original exact wording not recovered.\n**Evidence:** 2026-12-31 — Hihroglyph capability baselining and distinction between within-assignment and background activity; Generalized method only.\n**Catalog date:** January 1, 2027.",
+      "outcome": "",
+      "tags": [
+        "ur:prompt",
+        "fua:division-9",
+        "series:primo-prompts",
+        "topic:governance",
+        "provenance:reconstructed",
+        "release:approved"
+      ],
+      "model": "",
+      "category": "",
+      "url": "",
+      "visibility": "public"
+    },
+    {
+      "id": "primo-ref-image-to-language",
+      "type": "reference",
+      "title": "Visual reverse engineering — Image → Language → Image",
+      "date": "2027-01-01",
+      "body": "A practical method derived from the founder's self-directed reference-image experiments, reported November 25, 2026. See the existing public Lab Record — Reverse-engineering prompting method (December 19, 2026) and PP-001–PP-004.\n\n1. Observe the reference: subject, framing, visual hierarchy, medium, lighting, palette, linework and texture.\n2. Decompose those traits into visible evidence, artistic priorities and uncertain inferences. Do not invent original settings or claim to recover the creator's exact prompt.\n3. Translate the relevant traits into a standalone generation instruction. Retain the principles needed for a new original image rather than simply copying every detail.\n4. Generate and compare to the intended attributes. Diagnose a missed requirement before rewriting; avoid blind rerolls.\n5. When testing creative variety, hold intentional style attributes stable and evaluate differences across a set of images. Record model, settings and results where available.\n\nThis is a transferable workflow documented as an independently arrived-at practice, not a claim that the technique was first invented by the founder.",
+      "outcome": "",
+      "tags": [
+        "ur:research",
+        "fua:division-9",
+        "series:primo-prompts",
+        "topic:visual-generation",
+        "topic:reverse-engineering",
+        "release:approved"
+      ],
+      "model": "",
+      "category": "",
+      "url": "",
+      "visibility": "public"
+    },
+    {
+      "id": "primo-ref-context-to-governance",
+      "type": "reference",
+      "title": "From conversational prompting to operational governance",
+      "date": "2027-01-01",
+      "body": "A guide to PP-008–PP-010, PP-012, PP-014, PP-016–PP-018, PP-023 and PP-024. The November 2026 PROMPT//ENGINEERING textbook documented a shift from individual requests toward portable project context, controlled revision and evidence-based collaboration.\n\nKeep confirmed requirements separate from proposals, unknowns and conflicts. Identify the authoritative source, permissions, stopping conditions and approval boundaries. Preserve stable fields and constraints during revision, and record which assumptions changed. Use separate reviewers or model outputs as comparisons, not as proof of correctness. A charter can define a workflow but cannot grant tools or privileges.\n\nFor publication, distinguish recovered textbook teaching examples, historical quoted wording and newly reconstructed templates. Do not expose private prompts or governing files. This is a working methodological reference, not independently measured evidence of performance.",
+      "outcome": "",
+      "tags": [
+        "ur:research",
+        "fua:division-9",
+        "series:primo-prompts",
+        "topic:context-engineering",
+        "topic:governance",
+        "release:approved"
+      ],
+      "model": "",
+      "category": "",
+      "url": "",
+      "visibility": "public"
+    },
+    {
+      "id": "primo-ref-screenshot-debugging",
+      "type": "reference",
+      "title": "Screenshot-driven implementation and verification loop",
+      "date": "2027-01-01",
+      "body": "Based on the December 20, 2026 CyberDecking retrospective, and the working methods collected in PP-013, PP-019–PP-022. A screenshot can supply external evidence of an actual interface, terminal result or failure, rather than relying entirely on conversation context.\n\nUse this cycle: define intent → implement a minimal step → inspect the actual result → identify discrepancies → change one relevant factor → execute and verify again. Keep test evidence distinct from expected behavior. If a screenshot is incomplete, ask for missing details rather than guessing. Do not infer access or integration merely because a tool is installed. Keep local-first and resource constraints explicit; use permitted reversible actions only.\n\nUse analogies to communicate intent, then translate the useful properties into explicit and original design requirements. A screenshot-driven troubleshooting loop documents behavior, not hidden internal causal mechanisms.",
+      "outcome": "",
+      "tags": [
+        "ur:research",
+        "fua:division-9",
+        "series:primo-prompts",
+        "topic:software-engineering",
+        "topic:evaluation",
+        "release:approved"
+      ],
+      "model": "",
+      "category": "",
+      "url": "",
+      "visibility": "public"
+    },
+    {
+      "id": "primo-ref-collection-provenance",
+      "type": "reference",
+      "title": "PRIMO PROMPTS v1.0 — Source and provenance guide",
+      "date": "2027-01-01",
+      "body": "The collection catalogs 24 reusable records reflecting Bobby Banks Jr. / YogiSixThePromoGod's self-directed creator-led practice. Cataloged January 1, 2027. The source classes are: 12 textbook teaching prompts recovered from PROMPT//ENGINEERING V1.0 (November 2026); three historical user prompts as quoted by a retrospective with newly written portable adaptations; nine reconstructed templates based on documented methods.\n\nThese classes must remain distinct. Reconstructed language is editorial assistance and is not an exact historical transcript; the catalog date is not a first-use date. The user is the originator of the documented personal workflow, not claimed as the global inventor of these general methods. The complete collection is approved for public presentation; private master prompts and confidential operational records are excluded.\n\nThe prompt library contains the reusable texts. References explain the methods. Progress-log entries describe recorded milestones, keeping reported evidence distinct from new documentation.",
+      "outcome": "",
+      "tags": [
+        "ur:research",
+        "fua:division-9",
+        "series:primo-prompts",
+        "topic:prompt-engineering",
+        "topic:provenance",
+        "release:approved"
+      ],
+      "model": "",
+      "category": "",
+      "url": "",
+      "visibility": "public"
+    },
+    {
+      "id": "primo-log-blueprint-without-presets",
+      "type": "log",
+      "title": "Prompt Evolution — Blueprint generation without presets",
+      "date": "2026-11-25",
+      "body": "On November 25, 2026, the founder reported that he had generated blueprint imagery through language-driven instructions before encountering a dedicated blueprint preset. The importance of this reported experiment was the use of descriptive visual constraints rather than dependence on a preconfigured style.\n\nThe reusable methodology is recorded in PP-002. The reported date establishes when this accomplishment was discussed, not necessarily when the first blueprint was generated. Original prompt wording and generation settings remain unverified.",
+      "outcome": "",
+      "tags": [
+        "ur:milestone",
+        "fua:division-9",
+        "series:primo-prompts",
+        "topic:visual-generation",
+        "provenance:reported",
+        "release:approved"
+      ],
+      "model": "",
+      "category": "",
+      "url": "",
+      "visibility": "public"
+    },
+    {
+      "id": "primo-log-local-requirements-specification",
+      "type": "log",
+      "title": "Prompt Evolution — MAC//CONTROL V1 requirements specification",
+      "date": "2026-11-18",
+      "body": "The CyberDecking retrospective (December 20, 2026) records an original November 18 prompt for a local-first floating system monitor. It specified application identity, visual treatment, execution environment, real system readings, delivery format and an explicit platform exclusion.\n\nThis is evidence of a more structured requirements specification, rather than a claim that the prompt by itself created or verified the finished application. The historical wording and reusable adaptation are preserved in PP-020.",
+      "outcome": "",
+      "tags": [
+        "ur:milestone",
+        "fua:division-9",
+        "series:primo-prompts",
+        "topic:software-engineering",
+        "provenance:recorded-quote",
+        "release:approved"
+      ],
+      "model": "",
+      "category": "",
+      "url": "",
+      "visibility": "public"
+    },
+    {
+      "id": "primo-log-release-v1",
+      "type": "log",
+      "title": "PRIMO PROMPTS v1.0 — Founder's Collection",
+      "date": "2027-01-01",
+      "body": "The first recoverable collection of 24 creator-led prompt methods was consolidated, cataloged and approved for publication on January 1, 2027. The collection includes visual reverse engineering, blueprint generation, controlled visual experiments, contextual specification, local software development, cross-model reconciliation, verification and knowledge governance.\n\nEach prompt has a stable PP identifier, descriptive topic tags and a provenance classification. Supporting references document how the methods work and how to interpret historical quotations and reconstructed templates. The new milestone is the consolidation and publication authorization, not a claim that all techniques were first invented or tested on this date.",
+      "outcome": "",
+      "tags": [
+        "ur:milestone",
+        "fua:division-9",
+        "series:primo-prompts",
+        "topic:prompt-engineering",
+        "epoch:postoli",
+        "release:approved"
+      ],
+      "model": "",
+      "category": "",
+      "url": "",
+      "visibility": "public"
     }
   ]
 }
