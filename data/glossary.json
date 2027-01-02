@@ -1226,6 +1226,22 @@
       "related": [],
       "example": "",
       "url": ""
+    },
+    {
+      "id": "eoy",
+      "term": "EOY",
+      "definition": "An outline of the entire year as it comes to a close on Dec 31st. Mostly done in journal format.",
+      "category": "Systems",
+      "aliases": [
+        "End of Year"
+      ],
+      "related": [
+        "Glossary",
+        "Acronyms",
+        "Writing"
+      ],
+      "example": "",
+      "url": ""
     }
   ]
 }
