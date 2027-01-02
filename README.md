@@ -99,6 +99,10 @@ anything on the page; your changes win over the published files.
 
 Re-importing the same data skips duplicates.
 
+## Tagged import and Notion exports
+
+The deterministic tagged importer previews routing and stages records locally. Use exported Notion Markdown/CSV, tagged JSON, or the offline tool for preparing larger batches without AI. See [the tagging standard](docs/TAGGING.md) for route identifiers, examples, privacy boundaries, and agency extension rules.
+
 ## Film recipes from AI conversations
 
 In owner mode, copy a whole conversation with ChatGPT, Claude, Gemini or any other AI and paste it in:

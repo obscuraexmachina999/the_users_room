@@ -752,6 +752,57 @@
     return r;
   }
 
+  // Dedicated tagged preview: no writes until a staging action is selected.
+  function bindTaggedImport() {
+    let planned = null, generation = 0;
+    const files = $('#taggedFiles'), report = $('#taggedReport');
+    const journal = $('#taggedJournal'), structured = $('#taggedStructured'), preview = $('#taggedPreview');
+    const reset = () => { generation++; planned = null; journal.disabled = true; structured.disabled = true; report.value = ''; };
+    files.addEventListener('change', reset);
+    preview.addEventListener('click', async () => {
+      reset(); const turn = generation; preview.disabled = true;
+      const records = [], errors = [];
+      try {
+        const selected = Array.from(files.files);
+        if (!selected.length) throw Error('Choose tagged files first.');
+        if (selected.reduce((n, file) => n + file.size, 0) > window.Importers.MAX_IMPORT_BYTES) throw Error('Selected files exceed 5 MiB in total. Use the offline preparation tool.');
+        for (const file of selected) {
+          try { const source = await window.Importers.readText(file); records.push(...window.TagRouting.parse(source, file.name)); }
+          catch (err) { errors.push(file.name + ': ' + err.message); }
+          if (turn !== generation) return;
+        }
+        if (turn !== generation) return;
+        planned = window.TagRouting.plan(records);
+        const lines = ['Accepted: ' + planned.accepted.length + '; held: ' + planned.rejected.length + '; file errors: ' + errors.length,
+          ...Object.entries(planned.bundle).map(([k, list]) => k + ': ' + list.length),
+          ...planned.accepted.map(x => 'READY ' + x.tag + ' — ' + x.title),
+          ...planned.rejected.map(x => 'HELD row ' + x.index + ' — ' + x.title + ': ' + x.reason),
+          ...errors.map(x => 'FILE ERROR — ' + x)];
+        report.value = lines.join('\n');
+        journal.disabled = !planned.bundle.entries.length;
+        structured.disabled = !['datasets','glossary','lineage'].some(k => planned.bundle[k].length);
+      } catch (err) { if (turn === generation) report.value = err.message; }
+      finally { preview.disabled = false; }
+    });
+    journal.addEventListener('click', () => {
+      if (!planned) return;
+      try {
+        const r = addEntries(planned.bundle.entries.map(x => ({ ...x, visibility: 'private' })));
+        journal.disabled = true; refresh();
+        report.value += '\nJournal: ' + r.added + ' private staged, ' + r.skipped + ' skipped.';
+      } catch (err) { report.value += '\nJournal: ' + err.message; }
+    });
+    structured.addEventListener('click', () => {
+      if (!planned) return;
+      if (!confirm('Stage these structured records locally? Inspect them before owner publication. Existing IDs will be skipped.')) return;
+      try {
+        const r = window.Extras.stageTagged(planned.bundle);
+        structured.disabled = true; refresh();
+        report.value += '\nStructured: ' + r.added + ' staged, ' + r.skipped + ' skipped.';
+      } catch (err) { report.value += '\nStructured: ' + err.message; }
+    });
+  }
+
   async function importFiles(files) {
     const defaultType = $('#textImportType').value;
     for (const file of files) {
@@ -1113,6 +1164,7 @@
     $$('dialog').forEach(d => d.addEventListener('click', ev => { if (ev.target === d) d.close(); }));
 
     const dz = $('#dropzone');
+    bindTaggedImport();
     $('#fileInput').addEventListener('change', ev => { importFiles(Array.from(ev.target.files)); ev.target.value = ''; });
     ['dragenter', 'dragover'].forEach(n => dz.addEventListener(n, ev => { ev.preventDefault(); dz.classList.add('over'); }));
     ['dragleave', 'drop'].forEach(n => dz.addEventListener(n, () => dz.classList.remove('over')));

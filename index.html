@@ -782,6 +782,19 @@
         </div>
 
         <div class="panel">
+          <h2>Tagged import</h2>
+          <p class="hint">Route JSON, CSV and Markdown (including extracted Notion exports) using one ur: tag per record. Preview first; nothing is published. The 5 MiB file and shared browser storage limits still apply.</p>
+          <label class="field">Tagged files <input type="file" id="taggedFiles" multiple accept=".json,.csv,.md,.markdown,.txt,.text"></label>
+          <button type="button" class="btn" id="taggedPreview">Preview routing</button>
+          <textarea id="taggedReport" rows="8" readonly aria-label="Tagged import routing report"></textarea>
+          <div class="row wrap">
+            <button type="button" class="btn primary" id="taggedJournal" disabled>Stage journal privately</button>
+            <button type="button" class="btn" id="taggedStructured" disabled>Stage structured records</button>
+          </div>
+          <p class="hint"><a href="docs/TAGGING.md">Tagging standard and offline batch preparation</a>. Review personal details before publishing.</p>
+        </div>
+
+        <div class="panel">
           <h2>Import from a URL</h2>
           <p class="hint">Fetch JSON, CSV, Markdown or text from a link, for example a raw GitHub file or a Gist.
             The other site must allow cross-origin requests (GitHub raw files and Gists do).
@@ -1199,6 +1212,7 @@
   </dialog>
   <script src="js/house.js"></script>
   <script src="js/importers.js"></script>
+  <script src="js/tag-routing.js"></script>
   <script src="js/charts.js"></script>
   <script src="js/fieldlog.js"></script>
   <script src="js/support.js"></script>

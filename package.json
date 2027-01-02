@@ -5,7 +5,7 @@
   "description": "A Millennial AI User's Room: a static, dependency-free journal site. These scripts only run checks; the site itself has no build step.",
   "scripts": {
     "test": "npm run test:static && npm run test:html && npm run test:browser",
-    "test:static": "node tests/static-checks.js",
+    "test:static": "node tests/static-checks.js && node tests/tag-routing.test.js",
     "test:html": "html-validate index.html 404.html",
     "test:browser": "node tests/browser/run.js",
     "serve": "node tests/serve.js 8765",
